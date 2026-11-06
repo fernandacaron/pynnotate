@@ -1,15 +1,18 @@
 import argparse
 import json
+import os
 import pydoc
 import sys
 import textwrap
+
+if not __package__:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from pynnotate import __version__
 from pynnotate.terminal.utils import load_config, merge_args_with_config
 #from terminal.utils import load_config, merge_args_with_config
 
-from pynnotate.main.main import begin_search
-#from main.main import begin_search
+from pynnotate.main.services.search_workflow_service import begin_search
 
 class SuperCustomHelpFormatter(argparse.HelpFormatter):
     def __init__(self, prog, indent_increment=2, max_help_position=24, width=70):

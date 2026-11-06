@@ -63,14 +63,59 @@ The macOS build uses the architecture of the active Python installation. Build
 with an ARM Python for Apple Silicon and an x86_64 Python for Intel, or use a
 universal2 Python and set `target_arch="universal2"` in the macOS spec.
 
-Linux:
+Linux (Ubuntu or WSL):
+
+Run these commands in an Ubuntu/Linux terminal at the repository root (the
+directory containing `Pynnotate_linux.spec`). PyInstaller must run on Linux to
+produce the Linux application; a Windows build must be made on Windows.
+
+Install Python, virtual-environment support, and Tkinter:
 
 ```bash
+sudo apt update
+sudo apt install python3 python3-venv python3-pip python3-tk
+```
+
+Create and activate a Linux virtual environment. Keep it separate from any
+`.venv` created on Windows:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Confirm that the virtual environment's Python is active, then install
+dependencies:
+
+```bash
+which python
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt -r requirements-build.txt
+```
+
+Remove any previous build output and build the application:
+
+```bash
+rm -rf build dist
 python -m PyInstaller --clean --noconfirm Pynnotate_linux.spec
 ```
 
-The generated application is placed in `dist/`. For folder builds, test and
-distribute the complete `Pynnotate` folder (or `Pynnotate.app` on macOS).
+The executable is `dist/Pynnotate/Pynnotate`. Test it with:
+
+```bash
+./dist/Pynnotate/Pynnotate
+```
+
+Distribute the complete `dist/Pynnotate` folder, not only the executable. In
+WSL, the GUI requires WSLg or a configured graphical server. After testing,
+remove generated artifacts without affecting the source:
+
+```bash
+rm -rf build dist
+```
+
+Do not reuse a Windows `.venv` on Ubuntu/WSL or vice versa; each operating
+system needs its own virtual environment and build.
 
 ## macOS local testing and DMG
 

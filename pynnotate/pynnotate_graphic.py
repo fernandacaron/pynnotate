@@ -6,6 +6,9 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from PIL import Image, ImageTk
 
+if not __package__:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 # --- Patch SSL para certificados (tolerante) ---
 import ssl
 try:
@@ -45,7 +48,7 @@ from pynnotate import __version__
 from pynnotate.graphic.utils import (
     show_gene_selector, show_field_selector, show_help, open_genome_guide
 )
-from pynnotate.main.main import begin_search
+from pynnotate.main.services.search_workflow_service import begin_search
 from pynnotate.main.synonym_updates import (
     check_for_synonym_updates,
     get_synonym_database_info,

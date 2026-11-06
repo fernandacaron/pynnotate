@@ -224,7 +224,10 @@ class RegressionTests(unittest.TestCase):
                 "add_synonyms": {},
             }
 
-            with patch("pynnotate.main.main.make_query", return_value=(["ABC123"], "COI AND Anura")):
+            with patch(
+                "pynnotate.main.services.search_workflow_service.make_query",
+                return_value=(["ABC123"], "COI AND Anura"),
+            ):
                 with patch.object(builtins, "input", return_value="n"):
                     begin_search(config)
 
@@ -262,7 +265,7 @@ class RegressionTests(unittest.TestCase):
             fake_root = object()
 
             with patch(
-                "pynnotate.main.main.make_query",
+                "pynnotate.main.services.search_workflow_service.make_query",
                 return_value=(["ABC123"], full_query),
             ):
                 with patch(
@@ -315,14 +318,19 @@ class RegressionTests(unittest.TestCase):
                 "unique": True,
             }
 
-            with patch("pynnotate.main.main.report_message") as report:
+            with patch(
+                "pynnotate.main.services.search_workflow_service.report_message"
+            ) as report:
                 begin_search(config)
 
             self.assertFalse(output_dir.exists())
             self.assertIn("requires 'Separate gene extraction'", report.call_args.args[0])
 
     def test_api_key_is_forwarded_to_entrez_search(self):
-        with patch("pynnotate.main.main.search_genbank", return_value=[]) as search:
+        with patch(
+            "pynnotate.main.services.query_service.search_genbank",
+            return_value=[],
+        ) as search:
             make_query(
                 "researcher@example.org", {"COI": ["COI"]}, "COI", "Anura",
                 False, False, False, "", "", "", "", False, "secret-key",
@@ -487,7 +495,8 @@ class RegressionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             with patch.dict(sys.modules, {"Bio": fake_bio, "tqdm": fake_tqdm}):
                 with patch(
-                    "pynnotate.main.main.fetch_with_retry", return_value=records
+                    "pynnotate.main.services.download_workflow_service.fetch_with_retry",
+                    return_value=records,
                 ):
                     download_sequences(
                         "researcher@example.org",
@@ -631,7 +640,10 @@ class RegressionTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temp_dir:
             with patch.dict(sys.modules, {"Bio": fake_bio, "tqdm": fake_tqdm}):
-                with patch("pynnotate.main.main.fetch_with_retry", return_value=[record]):
+                with patch(
+                    "pynnotate.main.services.download_workflow_service.fetch_with_retry",
+                    return_value=[record],
+                ):
                     download_sequences(
                         "researcher@example.org", ["ABC123"], temp_dir,
                         ["organism"], {"COI": ["COI"], "COII": ["COII"]},
