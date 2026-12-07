@@ -274,7 +274,7 @@ Descrição: Priorizar indivíduos com mais genes (válido para mitocondriais)
 
 ##### `--add_synonyms`
 
-Descrição: Sinônimos adicionais de nomes de genes em formato JSON. O pynnotate já inclui um dicionário interno de sinônimos de nomes de genes para auxiliar na extração. Você pode fornecer sinônimos adicionais para genes não reconhecidos automaticamente. Recomendamos executar o programa primeiro para identificar quaisquer sinônimos de genes não reconhecidos. Adicione quaisquer sinônimos ausentes aqui para melhorar a correspondência.
+Descrição: Sinônimos adicionais de nomes de genes em formato JSON. O Pynnotate já inclui um dicionário interno para auxiliar na extração. Na interface gráfica, o editor interativo permite informar a chave e adicionar cada sinônimo em uma linha, revisar o JSON gerado e selecionar entradas para edição. Também é possível colar um dicionário no campo dedicado. Pela linha de comando, informe o dicionário JSON no arquivo de configuração.
 
 **⚠️ ATENÇÃO**: Ao selecionar o tipo de genoma e adicionar sinônimos, eles serão incorporados ao dicionário interno para aquele tipo específico de genoma. No entanto, se o tipo de genoma selecionado for 'other', apenas os sinônimos fornecidos pelo usuário serão usados.
 

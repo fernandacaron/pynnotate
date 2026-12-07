@@ -294,15 +294,17 @@ def show_help(root):
         "Pynnotate already includes an internal dictionary of gene name synonyms to aid extraction. "
         "You can provide additional synonyms for genes not automatically recognized. "
         "We recommend running the program first to identify any unrecognized gene synonyms. "
-        "Add any missing synonyms here to improve matching. Input example:"
+        "Add them with the interactive editor (one synonym per line; select an entry to edit it "
+        "and check the JSON preview), or paste a dictionary in the box. "
+        "When pasting, use this JSON example:"
     )
     label_intro = tk.Label(help_window, text=intro_text, font=("Segoe UI", 13), wraplength=460, justify="center")
     label_intro.pack(padx=10, pady=(10, 5))
 
     example_text = (
         "{\n"
-        "    'CYTB': ['CYTOCHROME B', 'CYT B'],\n"
-        "    'COI': ['CO1', 'COX1']\n"
+        '    "CYTB": ["CYTOCHROME B", "CYT B"],\n'
+        '    "COI": ["CO1", "COX1"]\n'
         "}"
     )
     label_code = tk.Label(

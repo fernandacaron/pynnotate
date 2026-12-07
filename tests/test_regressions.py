@@ -22,6 +22,7 @@ from pynnotate.main.main import (
     standardize_organism,
 )
 from pynnotate.main import synonym_updates
+from pynnotate.main.services.common_service import combine_synonym_inputs
 from pynnotate.graphic.utils import copy_text_to_clipboard, format_elapsed_time
 from scripts.build_synonym_database import build_database
 
@@ -675,6 +676,30 @@ class RegressionTests(unittest.TestCase):
             )
             self.assertEqual(synonym_snapshot["genome_type"], "animal_mito")
             self.assertEqual(synonym_snapshot["synonyms"]["COI"], ["COI"])
+
+
+class SynonymInputTests(unittest.TestCase):
+    def test_combines_pasted_and_interactive_synonyms_without_duplicates(self):
+        result = combine_synonym_inputs(
+            '{"CYTB": ["CYTOCHROME B"], "COI": ["CO1"]}',
+            {"CYTB": ["CYT B"], "ND1": ["NAD1"]},
+        )
+
+        self.assertEqual(
+            result,
+            {
+                "CYTB": ["CYTOCHROME B", "CYT B"],
+                "COI": ["CO1"],
+                "ND1": ["NAD1"],
+            },
+        )
+
+    def test_rejects_invalid_pasted_synonym_input(self):
+        with self.assertRaisesRegex(ValueError, "Could not parse"):
+            combine_synonym_inputs("{not valid JSON")
+
+        with self.assertRaisesRegex(ValueError, "mapping"):
+            combine_synonym_inputs("- COI")
 
 
 class SynonymUpdateTests(unittest.TestCase):

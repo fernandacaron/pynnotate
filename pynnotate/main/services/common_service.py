@@ -41,6 +41,39 @@ def load_synonyms_from_str(input_str, root=None):
 		report_message(f"Failed to parse synonyms: {e}", "error", "Error", root)
 		return {}
 
+def combine_synonym_inputs(pasted_input, interactive_synonyms=None):
+	import yaml
+
+	try:
+		pasted_synonyms = yaml.safe_load(pasted_input) if pasted_input.strip() else {}
+	except yaml.YAMLError as e:
+		raise ValueError(f"Could not parse the pasted synonyms: {e}") from e
+
+	if pasted_synonyms is None:
+		pasted_synonyms = {}
+	if not isinstance(pasted_synonyms, dict):
+		raise ValueError("Pasted synonyms must be a mapping of gene names to synonyms.")
+
+	combined = {}
+	for source in (pasted_synonyms, interactive_synonyms or {}):
+		if not isinstance(source, dict):
+			raise ValueError("Interactive synonyms must be a mapping of gene names to synonyms.")
+		for gene, aliases in source.items():
+			if not isinstance(gene, str) or not gene.strip():
+				raise ValueError("Each synonym entry must have a non-empty gene name.")
+			if isinstance(aliases, str):
+				aliases = [aliases]
+			if not isinstance(aliases, list) or any(not isinstance(alias, str) for alias in aliases):
+				raise ValueError(f"Synonyms for '{gene}' must be text values.")
+
+			gene = gene.strip()
+			clean_aliases = [alias.strip() for alias in aliases if alias.strip()]
+			if not clean_aliases:
+				raise ValueError(f"Add at least one synonym for '{gene}'.")
+			combined[gene] = list(dict.fromkeys(combined.get(gene, []) + clean_aliases))
+
+	return combined
+
 def merge_synonyms(base_dict, user_dict):
 	merged = base_dict.copy()
 	for key, synonyms in user_dict.items():
