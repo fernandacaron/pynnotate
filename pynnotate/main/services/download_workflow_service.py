@@ -13,6 +13,7 @@ from pynnotate.main.services.genbank_service import (
 )
 from pynnotate.main.services.gene_service import (
     assign_flexible_taxon_labels,
+    build_gene_alias_lookup,
     extract_genes,
     filter_ind_by_spp,
     filter_largest_fragment,
@@ -70,10 +71,7 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 		genes_list = []
 
 	genes_selected = set()
-	gene_alias_lookup = {}
-	for main_name, aliases in alias_map.items():
-		for alias in [main_name, *aliases]:
-			gene_alias_lookup[normalize(alias)] = main_name
+	gene_alias_lookup = build_gene_alias_lookup(alias_map)
 
 	for g in genes_list:
 		match = gene_alias_lookup.get(normalize(g))

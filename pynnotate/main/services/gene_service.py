@@ -2,6 +2,18 @@
 
 from pynnotate.main.services.common_service import normalize, standardize_organism
 
+def build_gene_alias_lookup(alias_map):
+	"""Reserve canonical names before adding aliases."""
+	lookup = {}
+	for gene in alias_map:
+		lookup.setdefault(normalize(gene), gene)
+	for gene, aliases in alias_map.items():
+		canonical_gene = lookup[normalize(gene)]
+		for alias in aliases:
+			lookup.setdefault(normalize(alias), canonical_gene)
+	return lookup
+
+
 def count_genes(rec):
 	genes_found = set()
 	for feature in rec.features:
@@ -136,11 +148,7 @@ def extract_genes(record, header_id, alias_map, genes_selected, seen_genes, gene
 
 	original_id = record.annotations.get("original_id", record.id)
 
-	alias_lookup = {}
-	for main_name, aliases in alias_map.items():
-		alias_lookup[main_name.upper()] = main_name
-		for alias in aliases:
-				alias_lookup[alias.upper()] = main_name
+	alias_lookup = build_gene_alias_lookup(alias_map)
 
 	genes_selected_set = {g.upper() for g in genes_selected} if genes_selected else None
 
@@ -159,14 +167,8 @@ def extract_genes(record, header_id, alias_map, genes_selected, seen_genes, gene
 				if not raw_name:
 					continue
 
-			raw_name_upper = raw_name.upper()
-			gene = None
-			for main_name, aliases in alias_map.items():
-				all_names = [main_name.upper()] + [a.upper() for a in aliases]
-				if raw_name_upper in all_names:
-					gene = main_name
-					break
-				
+			gene = alias_lookup.get(normalize(raw_name))
+
 			if not gene:
 				continue
 
@@ -192,8 +194,7 @@ def extract_genes(record, header_id, alias_map, genes_selected, seen_genes, gene
 				continue
 
 			raw_name = normalize(raw_name)
-			raw_upper = raw_name.upper()
-			name = alias_lookup.get(raw_upper)
+			name = alias_lookup.get(raw_name)
 			if not name:
 				aliases_unknown[raw_name].add(record.id)
 				continue
@@ -282,11 +283,7 @@ def get_gene_extraction_failure_reason(record, alias_map, genes_selected):
 	if not annotated_features or not annotated_names:
 		return "Gene extraction failed: no annotated gene features were found in the GenBank record"
 
-	alias_lookup = {}
-	for main_name, aliases in alias_map.items():
-		alias_lookup[normalize(main_name)] = main_name
-		for alias in aliases:
-			alias_lookup[normalize(alias)] = main_name
+	alias_lookup = build_gene_alias_lookup(alias_map)
 
 	recognized_genes = {
 		alias_lookup[normalize(raw_name)]
@@ -422,11 +419,7 @@ def overlap_animals(record, gene_dict, alias_map):
 	original_id = record.annotations.get("original_id", record.id)
 	organism_name = record.annotations.get("organism", "Unknown")
 	header_id = f"{original_id}"
-	alias_lookup = {}
-	for main_name, aliases in alias_map.items():
-		alias_lookup[normalize(main_name)] = main_name
-		for alias in aliases:
-			alias_lookup[normalize(alias)] = main_name
+	alias_lookup = build_gene_alias_lookup(alias_map)
 
 	gene_coords = []
 	for feature in record.features:
