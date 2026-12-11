@@ -1,6 +1,169 @@
+def configure_app_theme(root):
+    import tkinter.font as tkfont
+    from tkinter import ttk
+
+    palette = {
+        "background": "#F3F6FA",
+        "surface": "#FFFFFF",
+        "foreground": "#263449",
+        "muted": "#65748B",
+        "border": "#D5DEE9",
+        "primary": "#315F9D",
+        "primary_active": "#254B7D",
+        "selected": "#DCE8F7",
+        "success": "#287A55",
+        "danger": "#A33D3D",
+    }
+
+    style = ttk.Style(root)
+    if "clam" in style.theme_names():
+        style.theme_use("clam")
+
+    default_font = tkfont.nametofont("TkDefaultFont")
+    default_font.configure(size=10)
+    text_font = tkfont.nametofont("TkTextFont")
+    text_font.configure(family=default_font.cget("family"), size=10)
+    fixed_font = tkfont.nametofont("TkFixedFont")
+    fixed_font.configure(size=10)
+
+    style.configure(".", font=("TkDefaultFont", 10), foreground=palette["foreground"])
+    style.configure("TFrame", background=palette["background"])
+    style.configure("Surface.TFrame", background=palette["surface"])
+    style.configure(
+        "TLabel",
+        background=palette["background"],
+        foreground=palette["foreground"],
+        padding=(2, 2),
+    )
+    style.configure(
+        "Muted.TLabel",
+        background=palette["background"],
+        foreground=palette["muted"],
+    )
+    style.configure(
+        "Success.TLabel",
+        background=palette["background"],
+        foreground=palette["success"],
+    )
+    style.configure(
+        "Title.TLabel",
+        font=("TkDefaultFont", 16, "bold"),
+        foreground=palette["foreground"],
+    )
+    style.configure(
+        "Subtitle.TLabel",
+        font=("TkDefaultFont", 12, "bold"),
+        foreground=palette["foreground"],
+    )
+    style.configure(
+        "TButton",
+        background="#E7EDF5",
+        foreground=palette["foreground"],
+        padding=(12, 7),
+        borderwidth=0,
+    )
+    style.map(
+        "TButton",
+        background=[
+            ("disabled", "#E9EDF2"),
+            ("pressed", "#D1DCE9"),
+            ("active", "#DCE5EF"),
+        ],
+        foreground=[("disabled", palette["muted"])],
+    )
+    style.configure(
+        "Primary.TButton",
+        background=palette["primary"],
+        foreground="#FFFFFF",
+        padding=(16, 9),
+        font=("TkDefaultFont", 10, "bold"),
+    )
+    style.map(
+        "Primary.TButton",
+        background=[
+            ("disabled", "#9AAFC9"),
+            ("pressed", palette["primary_active"]),
+            ("active", palette["primary_active"]),
+        ],
+        foreground=[("disabled", "#F2F5F8")],
+    )
+    style.configure(
+        "TEntry",
+        fieldbackground=palette["surface"],
+        foreground=palette["foreground"],
+        insertcolor=palette["foreground"],
+        padding=7,
+        bordercolor=palette["border"],
+        lightcolor=palette["primary"],
+        darkcolor=palette["border"],
+    )
+    style.map(
+        "TEntry",
+        fieldbackground=[("disabled", "#E9EDF2"), ("!disabled", palette["surface"])],
+    )
+    style.configure(
+        "TCheckbutton",
+        background=palette["background"],
+        foreground=palette["foreground"],
+        padding=4,
+    )
+    style.map("TCheckbutton", background=[("active", palette["background"])])
+    style.configure(
+        "TRadiobutton",
+        background=palette["background"],
+        foreground=palette["foreground"],
+        padding=4,
+    )
+    style.map("TRadiobutton", background=[("active", palette["background"])])
+    style.configure("Bold.TCheckbutton", font=("TkDefaultFont", 11, "bold"))
+    style.configure("type.TRadiobutton", font=("TkDefaultFont", 11))
+    style.configure(
+        "TLabelframe",
+        background=palette["background"],
+        bordercolor=palette["border"],
+        padding=8,
+    )
+    style.configure(
+        "TLabelframe.Label",
+        background=palette["background"],
+        foreground=palette["foreground"],
+        font=("TkDefaultFont", 10, "bold"),
+    )
+    style.configure(
+        "Treeview",
+        background=palette["surface"],
+        fieldbackground=palette["surface"],
+        foreground=palette["foreground"],
+        rowheight=26,
+        bordercolor=palette["border"],
+    )
+    style.map(
+        "Treeview",
+        background=[("selected", palette["selected"])],
+        foreground=[("selected", palette["foreground"])],
+    )
+    style.configure(
+        "Treeview.Heading",
+        background="#E7EDF5",
+        foreground=palette["foreground"],
+        padding=(8, 6),
+        font=("TkDefaultFont", 10, "bold"),
+    )
+    style.configure(
+        "Horizontal.TProgressbar",
+        background=palette["primary"],
+        troughcolor="#E2E8F0",
+        bordercolor="#E2E8F0",
+    )
+
+    root.configure(background=palette["background"])
+    return palette
+
+
 def center_modal(root, modal, width, height):
 
     root.update_idletasks()
+    modal.configure(background=root.cget("background"))
     root_width = root.winfo_width()
     root_height = root.winfo_height()
     root_x = root.winfo_x()
@@ -51,8 +214,8 @@ def confirm_query_download(root, record_count, query):
 
     ttk.Label(
         container,
-        text=f"🔢 {record_count} records found",
-        font=("Segoe UI", 15, "bold"),
+        text=f"{record_count} records found",
+        style="Title.TLabel",
     ).pack(anchor="w", pady=(0, 6))
     ttk.Label(
         container,
@@ -69,6 +232,12 @@ def confirm_query_download(root, record_count, query):
         height=13,
         wrap="word",
         font=("TkFixedFont", 10),
+        background="#FFFFFF",
+        foreground="#263449",
+        insertbackground="#263449",
+        relief="solid",
+        borderwidth=1,
+        highlightthickness=0,
         padx=8,
         pady=8,
     )
@@ -77,7 +246,7 @@ def confirm_query_download(root, record_count, query):
     query_text.configure(state="disabled")
 
     status_var = tk.StringVar(value="")
-    ttk.Label(container, textvariable=status_var, foreground="#2e7d32").pack(
+    ttk.Label(container, textvariable=status_var, style="Success.TLabel").pack(
         anchor="w", pady=(5, 0)
     )
 
@@ -120,6 +289,7 @@ def confirm_query_download(root, record_count, query):
 def show_field_selector(entry_widget, root):
 
     import tkinter as tk
+    from tkinter import ttk
 
     valid_fields = ["organism", "isolate", "specimen_voucher", "geo_loc_name",
         "country", "collection_date", "host", "strain", "isolation_source",
@@ -130,11 +300,15 @@ def show_field_selector(entry_widget, root):
     modal.title("Select header fields")
     center_modal(root, modal, width=300, height=450)
     _activate_modal(root, modal)
-    tk.Label(modal, text="Select header fields:").pack(pady=5)
-    tk.Label(modal, text="At least one required field (default: organism)", fg="gray", font=("Arial", 12, "italic")).pack(pady=(0, 10))
+    ttk.Label(modal, text="Select header fields:", style="Subtitle.TLabel").pack(pady=5)
+    ttk.Label(
+        modal,
+        text="At least one required field (default: organism)",
+        style="Muted.TLabel",
+    ).pack(pady=(0, 10))
     check_vars = {field: tk.BooleanVar(value=(field.lower() == "organism")) for field in valid_fields}
     for field in valid_fields:
-        cb = tk.Checkbutton(modal, text=field, variable=check_vars[field])
+        cb = ttk.Checkbutton(modal, text=field, variable=check_vars[field])
         cb.pack(anchor="w")
 
     def apply_selection():
@@ -143,11 +317,17 @@ def show_field_selector(entry_widget, root):
         entry_widget.insert(0, ", ".join(selected))
         modal.destroy()
 
-    tk.Button(modal, text="Apply", command=apply_selection).pack(pady=10)
+    ttk.Button(
+        modal,
+        text="Apply",
+        style="Primary.TButton",
+        command=apply_selection,
+    ).pack(pady=10)
 
 def show_gene_selector(entry_widget, org_type, root):
 
     import tkinter as tk
+    from tkinter import ttk
 
     try:
         from pynnotate.main.synonym_updates import get_official_alias_map
@@ -207,20 +387,26 @@ def show_gene_selector(entry_widget, org_type, root):
     center_modal(root, modal, width=600, height=480)
     _activate_modal(root, modal)
 
-    label = tk.Label(modal, 
+    label = ttk.Label(modal,
         text="Select the genes you want to search for:",
-        font=("Segoe UI", 14, "bold")
+        style="Subtitle.TLabel",
     )
     label.pack(padx=0, pady=(30, 5))
-    tk.Label(modal, text="💡 Only the main names are displayed.\nSynonyms will be automatically applied in the search.").pack(pady=2)
+    ttk.Label(
+        modal,
+        text="Only the main names are displayed. Synonyms are applied automatically.",
+        style="Muted.TLabel",
+        wraplength=500,
+        justify="center",
+    ).pack(pady=2)
 
-    frame_genes = tk.Frame(modal)
+    frame_genes = ttk.Frame(modal)
     frame_genes.pack(padx=10, pady=10)
 
     vars_dict = {}
     for i, gene in enumerate(sorted(genes_available)):
         var = tk.BooleanVar()
-        cb = tk.Checkbutton(frame_genes, text=gene, variable=var)
+        cb = ttk.Checkbutton(frame_genes, text=gene, variable=var)
         cb.grid(row=i % 8, column=i // 8, sticky="w", padx=5, pady=2)
         vars_dict[gene] = var
 
@@ -230,7 +416,12 @@ def show_gene_selector(entry_widget, org_type, root):
         entry_widget.insert(0, ", ".join(selected))
         modal.destroy()
 
-    tk.Button(modal, text="Apply", command=apply_selection).pack(pady=10)
+    ttk.Button(
+        modal,
+        text="Apply",
+        style="Primary.TButton",
+        command=apply_selection,
+    ).pack(pady=10)
 
 def create_loading_window_with_progress(root):
 
@@ -250,7 +441,12 @@ def create_loading_window_with_progress(root):
     win.geometry(f"440x155+{x}+{y}")
     win.transient(root)
     win.grab_set()
-    tk.Label(win, text="🔄 Downloading and processing GenBank data...\nPlease wait.").pack(pady=(10, 5))
+    ttk.Label(
+        win,
+        text="Downloading and processing GenBank data...\nPlease wait.",
+        style="Subtitle.TLabel",
+        justify="center",
+    ).pack(pady=(10, 5))
     progress_var = tk.DoubleVar()
     progress = ttk.Progressbar(win, orient="horizontal", mode="determinate", maximum=100, length=330, variable=progress_var)
     progress.pack(pady=(5, 7))
@@ -284,11 +480,8 @@ def show_help(root):
     center_modal(root, help_window, width=500, height=400)
     help_window.resizable(False, False)
 
-    emoji_label = tk.Label(help_window, text="🔧", font=("Segoe UI", 28))
-    emoji_label.pack(pady=(15, 0))
-
-    text_label = tk.Label(help_window, text="Gene synonyms", font=("Segoe UI", 18, "bold"))
-    text_label.pack(pady=(10, 0))
+    text_label = ttk.Label(help_window, text="Gene synonyms", style="Title.TLabel")
+    text_label.pack(pady=(18, 8))
 
     intro_text = (
         "Pynnotate already includes an internal dictionary of gene name synonyms to aid extraction. "
@@ -298,7 +491,12 @@ def show_help(root):
         "and check the JSON preview), or paste a dictionary in the box. "
         "When pasting, use this JSON example:"
     )
-    label_intro = tk.Label(help_window, text=intro_text, font=("Segoe UI", 13), wraplength=460, justify="center")
+    label_intro = ttk.Label(
+        help_window,
+        text=intro_text,
+        wraplength=460,
+        justify="center",
+    )
     label_intro.pack(padx=10, pady=(10, 5))
 
     example_text = (
@@ -307,17 +505,28 @@ def show_help(root):
         '    "COI": ["CO1", "COX1"]\n'
         "}"
     )
-    label_code = tk.Label(
-        help_window, text=example_text, font=("Courier", 13), 
-        justify="left", anchor="w", bg="#f4f4f4", padx=10, pady=5
+    label_code = ttk.Label(
+        help_window,
+        text=example_text,
+        font=("TkFixedFont", 10),
+        justify="left",
+        anchor="w",
+        background="#E7EDF5",
+        padding=10,
     )
     label_code.pack(padx=20, pady=(0, 5), fill="x")
 
     attention_text = (
-        "⚠️ ATTENTION: When selecting the genome type and adding synonyms, they will be incorporated into the internal dictionary for that specific genome type. "
+        "Attention: When selecting the genome type and adding synonyms, they will be incorporated into the internal dictionary for that specific genome type. "
         "However, if the genome type selected is 'Other', only the synonyms provided by the user will be used."
     )
-    label_attention = tk.Label(help_window, text=attention_text, font=("Segoe UI", 13), wraplength=460, justify="center")
+    label_attention = ttk.Label(
+        help_window,
+        text=attention_text,
+        wraplength=460,
+        justify="center",
+        style="Muted.TLabel",
+    )
     label_attention.pack(padx=10, pady=(5, 10))
 
     btn_close = ttk.Button(help_window, text="Close", command=help_window.destroy)
@@ -337,26 +546,28 @@ def open_genome_guide(root):
     center_modal(root, modal, width=800, height=720)
     modal.resizable(False, False)
 
-    emoji_label = tk.Label(modal, text="🚨", font=("Segoe UI", 28))
-    emoji_label.pack(pady=(15, 0))
-
-    text_label = tk.Label(modal, text="How to choose the right genome type", font=("Segoe UI", 18, "bold"))
-    text_label.pack(pady=(5, 10))
+    text_label = ttk.Label(
+        modal,
+        text="How to choose the right genome type",
+        style="Title.TLabel",
+    )
+    text_label.pack(pady=(18, 10))
 
     guide_widget = tk.Text(
         modal,
         height=12,
         width=55,
         wrap="word",
-        font=("Segoe UI", 13),
-        bg=modal.cget("bg"),
+        font=("TkTextFont", 10),
+        bg="#F3F6FA",
+        fg="#263449",
         bd=0,
         highlightthickness=0,
         relief="flat"
     )
     guide_widget.pack(fill="both", expand=True, padx=20, pady=(0, 10))
 
-    guide_widget.tag_configure("bold_question", font=("Segoe UI", 14, "bold"))
+    guide_widget.tag_configure("bold_question", font=("TkDefaultFont", 11, "bold"))
     guide_widget.tag_configure("center", justify="center")
 
     guide_widget.insert(
@@ -382,7 +593,7 @@ def open_genome_guide(root):
 
     guide_widget.insert(
         "end",
-        "🌟 What are the impacts of 'genome type' on filtering modes (Step 4)?\n",
+        "What are the impacts of 'genome type' on filtering modes (Step 4)?\n",
         ("bold_question", "center")
     )
     guide_widget.insert(
@@ -411,7 +622,7 @@ def open_genome_guide(root):
 
     guide_widget.insert(
         "end",
-        "🗣️ Genes NOT in Pynnotate's default lists?\n",
+        "Genes NOT in Pynnotate's default lists?\n",
         ("bold_question", "center")
     )
     guide_widget.insert(

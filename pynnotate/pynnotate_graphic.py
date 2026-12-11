@@ -46,7 +46,7 @@ logging.basicConfig(
 # ===== Imports do projeto =====
 from pynnotate import __version__
 from pynnotate.graphic.utils import (
-    show_gene_selector, show_field_selector, show_help, open_genome_guide
+    configure_app_theme, show_gene_selector, show_field_selector, show_help, open_genome_guide
 )
 from pynnotate.main.services.search_workflow_service import begin_search
 from pynnotate.main.services.common_service import combine_synonym_inputs
@@ -63,6 +63,7 @@ def open_custom_synonym_editor(parent, initial_synonyms, on_save):
     dialog.title("Add gene synonyms")
     dialog.transient(parent)
     dialog.grab_set()
+    dialog.configure(background=parent.cget("background"))
     dialog_width = max(320, min(600, int(parent.winfo_screenwidth() * 0.9)))
     dialog_height = max(320, min(650, int(parent.winfo_screenheight() * 0.85)))
     dialog.geometry(f"{dialog_width}x{dialog_height}")
@@ -93,7 +94,20 @@ def open_custom_synonym_editor(parent, initial_synonyms, on_save):
         fields,
         text="Synonyms (one per line):",
     ).grid(row=1, column=0, sticky="nw", pady=4)
-    aliases_entry = tk.Text(fields, height=4, wrap="word", font=("Segoe UI", 10))
+    aliases_entry = tk.Text(
+        fields,
+        height=4,
+        wrap="word",
+        font=("TkTextFont", 10),
+        background="#FFFFFF",
+        foreground="#263449",
+        insertbackground="#263449",
+        relief="solid",
+        borderwidth=1,
+        highlightthickness=0,
+        padx=8,
+        pady=6,
+    )
     aliases_entry.grid(row=1, column=1, sticky="ew", padx=(8, 0), pady=4)
     fields.columnconfigure(1, weight=1)
 
@@ -132,7 +146,15 @@ def open_custom_synonym_editor(parent, initial_synonyms, on_save):
         preview_frame,
         height=7,
         wrap="none",
-        font=("Courier", 10),
+        font=("TkFixedFont", 10),
+        background="#FFFFFF",
+        foreground="#263449",
+        insertbackground="#263449",
+        relief="solid",
+        borderwidth=1,
+        highlightthickness=0,
+        padx=8,
+        pady=6,
         state="disabled",
     )
     preview.pack(side="left", fill="both", expand=True)
@@ -376,7 +398,12 @@ def create_centered_frame():
 
     frame.grid_rowconfigure(0, weight=1)
     frame.grid_columnconfigure(0, weight=1)
-    canvas = tk.Canvas(frame, borderwidth=0, highlightthickness=0)
+    canvas = tk.Canvas(
+        frame,
+        borderwidth=0,
+        highlightthickness=0,
+        background="#F3F6FA",
+    )
     canvas.grid(row=0, column=0, sticky="nsew")
 
     vertical_scrollbar = ttk.Scrollbar(frame, orient="vertical", command=canvas.yview)
@@ -763,12 +790,7 @@ try:
         root.bind("<Configure>", _on_configure)
 
     # Tema
-    style = ttk.Style()
-    style.configure("TLabel", font=("Segoe UI", 14))
-    style.configure("TButton", font=("Segoe UI", 12), padding=6)
-    style.configure("TRadiobutton", font=("Segoe UI", 12))
-    style.configure("Bold.TCheckbutton", font=("Arial", 14, "bold"))
-    style.configure('type.TRadiobutton', font=("Segoe UI", 13))
+    configure_app_theme(root)
 
     # Frames
     current_index = 0
@@ -789,7 +811,7 @@ try:
 
         logo_big = Image.open(logo_path).resize((200, 200))
         logo_photo = ImageTk.PhotoImage(logo_big)
-        logo_label = tk.Label(content0, image=logo_photo)
+        logo_label = ttk.Label(content0, image=logo_photo)
         logo_label.image = logo_photo  # evita GC
         logo_label.pack(pady=(0, 10))
 
@@ -803,14 +825,14 @@ try:
     except Exception as e:
         logging.warning("Não foi possível carregar o logo grande: %s", e)
 
-    msg_label = ttk.Label(content0, text="Welcome to Pynnotate!", font=("Segoe UI", 18, "bold"))
+    msg_label = ttk.Label(content0, text="Welcome to Pynnotate!", style="Title.TLabel")
     msg_label.pack(pady=(0, 20))
 
     intro_text = (
         "Pynnotate is your go-to tool for efficient gene extraction and analysis.\n\n"
         "Explore tutorials and tips to get the most out of the app."
     )
-    intro_label = ttk.Label(content0, text=intro_text, font=("Segoe UI", 12), justify="center")
+    intro_label = ttk.Label(content0, text=intro_text, justify="center")
     intro_label.pack(pady=(0, 20))
 
     next_btn = ttk.Button(content0, text="Start!", command=next_frame)
@@ -823,16 +845,17 @@ try:
     # ---- Frame 1 ----
     frame1, content1 = create_centered_frame()
 
-    label_title = ttk.Label(content1, text="Step 1: Choose genome type", font=("Segoe UI", 18, "bold"))
+    label_title = ttk.Label(content1, text="Step 1: Choose genome type", style="Title.TLabel")
     label_title.pack(pady=(0, 10))
 
     info_box = ttk.Frame(content1, padding=2)
     info_box.pack(fill="x", padx=10, pady=(4, 4))
 
-    btn_guide_popup = tk.Button(
-        info_box, text="⚠️ READ THIS BEFORE CONTINUING ⚠️", 
-        font=("Segoe UI", 12, "bold"),
-        command=lambda: open_genome_guide(root), padx=12, pady=5
+    btn_guide_popup = ttk.Button(
+        info_box,
+        text="Read this before continuing",
+        style="Primary.TButton",
+        command=lambda: open_genome_guide(root),
     )
     btn_guide_popup.pack(anchor="center")
 
@@ -861,17 +884,17 @@ try:
     inner_header_frame = ttk.Frame(frame_syn_header)
     inner_header_frame.pack(anchor="center")
 
-    info_button = tk.Button(
-        inner_header_frame, text="?", font=("Segoe UI", 12, "bold"),
-        fg="#555", bg='#f0f0f0', bd=0, relief="flat", highlightthickness=0,
-        command=lambda: show_help(root), width=1
+    info_button = ttk.Button(
+        inner_header_frame,
+        text="Help",
+        command=lambda: show_help(root),
     )
     info_button.pack(side="left", padx=(0, 5))
 
     label_syn = ttk.Label(
         inner_header_frame,
-        text="🔧 Add gene synonyms [optional]:",
-        font=("Segoe UI", 14, "bold")
+        text="Add gene synonyms [optional]:",
+        style="Subtitle.TLabel",
     )
     label_syn.pack(side="left")
 
@@ -917,17 +940,26 @@ try:
         justify="left",
     ).pack(anchor="w", padx=25, pady=(4, 0))
 
-    entry_syn = tk.Text(content1, height=3, wrap="word", font=("Segoe UI", 11))
+    entry_syn = tk.Text(
+        content1,
+        height=3,
+        wrap="word",
+        font=("TkTextFont", 10),
+        background="#FFFFFF",
+        foreground="#263449",
+        insertbackground="#263449",
+        relief="solid",
+        borderwidth=1,
+        highlightthickness=0,
+        padx=8,
+        pady=6,
+    )
     entry_syn.pack(fill="x", padx=25, pady=(3, 8))
-
-    style = ttk.Style()
-    style.configure("Custom.TLabelframe.Label", font=("Segoe UI", 14, "bold"))
 
     synonym_update_frame = ttk.LabelFrame(
         content1,
         text="Official synonym database",
         padding=10,
-        style="Custom.TLabelframe"
     )
     synonym_update_frame.pack(fill="x", padx=25, pady=(10, 5))
 
@@ -935,7 +967,7 @@ try:
     synonym_status_label = ttk.Label(
         synonym_update_frame,
         textvariable=synonym_status_var,
-        font=("Segoe UI", 12),
+        style="Muted.TLabel",
     )
     synonym_status_label.pack(anchor="center", pady=(0, 7))
 
@@ -962,8 +994,7 @@ try:
     ttk.Label(
         synonym_update_frame,
         text="Manual update of the complete 'Animal mitochondrial', 'Plant mitochondrial', and 'Chloroplast' base.",
-        font=("Segoe UI", 12),
-        foreground="#555555",
+        style="Muted.TLabel",
         wraplength=540,
         justify="center",
     ).pack(anchor="center", pady=(7, 0))
@@ -979,14 +1010,14 @@ try:
     # ---- Frame 2 ----
     frame2, content2 = create_centered_frame()
 
-    label_title = ttk.Label(content2, text="Step 2: Build custom search query", font=("Segoe UI", 18, "bold"))
+    label_title = ttk.Label(content2, text="Step 2: Build custom search query", style="Title.TLabel")
     label_title.pack(pady=(0, 5))
 
-    ttk.Label(content2, text="📋 GenBank IDs (one per line or comma separated) [optional]:").pack(anchor="center", pady=(10, 5))
+    ttk.Label(content2, text="GenBank IDs (one per line or comma separated) [optional]:").pack(anchor="center", pady=(10, 5))
     entry_ids = tk.Text(content2, height=3, width=60)
     entry_ids.pack(pady=(0, 10), anchor="w")
 
-    ttk.Label(content2, text="🧬 Gene(s) [ex: 16S, COI] [optional]:").pack(anchor="center", pady=(10, 5))
+    ttk.Label(content2, text="Gene(s) [e.g. 16S, COI] [optional]:").pack(anchor="center", pady=(10, 5))
     frame_genes = ttk.Frame(content2)
     frame_genes.pack(fill="x", pady=(0, 10), padx=0)
     entry_genes = ttk.Entry(frame_genes, width=50)
@@ -995,15 +1026,15 @@ try:
     btn_genes.grid(row=0, column=1)
     frame_genes.columnconfigure(0, weight=1)
 
-    ttk.Label(content2, text="🧫 Organism(s) [optional]:").pack(anchor="center", pady=(10, 5))
+    ttk.Label(content2, text="Organism(s) [optional]:").pack(anchor="center", pady=(10, 5))
     entry_org = ttk.Entry(content2, width=60)
     entry_org.pack(pady=(0, 10), anchor="w")
 
-    ttk.Label(content2, text="🔎 Publication term (title, authors, year) [optional]:").pack(anchor="center", pady=(10, 5))
+    ttk.Label(content2, text="Publication term (title, authors, year) [optional]:").pack(anchor="center", pady=(10, 5))
     entry_title = ttk.Entry(content2, width=60)
     entry_title.pack(pady=(0, 10), anchor="w")
 
-    ttk.Label(content2, text="💭 Any additional query [ex: NOT sp.] [optional]:").pack(anchor="center", pady=(10, 5))
+    ttk.Label(content2, text="Any additional query [e.g. NOT sp.] [optional]:").pack(anchor="center", pady=(10, 5))
     entry_add = ttk.Entry(content2, width=60)
     entry_add.pack(pady=(0, 10), anchor="w")
 
@@ -1034,57 +1065,57 @@ try:
     # ---- Frame 3 ----
     frame3, content3 = create_centered_frame()
 
-    label_title = ttk.Label(content3, text="Step 3: Formatting and filtering options for download", font=("Segoe UI", 18, "bold"))
+    label_title = ttk.Label(content3, text="Step 3: Formatting and filtering options for download", style="Title.TLabel")
     label_title.pack(pady=(0, 20))
 
-    label_flexible = ttk.Label(content3, text="🧪 Choose the filtering mode:", font=("Segoe UI", 15, "bold"))
+    label_flexible = ttk.Label(content3, text="Choose the filtering mode:", style="Subtitle.TLabel")
     label_flexible.pack(pady=(25, 5))
     
     filter_mode_var = tk.StringVar(value="unconstrained")
 
-    rbtn_unconstrained = ttk.Radiobutton(content3, text="🌐 Unconstrained: Retain all retrieved records", variable=filter_mode_var, value="unconstrained")
+    rbtn_unconstrained = ttk.Radiobutton(content3, text="Unconstrained: Retain all retrieved records", variable=filter_mode_var, value="unconstrained")
     rbtn_unconstrained.pack(anchor="center", pady=(5, 2))
 
     rbtn_strict = ttk.Radiobutton(
         content3,
-        text="🔒 Strict: Select one representative individual per species",
+        text="Strict: Select one representative individual per species",
         variable=filter_mode_var, value="strict"
     )
     rbtn_strict.pack(anchor="center", pady=2)
 
     rbtn_flexible = ttk.Radiobutton(
         content3,
-        text="🌱 Flexible: Combine complementary genes at the species level",
+        text="Flexible: Combine complementary genes at the species level",
         variable=filter_mode_var, value="flexible"
     )
     rbtn_flexible.pack(anchor="center", pady=(2, 10))
 
     warning_label_strict = ttk.Label(
         content3,
-        text=("ℹ️ Strict Mode: This mode filters and selects only one representative individual per species, "
+        text=("Strict mode: This mode filters and selects only one representative individual per species, "
               "prioritizing specimens with the highest number of genes. Note that filtering is strictly based "
               "on the gene set defined in your selected genome type and/or custom user-provided synonym dictionary."),
-        wraplength=550, justify="center", font=("Segoe UI", 11)
+        wraplength=550, justify="center", style="Muted.TLabel"
     )
     warning_label_unconstrained = ttk.Label(
         content3,
-        text=("ℹ️ Unconstrained Mode: Retains all retrieved records without filtering out duplicates or multiple sequences per species. "
+        text=("Unconstrained mode: Retains all retrieved records without filtering out duplicates or multiple sequences per species. "
               "If separate gene extraction is enabled in Step 4, only genes recognised by the selected and/or "
               "user-provided synonym dictionary will be extracted."),
-        wraplength=550, justify="center", font=("Segoe UI", 11)
+        wraplength=550, justify="center", style="Muted.TLabel"
     )
     warning_label_flexible = ttk.Label(
         content3,
-        text=("ℹ️ Flexible Mode: Automatically builds species supermatrices by combining complementary genes from different "
+        text=("Flexible mode: Automatically builds species supermatrices by combining complementary genes from different "
               "identified individuals. Gene FASTA headers contain only the species name; selected header fields and the "
               "GenBank-ID option apply exclusively to sequences.fasta, while full accession, isolate, and voucher "
               "provenance details are securely retained in genes_matrix.xlsx."),
-        wraplength=550, justify="center", font=("Segoe UI", 11)
+        wraplength=550, justify="center", style="Muted.TLabel"
     )
 
     filter_mode_var.trace_add("write", update_filtering_warning)
 
-    ttk.Label(content3, text="📋 Complete sequences.fasta header fields (select):").pack(anchor="center", pady=(30, 5))
+    ttk.Label(content3, text="Complete sequences.fasta header fields (select):").pack(anchor="center", pady=(30, 5))
     fields_frame = ttk.Frame(content3)
     fields_frame.pack(fill="x", pady=(0, 10), padx=0)
     entry_fields = ttk.Entry(fields_frame, width=50)
@@ -1103,14 +1134,14 @@ try:
 
     frame_min_len = ttk.Frame(content3)
     frame_min_len.pack(anchor="w", pady=(10, 10), fill="x")
-    ttk.Label(frame_min_len, text="🔢 Minimum sequence size (bp) [optional]:").grid(row=0, column=0, sticky="w", padx=(0, 10))
+    ttk.Label(frame_min_len, text="Minimum sequence size (bp) [optional]:").grid(row=0, column=0, sticky="w", padx=(0, 10))
     entry_min_len = ttk.Entry(frame_min_len, width=20)
     entry_min_len.grid(row=0, column=1, sticky="ew")
     frame_min_len.columnconfigure(1, weight=1)
 
     frame_max_len = ttk.Frame(content3)
     frame_max_len.pack(anchor="w", pady=(0, 10), fill="x")
-    ttk.Label(frame_max_len, text="🔢 Maximum sequence size (bp) [optional]:").grid(row=0, column=0, sticky="w", padx=(0, 10))
+    ttk.Label(frame_max_len, text="Maximum sequence size (bp) [optional]:").grid(row=0, column=0, sticky="w", padx=(0, 10))
     entry_max_len = ttk.Entry(frame_max_len, width=20)
     entry_max_len.grid(row=0, column=1, sticky="ew")
     frame_max_len.columnconfigure(1, weight=1)
@@ -1127,7 +1158,7 @@ try:
     # ---- Frame 4 ----
     frame4, content4 = create_centered_frame()
 
-    label_title = ttk.Label(content4, text="Step 4: Additional options", font=("Segoe UI", 18, "bold"))
+    label_title = ttk.Label(content4, text="Step 4: Additional options", style="Title.TLabel")
     label_title.pack(pady=(0, 20))
 
     var_extract_all_genes = tk.BooleanVar(value=True)
@@ -1136,7 +1167,7 @@ try:
 
     chk_extract_all_genes = ttk.Checkbutton(
         content4,
-        text="🌟 Extract all annotated genes separately [optional]",
+        text="Extract all annotated genes separately [optional]",
         variable=var_extract_all_genes,
         command=lambda: update_extraction_options(),
         style="Bold.TCheckbutton"
@@ -1145,10 +1176,10 @@ try:
 
     warning_extract_all_genes = ttk.Label(
         content4,
-        text=("⚠️ WARNING: Gene extraction will be limited to the selected synonym dictionary. "
+        text=("Warning: Gene extraction will be limited to the selected synonym dictionary. "
               "For example, when selecting 'plant_chloro', only chloroplast genes will be extracted."
               "This is automatically required in 'Flexible' Mode, but optional in 'Strict' and 'Unconstrained' modes."),
-        wraplength=550, justify="center", font=("Segoe UI", 12)
+        wraplength=550, justify="center", style="Muted.TLabel"
     )
     var_extract_all_genes.trace_add("write", update_extraction_warning)
 
@@ -1168,8 +1199,8 @@ try:
 
     ttk.Label(
         content4,
-        text="🔑 NCBI API key [optional]:",
-        font=("Segoe UI", 14),
+        text="NCBI API key [optional]:",
+        style="Subtitle.TLabel",
     ).pack(anchor="center", pady=(12, 5))
     entry_api_key = ttk.Entry(content4, width=52)
     entry_api_key.pack(anchor="center", padx=5, pady=(0, 8))
@@ -1178,7 +1209,7 @@ try:
         text="Recommended for larger searches. The key is not written to the output log.",
         wraplength=520,
         justify="center",
-        font=("Segoe UI", 12),
+        style="Muted.TLabel",
     ).pack(anchor="center", padx=5, pady=(0, 8))
 
     var_org_type.trace_add("write", update_checkbox_overlay_state)
@@ -1195,14 +1226,14 @@ try:
     # ---- Frame 5 ----
     frame5, content5 = create_centered_frame()
 
-    label_title = ttk.Label(content5, text="Step 5: Final options", font=("Segoe UI", 18, "bold"))
+    label_title = ttk.Label(content5, text="Step 5: Final options", style="Title.TLabel")
     label_title.pack(pady=(0, 20))
 
-    ttk.Label(content5, text="📧 User e-mail to access NCBI database:").pack(anchor="center", pady=(10, 5))
+    ttk.Label(content5, text="User e-mail to access NCBI database:").pack(anchor="center", pady=(10, 5))
     entry_email = ttk.Entry(content5, width=60)
     entry_email.pack(anchor="w", pady=(0, 10))
 
-    ttk.Label(content5, text="🗂️ Set output folder:").pack(anchor="center", pady=(10, 5))
+    ttk.Label(content5, text="Set output folder:").pack(anchor="center", pady=(10, 5))
     frame_path = ttk.Frame(content5)
     frame_path.pack(fill="x", pady=(0, 10), padx=0)
     path_var = tk.StringVar()
@@ -1213,7 +1244,7 @@ try:
     frame_path.columnconfigure(0, weight=1)
 
     folder_name_var = tk.StringVar()
-    ttk.Label(content5, text="📁 Folder name to create inside selected location [optional]:").pack(anchor="center", pady=(5, 5))
+    ttk.Label(content5, text="Folder name to create inside selected location [optional]:").pack(anchor="center", pady=(5, 5))
     frame_subfolder = ttk.Frame(content5)
     frame_subfolder.pack(fill="x", padx=0, pady=(0, 10))
     entry_folder_name = ttk.Entry(frame_subfolder, textvariable=folder_name_var, width=50)
@@ -1222,13 +1253,11 @@ try:
     btn_previous5 = ttk.Button(content5, text="◀ Previous", command=previous_frame)
     btn_previous5.pack(pady=25)
 
-    btn = tk.Button(
+    btn = ttk.Button(
         content5,
-        text="💾 Search and download sequences",
+        text="Search and download sequences",
         command=start_download,
-        bg="gray", fg="black",
-        font=("Segoe UI", 14, "bold"),
-        padx=10, pady=6
+        style="Primary.TButton",
     )
     btn.pack(pady=(10, 0))
 
