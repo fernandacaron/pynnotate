@@ -111,13 +111,60 @@ abrir porque extrai os componentes em uma pasta temporária a cada execução.
 Não acrescente `--onefile` ao comando que usa um `.spec`: essa característica
 precisa estar definida dentro do próprio arquivo `.spec`.
 
-## 4. Compilar no Linux
+## 4. Compilar no Linux (Ubuntu ou WSL)
+
+Execute estes comandos em um terminal Ubuntu/Linux, na raiz do repositório
+(a pasta que contém `Pynnotate_linux.spec`). O PyInstaller deve ser executado
+no Linux para gerar o aplicativo Linux; uma build Windows precisa ser feita
+no Windows.
+
+Instale Python, suporte a ambientes virtuais e Tkinter:
 
 ```bash
+sudo apt update
+sudo apt install python3 python3-venv python3-pip python3-tk
+```
+
+Crie e ative o ambiente virtual. Use um ambiente Linux separado do `.venv`
+criado no Windows:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Confirme que está usando o Python do ambiente virtual e instale as
+dependências:
+
+```bash
+which python
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt -r requirements-build.txt
+```
+
+Remova builds anteriores, se houver, e gere o aplicativo:
+
+```bash
+rm -rf build dist
 python -m PyInstaller --clean --noconfirm Pynnotate_linux.spec
 ```
 
-Saída: `dist/Pynnotate/Pynnotate`. Distribua a pasta `dist/Pynnotate` completa.
+O executável será `dist/Pynnotate/Pynnotate`. Teste-o com:
+
+```bash
+./dist/Pynnotate/Pynnotate
+```
+
+Distribua a pasta `dist/Pynnotate` completa — não apenas o executável. Em WSL,
+a janela gráfica requer WSLg ou um servidor gráfico configurado. Depois de
+testar, os artefatos podem ser removidos sem afetar o código-fonte:
+
+```bash
+rm -rf build dist
+```
+
+Não reutilize o `.venv` do Windows no Ubuntu/WSL ou vice-versa; cada sistema
+precisa de seu próprio ambiente virtual e build.
 
 ## 5. Teste mínimo antes da distribuição
 

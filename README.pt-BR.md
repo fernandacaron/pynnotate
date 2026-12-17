@@ -129,6 +129,9 @@ Para facilitar o uso, disponibilizamos uma versão gráfica pronta para uso, emp
 3. Instale/descompacte o arquivo e execute o programa clicando no ícone
 4. A interface gráfica abrirá, permitindo configurar e executar todas as funções do programa sem usar o terminal
 
+Para gerar uma build Linux a partir do código-fonte, siga o
+[guia de compilação](BUILD.pt-BR.md#4-compilar-no-linux-ubuntu-ou-wsl).
+
 ---
 
 ## 🧪 Exemplo de uso
@@ -271,7 +274,7 @@ Descrição: Priorizar indivíduos com mais genes (válido para mitocondriais)
 
 ##### `--add_synonyms`
 
-Descrição: Sinônimos adicionais de nomes de genes em formato JSON. O pynnotate já inclui um dicionário interno de sinônimos de nomes de genes para auxiliar na extração. Você pode fornecer sinônimos adicionais para genes não reconhecidos automaticamente. Recomendamos executar o programa primeiro para identificar quaisquer sinônimos de genes não reconhecidos. Adicione quaisquer sinônimos ausentes aqui para melhorar a correspondência.
+Descrição: Sinônimos adicionais de nomes de genes em formato JSON. O Pynnotate já inclui um dicionário interno para auxiliar na extração. Na interface gráfica, o editor interativo permite informar a chave e adicionar cada sinônimo em uma linha, revisar o JSON gerado e selecionar entradas para edição. Também é possível colar um dicionário no campo dedicado. Pela linha de comando, informe o dicionário JSON no arquivo de configuração.
 
 **⚠️ ATENÇÃO**: Ao selecionar o tipo de genoma e adicionar sinônimos, eles serão incorporados ao dicionário interno para aquele tipo específico de genoma. No entanto, se o tipo de genoma selecionado for 'other', apenas os sinônimos fornecidos pelo usuário serão usados.
 
@@ -342,6 +345,79 @@ Um guia passo a passo para iniciantes está em
 Contribuições são bem-vindas! Este projeto é de código aberto e livre para fins acadêmicos. 
 
 Para relatar bugs, solicitar recursos ou enviar melhorias, abra uma issue ou um pull request.
+
+### Organização do código e arquitetura de serviços
+
+A partir desta versão, o Pynnotate separa a aplicação em interfaces e serviços.
+As interfaces gráfica e de terminal iniciam os fluxos de busca e download, mas
+não concentram regras de negócio. A coordenação desses fluxos fica em
+`pynnotate/main/services/`; operações específicas ficam separadas por
+responsabilidade:
+
+```text
+projeto/
+├── pynnotate/
+│   ├── pynnotate_graphic.py
+│   ├── pynnotate.py
+│   ├── main/
+│   │   ├── main.py                 # Fachada de compatibilidade
+│   │   ├── synonym_updates.py
+│   │   └── services/
+│   │       ├── common_service.py
+│   │       ├── genbank_service.py
+│   │       ├── gene_service.py
+│   │       ├── metadata_service.py
+│   │       ├── query_service.py
+│   │       ├── search_workflow_service.py
+│   │       └── download_workflow_service.py
+│   ├── graphic/
+│   ├── terminal/
+│   ├── data/
+│   └── examples/
+├── tests/
+├── scripts/
+├── pyproject.toml
+├── requirements.txt
+├── requirements-build.txt
+├── Pynnotate_linux.spec
+├── Pynnotate_mac.spec
+├── Pynnotate_win.spec
+└── Pynnotate_win_onefile.spec
+```
+
+#### Por que usamos serviços
+
+Anteriormente, `main.py` concentrava lógica de consulta, interpretação de
+respostas, manipulação de genes, metadados e coordenação do download. Essa
+organização dificultava testes, mudanças isoladas e evolução por várias pessoas.
+Os serviços resolvem esse problema ao aplicar uma separação clara:
+
+- **Isolamento de regras:** cada serviço possui uma responsabilidade limitada e pode ser testado independentemente.
+- **Menor acoplamento:** alterações no formato de saída ou na GUI não precisam alterar diretamente a consulta ao GenBank.
+- **Reutilização:** terminal e GUI podem usar os mesmos fluxos e regras sem duplicar código.
+- **Evolução segura:** uma correção ou otimização fica próxima da operação responsável por ela.
+- **Compatibilidade:** `main.py` continua expondo os imports antigos, permitindo que integrações existentes migrem aos poucos.
+- **Testabilidade:** serviços puros podem ser testados com dados simulados, sem abrir a interface ou acessar a rede.
+
+O código novo deve seguir estas regras:
+
+| Camada | Responsabilidade | Dependências esperadas |
+|---|---|---|
+| `pynnotate.py` / `pynnotate_graphic.py` | Entrada da aplicação e interação com o usuário | Serviços |
+| `main/services/*` | Regras e operações do domínio | Módulos técnicos e dados locais |
+| `main/synonym_updates.py` | Atualização e validação da base de sinônimos | Dados locais e HTTP |
+| `main/main.py` | Fachada temporária para compatibilidade | Serviços |
+
+Um novo recurso deve começar no serviço que representa sua responsabilidade.
+Por exemplo, uma operação relacionada a genes deve ser definida em
+`pynnotate.main.services.gene_service`, não em `main.py` ou diretamente na GUI.
+Quando um serviço tiver muitas regras, ele pode ser dividido em módulos menores;
+não deve voltar a concentrar toda a aplicação. Interfaces devem apenas coletar
+entradas, chamar serviços e apresentar resultados ou erros.
+
+A direção recomendada é: **interface → workflow service → serviços especializados**.
+É preferível usar funções pequenas e explícitas e adicionar testes em
+`tests/` para o serviço alterado.
 
 ---
 

@@ -355,11 +355,25 @@ def build_synonym_snapshot(org_type, effective_map, custom_synonyms_applied=Fals
 
 
 def export_effective_synonyms(org_type, user_synonyms=None):
-    official_map = get_official_alias_map(org_type)
-    effective_map = {gene: aliases.copy() for gene, aliases in official_map.items()}
+    effective_map = get_official_alias_map(org_type)
+    canonical_names = {_normalize_alias(gene): gene for gene in effective_map}
+    alias_owners = {
+        _normalize_alias(alias): gene
+        for gene, aliases in effective_map.items()
+        for alias in [gene, *aliases]
+    }
+
     for gene, aliases in (user_synonyms or {}).items():
-        if isinstance(aliases, str):
-            aliases = [aliases]
-        aliases = list(aliases or [])
-        effective_map[gene] = list(dict.fromkeys(effective_map.get(gene, []) + aliases))
+        canonical_gene = canonical_names.setdefault(_normalize_alias(gene), gene.strip())
+        aliases = [aliases] if isinstance(aliases, str) else list(aliases or [])
+        for alias in [canonical_gene, *aliases]:
+            owner = alias_owners.setdefault(_normalize_alias(alias), canonical_gene)
+            if owner != canonical_gene:
+                raise SynonymDatabaseError(
+                    f"Conflicting custom synonym: {alias!r} belongs to "
+                    f"{owner!r}, not {canonical_gene!r}."
+                )
+        existing_aliases = effective_map.get(canonical_gene, [])
+        effective_map[canonical_gene] = list(dict.fromkeys(existing_aliases + aliases))
+
     return build_synonym_snapshot(org_type, effective_map, bool(user_synonyms))

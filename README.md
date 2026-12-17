@@ -117,6 +117,9 @@ For ease of use, we provide a ready-to-use graphical version packaged as a `.app
 3. Install/unpack and run the programme by clicking its icon
 4. The graphical interface will open, allowing you to configure and run all functions without the terminal
 
+To build the Linux application from source, follow the
+[build guide](BUILD.md#linux-ubuntu-or-wsl).
+
 ---
 
 ## 🧪 Usage example
@@ -328,6 +331,79 @@ Maintainer and local-test instructions are in
 Contributions are welcome! This is an open-source project, free for academic purposes.  
 
 To report bugs, request features, or submit improvements, open an issue or pull request.
+
+### Code organization and service architecture
+
+From this version onward, Pynnotate separates the application into interfaces
+and services. The graphical and terminal interfaces start the search and
+download workflows, but do not concentrate business rules. Workflow
+coordination lives in `pynnotate/main/services/`; specific operations are
+grouped by responsibility:
+
+```text
+project/
+├── pynnotate/
+│   ├── pynnotate_graphic.py
+│   ├── pynnotate.py
+│   ├── main/
+│   │   ├── main.py                 # Backward-compatible facade
+│   │   ├── synonym_updates.py
+│   │   └── services/
+│   │       ├── common_service.py
+│   │       ├── genbank_service.py
+│   │       ├── gene_service.py
+│   │       ├── metadata_service.py
+│   │       ├── query_service.py
+│   │       ├── search_workflow_service.py
+│   │       └── download_workflow_service.py
+│   ├── graphic/
+│   ├── terminal/
+│   ├── data/
+│   └── examples/
+├── tests/
+├── scripts/
+├── pyproject.toml
+├── requirements.txt
+├── requirements-build.txt
+├── Pynnotate_linux.spec
+├── Pynnotate_mac.spec
+├── Pynnotate_win.spec
+└── Pynnotate_win_onefile.spec
+```
+
+#### Why services are used
+
+Previously, `main.py` concentrated query handling, response interpretation,
+gene manipulation, metadata processing, and download coordination. This made
+isolated changes, testing, and collaborative work more difficult. Services
+address this by applying clear separation of responsibilities:
+
+- **Rule isolation:** each service has a limited responsibility and can be tested independently.
+- **Lower coupling:** changes to output formats or the GUI do not need to modify GenBank access directly.
+- **Reusability:** terminal and GUI can use the same workflows and rules without duplicating code.
+- **Safe evolution:** fixes and optimisations stay close to the operation that owns them.
+- **Compatibility:** `main.py` still exposes the legacy imports, allowing existing integrations to migrate gradually.
+- **Testability:** pure services can be tested with mock data without opening the interface or accessing the network.
+
+New code should follow these rules:
+
+| Layer | Responsibility | Expected dependencies |
+|---|---|---|
+| `pynnotate.py` / `pynnotate_graphic.py` | Application entry points and user interaction | Services |
+| `main/services/*` | Domain rules and operations | Technical modules and local data |
+| `main/synonym_updates.py` | Synonym database update and validation | Local data and HTTP |
+| `main/main.py` | Temporary compatibility facade | Services |
+
+A new feature should start in the service representing its responsibility. For
+example, a gene-related operation belongs in
+`pynnotate.main.services.gene_service`, not in `main.py` or directly in the
+GUI. If a service accumulates too much logic, split it into smaller modules;
+do not let it regain responsibility for the whole application. Interfaces
+should collect inputs, call services, and present results or errors.
+
+The recommended direction is: **interface → workflow service → specialised services**.
+Prefer small, explicit functions and add tests under `tests/` for the service
+being changed.
 
 ---
 

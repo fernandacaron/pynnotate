@@ -22,6 +22,7 @@ from pynnotate.main.main import (
     standardize_organism,
 )
 from pynnotate.main import synonym_updates
+from pynnotate.main.services.common_service import combine_synonym_inputs
 from pynnotate.graphic.utils import copy_text_to_clipboard, format_elapsed_time
 from scripts.build_synonym_database import build_database
 
@@ -224,7 +225,10 @@ class RegressionTests(unittest.TestCase):
                 "add_synonyms": {},
             }
 
-            with patch("pynnotate.main.main.make_query", return_value=(["ABC123"], "COI AND Anura")):
+            with patch(
+                "pynnotate.main.services.search_workflow_service.make_query",
+                return_value=(["ABC123"], "COI AND Anura"),
+            ):
                 with patch.object(builtins, "input", return_value="n"):
                     begin_search(config)
 
@@ -262,7 +266,7 @@ class RegressionTests(unittest.TestCase):
             fake_root = object()
 
             with patch(
-                "pynnotate.main.main.make_query",
+                "pynnotate.main.services.search_workflow_service.make_query",
                 return_value=(["ABC123"], full_query),
             ):
                 with patch(
@@ -315,14 +319,19 @@ class RegressionTests(unittest.TestCase):
                 "unique": True,
             }
 
-            with patch("pynnotate.main.main.report_message") as report:
+            with patch(
+                "pynnotate.main.services.search_workflow_service.report_message"
+            ) as report:
                 begin_search(config)
 
             self.assertFalse(output_dir.exists())
             self.assertIn("requires 'Separate gene extraction'", report.call_args.args[0])
 
     def test_api_key_is_forwarded_to_entrez_search(self):
-        with patch("pynnotate.main.main.search_genbank", return_value=[]) as search:
+        with patch(
+            "pynnotate.main.services.query_service.search_genbank",
+            return_value=[],
+        ) as search:
             make_query(
                 "researcher@example.org", {"COI": ["COI"]}, "COI", "Anura",
                 False, False, False, "", "", "", "", False, "secret-key",
@@ -487,7 +496,8 @@ class RegressionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             with patch.dict(sys.modules, {"Bio": fake_bio, "tqdm": fake_tqdm}):
                 with patch(
-                    "pynnotate.main.main.fetch_with_retry", return_value=records
+                    "pynnotate.main.services.download_workflow_service.fetch_with_retry",
+                    return_value=records,
                 ):
                     download_sequences(
                         "researcher@example.org",
@@ -631,7 +641,10 @@ class RegressionTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temp_dir:
             with patch.dict(sys.modules, {"Bio": fake_bio, "tqdm": fake_tqdm}):
-                with patch("pynnotate.main.main.fetch_with_retry", return_value=[record]):
+                with patch(
+                    "pynnotate.main.services.download_workflow_service.fetch_with_retry",
+                    return_value=[record],
+                ):
                     download_sequences(
                         "researcher@example.org", ["ABC123"], temp_dir,
                         ["organism"], {"COI": ["COI"], "COII": ["COII"]},
@@ -663,6 +676,30 @@ class RegressionTests(unittest.TestCase):
             )
             self.assertEqual(synonym_snapshot["genome_type"], "animal_mito")
             self.assertEqual(synonym_snapshot["synonyms"]["COI"], ["COI"])
+
+
+class SynonymInputTests(unittest.TestCase):
+    def test_combines_pasted_and_interactive_synonyms_without_duplicates(self):
+        result = combine_synonym_inputs(
+            '{"CYTB": ["CYTOCHROME B"], "COI": ["CO1"]}',
+            {"CYTB": ["CYT B"], "ND1": ["NAD1"]},
+        )
+
+        self.assertEqual(
+            result,
+            {
+                "CYTB": ["CYTOCHROME B", "CYT B"],
+                "COI": ["CO1"],
+                "ND1": ["NAD1"],
+            },
+        )
+
+    def test_rejects_invalid_pasted_synonym_input(self):
+        with self.assertRaisesRegex(ValueError, "Could not parse"):
+            combine_synonym_inputs("{not valid JSON")
+
+        with self.assertRaisesRegex(ValueError, "mapping"):
+            combine_synonym_inputs("- COI")
 
 
 class SynonymUpdateTests(unittest.TestCase):

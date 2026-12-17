@@ -19,3 +19,5 @@ venv/
 .DS_Store
 Thumbs.db
 __MACOSX/
+
+/.venv-wsl/
