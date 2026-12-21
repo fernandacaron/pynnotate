@@ -1,7 +1,7 @@
 ###### config.yaml for Pynnotate ######
 
 type: animal_mito # REQUIRED: Type of DNA (animal_mito, plant_mito, plant_chloro, other)"
-email: fernandacaron@hotmail.com # REQUIRED: User e-mail to access NCBI database
+email: user@email.com # REQUIRED: User e-mail to access NCBI database
 api_key: # Optional NCBI API key (recommended for larger searches)
 output: . # Output folder (will be created if it does not exist)
 folder: test
