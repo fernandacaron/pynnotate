@@ -116,12 +116,12 @@ def get_args():
     optional.add_argument("-f", "--filter_mode", "--filter-mode",
                         required=False,
                         choices=["unconstrained", "flexible", "strict"],
-                        default="unconstrained",
+                        default=None,
                         help=(
                             "Filtering mode: \n"
                             "  'unconstrained' = include all sequences \n"
                             "  'flexible' = allow multiple sequences per species if they have new genes (e.g. supermatrix)\n"
-                            "  'strict' = include only one sequence per species, prioritizing individuals with more genes\n\n"
+                            "  'strict' = retain one individual per species across accessions, prioritizing individuals with more genes\n\n"
                             "  ⚠️  In 'strict' mode, filtering is based on the genes available in the selected gene dictionary and/or any user-provided gene dictionary\n"
                             "  ⚠️  When 'unconstrained' mode is used in combination with separate gene extraction, the downloaded sequences will correspond to the gene set in the selected and/or user-provided dictionary"
                             )
@@ -171,7 +171,7 @@ def get_args():
                         help="Refine your search terms to Chloroplast")
     optional.add_argument("--annotated",
                         action="store_true", 
-                        help="Delete unannotated records")
+                        help="Exclude UNVERIFIED in Entrez searches")
     optional.add_argument("--header",
                         type=str,
                         help="Header fields (Genbank fields)",
@@ -181,7 +181,7 @@ def get_args():
                         help="Include GenBank ID in fasta header")
     optional.add_argument("--prioritize", 
                         action="store_true",
-                        help="Prioritize individual with more genes (mitochondrial)")
+                        help="Legacy alias for --filter-mode strict")
     optional.add_argument("--add_synonyms", 
                         type=json.loads,
                         default={},
@@ -224,12 +224,19 @@ def get_args():
     return args, parser
 
 
+def launch_gui():
+    import runpy
+    runpy.run_module("pynnotate.pynnotate_graphic", run_name="__main__")
+
+
 def main():
     args, parser = get_args()
     config = load_config(args.config)
     final_config = merge_args_with_config(config, args, parser)
 
-    selected_mode = final_config.get("filter_mode", "unconstrained")
+    selected_mode = args.filter_mode or ("strict" if args.prioritize else final_config.get("filter_mode") or ("strict" if final_config.get("prioritize") else "unconstrained"))
+    if selected_mode not in ("unconstrained", "strict", "flexible"):
+        parser.error("Invalid filter_mode")
 
     if selected_mode == "strict":
         prioritize_more_genes = True

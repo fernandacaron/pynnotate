@@ -1,4 +1,4 @@
-# Compilando o Pynnotate 1.0.2rc1
+# Compilando o Pynnotate 1.1.0
 
 O PyInstaller precisa ser executado no sistema operacional de destino. Por
 isso, compile a versão Windows no Windows, a versão macOS no macOS e a versão

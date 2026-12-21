@@ -36,7 +36,6 @@ alias_map_animal = {
     "tRNA-Trp": ["TRNA TRP", "TRNA-TRP", "TRNA_TRP", "TRNW", "TRNW TCA", "TRNW(UCA)", "TRNW-UCA", "TRNW(TCA)", "TRNW(TGA)", "TRNW-TCA"],
     "tRNA-Tyr": ["TRNA TYR", "TRNA-TYR", "TRNA_TYR", "TRNY", "TRNY GTA", "TRNY(GUA)", "TRNY-GUA", "TRNY(GTA)", "TRNY(TAC)", "TRNY-GTA", "TRNA-TRY"],
     "tRNA-Val": ["TRNA-VAL", "TRNA_VAL", "TRNV", "TRNV TAC", "TRNV(UAC)", "TRNV-UAC", "TRNV(TAC)", "TRNV-TAC", "TRNV(GTA)"],
-    "H1": ["contains 12S ribosomal RNA, tRNA-Val, and 16S ribosomal RNA"]
 } 
 
 alias_map_nuclear_animal = {

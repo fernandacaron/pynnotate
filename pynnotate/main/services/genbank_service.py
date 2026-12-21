@@ -20,21 +20,30 @@ def search_genbank(email, query, retmax, usehistory=None, download=None, api_key
 		else: 
 			return search_results["IdList"]
 
-def fetch_with_retry(ids=None, rettype="gb", retmode="text", **kwargs):
+def fetch_with_retry(ids=None, rettype="gb", retmode="text", checkpoint=None, offset=0, expected=None, **kwargs):
 
 	from http.client import IncompleteRead
 	from Bio import Entrez, SeqIO
 	import time
 
+	from io import StringIO
+	if checkpoint:
+		cached = checkpoint.read(offset)
+		if cached:
+			return list(SeqIO.parse(StringIO(cached), "genbank"))
 	last_error = None
 	for try_n in range(3):
 		try:
 			if ids:
-				with Entrez.efetch(db="nucleotide", id=ids, rettype=rettype, retmode=retmode, **kwargs) as handle:
-					return list(SeqIO.parse(handle, "genbank"))
-			else:
-				with Entrez.efetch(db="nucleotide", rettype=rettype, retmode=retmode, **kwargs) as handle:
-					return list(SeqIO.parse(handle, "genbank"))
+				kwargs["id"] = ids
+			with Entrez.efetch(db="nucleotide", rettype=rettype, retmode=retmode, **kwargs) as handle:
+				raw = handle.read()
+			records = list(SeqIO.parse(StringIO(raw), "genbank"))
+			if not records or not raw.rstrip().endswith("//") or (expected and len(records) != expected):
+				raise ValueError("Incomplete GenBank batch")
+			if checkpoint:
+				checkpoint.write(offset, raw)
+			return records
 		except IncompleteRead as e:
 			last_error = e
 			report_message(f"Incomplete response from GenBank, try {try_n+1}/3...", "warning", "Warning")

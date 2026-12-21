@@ -1,6 +1,6 @@
 [project]
 name = "pynnotate"
-version = "1.0.2rc1"
+version = "1.1.0"
 description = "Pynnotate is a tool for searching, downloading, and automatically annotating genetic sequences from GenBank"
 authors = [
     { name="Fernanda S. Caron", email="fernandadesouzacaron@gmail.com" }
@@ -8,17 +8,20 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.8"
 dependencies = [
-    "biopython",
-    "openpyxl",
-    "tqdm",
-    "pyyaml",
-    "pillow",
-    "screeninfo",
+    "biopython>=1.80",
+    "openpyxl>=3.1",
+    "tqdm>=4.60",
+    "pyyaml>=6.0",
+    "pillow>=9.0",
+    "screeninfo>=0.8",
     "certifi"
 ]
 
 [project.scripts]
 pynnotate = "pynnotate.pynnotate:main"
+
+[project.gui-scripts]
+pynnotate-gui = "pynnotate.pynnotate:launch_gui"
 
 [tool.setuptools.package-data]
 pynnotate = [

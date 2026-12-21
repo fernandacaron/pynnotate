@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Pynnotate, please cite it as below."
+title: "Pynnotate"
+abstract: "A tool for searching, downloading, and automatically annotating genetic sequences from GenBank."
+version: 1.1.0
+license: MIT
+repository-code: "https://github.com/fernandacaron/pynnotate"
+authors:
+  - family-names: Caron
+    given-names: Fernanda de Souza
+    orcid: "https://orcid.org/0000-0002-1884-6157"
+  - family-names: Magalhães
+    given-names: Felipe de Medeiros
+  - family-names: Salles
+    given-names: Matheus M. A.
+  - family-names: Nunes
+    given-names: Bernardo
+  - family-names: Domingos
+    given-names: Fabricius M. C. B.

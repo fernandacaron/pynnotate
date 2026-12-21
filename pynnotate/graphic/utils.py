@@ -20,13 +20,13 @@ def configure_app_theme(root):
         style.theme_use("clam")
 
     default_font = tkfont.nametofont("TkDefaultFont")
-    default_font.configure(size=10)
+    default_font.configure(size=12)
     text_font = tkfont.nametofont("TkTextFont")
-    text_font.configure(family=default_font.cget("family"), size=10)
+    text_font.configure(family=default_font.cget("family"), size=12)
     fixed_font = tkfont.nametofont("TkFixedFont")
-    fixed_font.configure(size=10)
+    fixed_font.configure(size=12)
 
-    style.configure(".", font=("TkDefaultFont", 10), foreground=palette["foreground"])
+    style.configure(".", font=("TkDefaultFont", 12), foreground=palette["foreground"])
     style.configure("TFrame", background=palette["background"])
     style.configure("Surface.TFrame", background=palette["surface"])
     style.configure(
@@ -47,12 +47,12 @@ def configure_app_theme(root):
     )
     style.configure(
         "Title.TLabel",
-        font=("TkDefaultFont", 16, "bold"),
+        font=("TkDefaultFont", 17, "bold"),
         foreground=palette["foreground"],
     )
     style.configure(
         "Subtitle.TLabel",
-        font=("TkDefaultFont", 12, "bold"),
+        font=("TkDefaultFont", 13, "bold"),
         foreground=palette["foreground"],
     )
     style.configure(
@@ -76,7 +76,7 @@ def configure_app_theme(root):
         background=palette["primary"],
         foreground="#FFFFFF",
         padding=(16, 9),
-        font=("TkDefaultFont", 10, "bold"),
+        font=("TkDefaultFont", 12, "bold"),
     )
     style.map(
         "Primary.TButton",
@@ -115,8 +115,8 @@ def configure_app_theme(root):
         padding=4,
     )
     style.map("TRadiobutton", background=[("active", palette["background"])])
-    style.configure("Bold.TCheckbutton", font=("TkDefaultFont", 11, "bold"))
-    style.configure("type.TRadiobutton", font=("TkDefaultFont", 11))
+    style.configure("Bold.TCheckbutton", font=("TkDefaultFont", 12, "bold"))
+    style.configure("type.TRadiobutton", font=("TkDefaultFont", 12))
     style.configure(
         "TLabelframe",
         background=palette["background"],
@@ -127,7 +127,7 @@ def configure_app_theme(root):
         "TLabelframe.Label",
         background=palette["background"],
         foreground=palette["foreground"],
-        font=("TkDefaultFont", 10, "bold"),
+        font=("TkDefaultFont", 12, "bold"),
     )
     style.configure(
         "Treeview",
@@ -147,7 +147,7 @@ def configure_app_theme(root):
         background="#E7EDF5",
         foreground=palette["foreground"],
         padding=(8, 6),
-        font=("TkDefaultFont", 10, "bold"),
+        font=("TkDefaultFont", 12, "bold"),
     )
     style.configure(
         "Horizontal.TProgressbar",
@@ -231,7 +231,7 @@ def confirm_query_download(root, record_count, query):
         container,
         height=13,
         wrap="word",
-        font=("TkFixedFont", 10),
+        font=("TkFixedFont", 12),
         background="#FFFFFF",
         foreground="#263449",
         insertbackground="#263449",
@@ -431,25 +431,26 @@ def create_loading_window_with_progress(root):
 
     win = tk.Toplevel(root)
     win.title("Downloading")
+    win.configure(background="#F3F6FA")
     root_width = root.winfo_width()
     root_height = root.winfo_height()
     root_x = root.winfo_x()
     root_y = root.winfo_y()
 
-    x = root_x + (root_width // 2) - (440 // 2)
-    y = root_y + (root_height // 2) - (155 // 2)
-    win.geometry(f"440x155+{x}+{y}")
+    x = root_x + (root_width // 2) - (480 // 2)
+    y = root_y + (root_height // 2) - (164 // 2)
+    win.geometry(f"480x164+{x}+{y}")
     win.transient(root)
     win.grab_set()
     ttk.Label(
         win,
-        text="Downloading and processing GenBank data...\nPlease wait.",
+        text="Processing GenBank data\nPlease wait.",
         style="Subtitle.TLabel",
         justify="center",
     ).pack(pady=(10, 5))
     progress_var = tk.DoubleVar()
-    progress = ttk.Progressbar(win, orient="horizontal", mode="determinate", maximum=100, length=330, variable=progress_var)
-    progress.pack(pady=(5, 7))
+    progress = ttk.Progressbar(win, orient="horizontal", mode="determinate", maximum=100, length=380, variable=progress_var)
+    progress.pack(pady=(7, 10))
 
     timer_state = {"started_at": time.monotonic(), "running": True}
     win._pynnotate_timer_state = timer_state
@@ -508,7 +509,7 @@ def show_help(root):
     label_code = ttk.Label(
         help_window,
         text=example_text,
-        font=("TkFixedFont", 10),
+        font=("TkFixedFont", 12),
         justify="left",
         anchor="w",
         background="#E7EDF5",
@@ -558,7 +559,7 @@ def open_genome_guide(root):
         height=12,
         width=55,
         wrap="word",
-        font=("TkTextFont", 10),
+        font=("TkTextFont", 12),
         bg="#F3F6FA",
         fg="#263449",
         bd=0,
@@ -567,7 +568,7 @@ def open_genome_guide(root):
     )
     guide_widget.pack(fill="both", expand=True, padx=20, pady=(0, 10))
 
-    guide_widget.tag_configure("bold_question", font=("TkDefaultFont", 11, "bold"))
+    guide_widget.tag_configure("bold_question", font=("TkDefaultFont", 12, "bold"))
     guide_widget.tag_configure("center", justify="center")
 
     guide_widget.insert(

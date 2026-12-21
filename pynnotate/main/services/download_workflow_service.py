@@ -13,6 +13,7 @@ from pynnotate.main.services.genbank_service import (
 )
 from pynnotate.main.services.gene_service import (
     assign_flexible_taxon_labels,
+    IndexedAliases,
     build_gene_alias_lookup,
     extract_genes,
     filter_ind_by_spp,
@@ -71,6 +72,7 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 		genes_list = []
 
 	genes_selected = set()
+	alias_map = IndexedAliases(alias_map)
 	gene_alias_lookup = build_gene_alias_lookup(alias_map)
 
 	for g in genes_list:
@@ -102,6 +104,7 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 	completion_level = "info"
 	completion_title = "Success"
 	pbar = None
+	checkpoint = None
 	if ui_state is not None:
 		loading_win, progress_var, _ = ui_state
 		timer_state = getattr(loading_win, "_pynnotate_timer_state", None)
@@ -127,15 +130,18 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 
 		all_records = []
 		batch_size = 500
+		from .checkpoint import Checkpoint
+		checkpoint = Checkpoint(output_dir, [query or list(genbank_ids), batch_size])
 		ignored_ids = []
 
 		if query:
 
-			count, webenv, query_key = search_genbank(
+			count, webenv, query_key = config.get("history") or search_genbank(
 				email=email, query=query, retmax=0, usehistory="y",
 				download=True, api_key=config.get("api_key"),
 			)
 
+			checkpoint.write(-1, json.dumps([count, webenv, query_key]))
 			if root is None:
 				pbar = tqdm(total=count, desc="Downloading data from GenBank... Please wait a few minutes", unit="seq")
 
@@ -143,7 +149,7 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 
 				records = fetch_with_retry(
 					retstart=start, retmax=batch_size,
-					webenv=webenv, query_key=query_key
+					webenv=webenv, query_key=query_key, checkpoint=checkpoint, offset=start, expected=min(batch_size, count-start)
 				)
 
 				for rec in records:
@@ -161,7 +167,7 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 					if progress_var is not None:
 						root.after(0, lambda value=min(progress, 100): progress_var.set(value))
 				else:
-					pbar.update(batch_size)
+					pbar.update(len(records))
 
 		else:
 
@@ -170,7 +176,7 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 			
 			for i in range(0, len(genbank_ids), batch_size):
 				chunk = genbank_ids[i:i + batch_size]
-				records = fetch_with_retry(ids=chunk)
+				records = fetch_with_retry(ids=chunk, checkpoint=checkpoint, offset=i)
 				for rec in records:
 					try:
 						seq_string = str(rec.seq).upper()
@@ -186,29 +192,24 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 					if progress_var is not None:
 						root.after(0, lambda value=min(progress, 100): progress_var.set(value))
 				else:
-					pbar.update(batch_size)
+					pbar.update(len(records))
 
-		all_records_orig = all_records.copy()
+		checkpoint.close(complete=True)
+		checkpoint = None
+		original_count = len(all_records)
 		min_len = config.get("min_len", 0)
 		max_len = config.get("max_len", 999999)
 
+		for rec in all_records:
+			if not min_len <= len(rec.seq) <= max_len:
+				removal_reasons[rec.id].append("Outside requested record length")
 		all_records = [rec for rec in all_records if min_len <= len(rec.seq) <= max_len]
 
 		if not all_records:
 			report_message(f"No sequences kept after aplying length filter: {min_len}-{max_len}.", "error", "Error", root)
 			return
 
-		use_genes_priority = False
-
 		if prioritize_more_genes:
-			if not genes_list:
-				use_genes_priority = True
-			else:
-				num_genes = len(genes_list)
-				if num_genes > 1:
-					use_genes_priority = True
-	
-		if use_genes_priority:
 			all_records = filter_ind_by_spp(
 				all_records, alias_map, genes_selected, removal_reasons, unique_species, prioritize_more_genes
 			)
@@ -247,32 +248,16 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 						organism = feature.qualifiers["organism"][0]
 						break
 			if not organism:
-				organism = "Unknown"
+				organism = genbank_id
 
 			organism = standardize_organism(organism)
 			_, identity_source, identity_value = get_individual_identity(record)
 			record.annotations["pynnotate_individual_id"] = identity_value
 			record.annotations["pynnotate_individual_id_source"] = identity_source
 
-			current_record_genes, _ = get_record_gene_profile(
-				record, alias_map, genes_selected
-			)
-			current_record_genes = {gene.upper() for gene in current_record_genes}
-
-			if unique_species:
-				new_genes = current_record_genes - species_to_genes[organism]
-				if not new_genes:
-					removal_reasons[genbank_id].append("All genes already saved for species (flexible mode⎯unique_species enabled)")
-					continue
-
-			if prioritize_more_genes:
-				if organism in species_seen:
-					removal_reasons[genbank_id].append("Another sequence for species already added (strict mode⎯prioritize enabled)")
-					continue
-			species_seen.add(organism)
-
 			values = []
 			feature_info = {f: "" for f in fields_excel}
+			feature_info["organism"] = organism
 			feature_info["_individual_id"] = identity_value
 			feature_info["_individual_id_source"] = identity_source
 			feature_info["_taxon_label"] = record.annotations.get(
@@ -302,18 +287,12 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 			header_id = f"{base_header}_{genbank_id}" if include_id else base_header
 			original_header = header_id
 				
-			if not prioritize_more_genes:
-				suffix = 1
-				while header_id in seen_headers:
-					header_id = f"{original_header}_{genbank_id if include_id else suffix}"
-					suffix += 1
-				seen_headers.add(header_id)
-			else:
-				seen_headers.add(header_id)
-		
-			if not include_id and genbank_id in header_id:
-				header_id = header_id.replace(f"_{genbank_id}", "")
-		
+			suffix = 1
+			while header_id in seen_headers:
+				header_id = f"{original_header}_{suffix}"
+				suffix += 1
+			seen_headers.add(header_id)
+
 			record.id = header_id
 			record.description = ""
 			gene_header_id = (
@@ -330,14 +309,14 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 			overlap_records=[]
 
 			if extract_all_genes:
-
+				local = {}
 				extract_genes(
 					record,
 					gene_header_id,
 					alias_map,
 					genes_selected,
 					seen_genes,
-					gene_dict,
+					local,
 					unknown_aliases,
 					duplicated_aliases,
 					grouper_leu,
@@ -350,19 +329,19 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 				)
 				
 				if delete_overlap and org_type == "animal_mito":
-					overlap_header, overlap_name, overlap_records = overlap_animals(record, gene_dict, alias_map)
+					overlap_header, overlap_name, overlap_records = overlap_animals(record, local, alias_map)
 					if overlap_records:
 						all_log_overlap.append((overlap_header, overlap_name, overlap_records))
 
-				for gene, seqs in gene_dict.items():
-					for head, seq, seq_original_id in seqs:
-						if seq_original_id == record.annotations["original_id"]:
-							genes_found.add(gene.upper())
-							break
+				for gene, entries in local.items():
+					if entries:
+						genes_found.add(gene.upper())
+						gene_dict.setdefault(gene, []).extend(entries)
 
 			species_to_genes[organism].update(genes_found)
 
 			if not extract_all_genes or genes_found:
+				species_seen.add(organism)
 				filtered_records.append(record)
 				excel_data.append((record.annotations["original_id"], feature_info))
 				if (
@@ -372,16 +351,13 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 					taxon_label_fallbacks.append((genbank_id, header_fields))
 			else:
 				removal_reasons[genbank_id].append(
-					get_gene_extraction_failure_reason(record, alias_map, genes_selected)
+					"All genes already saved for species" if unique_species and getattr(record, "_pynn_lengths", {}) and set(g.upper() for g in record._pynn_lengths) <= species_to_genes[organism] else "Longer fragment in the same individual" if unique_species and getattr(record, "_pynn_lengths", {}) else get_gene_extraction_failure_reason(record, alias_map, genes_selected)
 				)
 				continue
 
 		if prioritize_more_genes or unique_species:
-			gene_dict = filter_largest_fragment(gene_dict)
-		
-		if unique_species:
 			gene_dict = filter_largest_fragment(gene_dict, original_id_to_species)
-		
+
 		if extract_all_genes and not genes:
 			genes_selected = set(gene_dict.keys())
 
@@ -389,24 +365,9 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 			with open(fasta_file, "w", encoding='utf-8', newline='\n') as f_out:
 				SeqIO.write(filtered_records, f_out, "fasta")
 
-		for tag, entries in grouper_leu.items():
-			if not create_directory_safely(gene_folder, root):
-				return
-			path = os.path.join(gene_folder, f"{tag}.fasta")
-			with open(path, "w", encoding='utf-8', newline='\n') as out:
-				for header, seq, oid in entries:
-					out.write(f">{header}\n{seq}\n")
-		 
-		for tag, entries in grouper_ser.items():
-			if not create_directory_safely(gene_folder, root):
-				return
-			path = os.path.join(gene_folder, f"{tag}.fasta")
-			with open(path, "w", encoding='utf-8', newline='\n') as out:
-				for header, seq, oid in entries:
-					out.write(f">{header}\n{seq}\n")
-
 		with open(log_file, "w", encoding='utf-8', newline='\n') as lf:
-			lf.write("PYNNOTATE\n")
+			from pynnotate import __version__
+			lf.write(f"PYNNOTATE {__version__}\n")
 			lf.write("\n")
 			lf.write(f"User email: {email}\n")
 			lf.write(f"Output folder: {output_dir}\n")
@@ -437,10 +398,10 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 				lf.write("[🌱 FLEXIBLE MODE ENABLED: ALLOWING MULTIPLE SEQUENCES PER SPECIES IF THEY HAVE NEW GENES]\n")
 				lf.write("Individual identity priority: specimen_voucher > isolate > GenBank ID (independent of FASTA header fields)\n")
 			elif prioritize_more_genes:
-				lf.write("[🔒 STRICT MODE: INCLUDING ONLY ONE SEQUENCE PER SPECIES, PRIORITIZING INDIVIDUALS WITH MORE GENES]\n")
+				lf.write("[🔒 STRICT MODE: INCLUDING ONE INDIVIDUAL PER SPECIES, PRIORITIZING INDIVIDUALS WITH MORE GENES]\n")
 			lf.write("\n")
 
-			lf.write(f"Total sequences found (before filters): {len(all_records_orig)}\n")
+			lf.write(f"Total sequences found (before filters): {original_count}\n")
 			lf.write(f"Total sequences saved: {len(filtered_records)}\n")
 			lf.write(f"Total species saved: {len(species_seen)}\n")
 			individuals_saved = {
@@ -482,8 +443,8 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 					lf.write(f"{gene}: {len(entries)} extracted sequences\n")
 
 				grouper_combined = list(grouper_leu.items()) + list(grouper_ser.items())
-				lf.write("\n[TRNA-LEU/SER CLUSTERINGS BY POSITIONAL PATTERN]: When using flexible mode, it's expected that some species will have more than two copies of tRNA-Leu and tRNA-Ser. This happens because GenBank entries often lack a clear specification about which copy of Leu/Ser a sequence refers to. Due to this, pynnotate strategy is that genes are extracted based on their genomic position. Therefore, it's up to the researcher to manually inspect and process these cases afterwards.\n")
-				
+				lf.write("\n[tRNA-Leu/Ser] Positional groups only. Review genomic context to assess homology.\n")
+
 				tags_set = sorted({tag for tag, _ in grouper_combined})
 				
 				for tag in tags_set:
@@ -504,7 +465,7 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 						key = f"{overlap_name} ({overlap_header})"
 						lf.write(f"[{key}]\n")
 						for g1, s1, e1, g2, s2, e2, o in overlap_records:
-							lf.write(f"⚠️ {g1} ({s1}..{e1}) overlap {g2} ({s2}..{e2}): {o} bp removed from the end of {g1}\n")
+							lf.write(f"⚠️ {g1} ({s1}..{e1}) overlap {g2} ({s2}..{e2}): {o} bp trimmed from {g1} ({e1-s1} to {e1-s1-o} bp, frame shift risk: {o % 3 != 0})\n")
 				lf.write("\n")
 
 			if unknown_aliases:
@@ -527,26 +488,29 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 				lf.write("\n")
 
 			if log_missing and genes_selected_original:
-				lf.write("[MISSING GENES] Some records did not present the genes of interest:\n")
-				for record in filtered_records:
-					found_genes = set()
-					record_id = record.annotations.get("original_id", record.id)
-					for gene, seqs in gene_dict.items():
-						for _, _, seq_original_id in seqs:
-							if seq_original_id == record_id:
-								found_genes.add(gene)
-								break
-					missing = genes_selected_original - found_genes
-					if missing:
-						name = record.annotations.get("organism", "Unknown")
-						chave = f"{name} ({record_id})"
-						lf.write(f"[{chave}]\n")
-						for gene in sorted(missing):
-							lf.write(f"⚠️ {gene} missing\n")
-						lf.write("\n")
+				by_id = defaultdict(set)
+				for gene, entries in gene_dict.items():
+					for _, _, oid in entries:
+						by_id[oid].add(gene.split("_", 1)[0] if gene.startswith("tRNA-") else gene)
+				for level in ("record", "individual", "taxon"):
+					groups = defaultdict(set)
+					for oid, meta in excel_data:
+						taxon = meta.get("organism") or oid
+						key = (taxon, oid) if level == "record" else (taxon,)
+						if level == "individual":
+							key += (meta["_individual_id_source"], meta["_individual_id"])
+						groups[key].update(by_id[oid])
+					lf.write(f"[MISSING GENES] per {level} in exported loci\n")
+					for key, present in groups.items():
+						missing = sorted(genes_selected_original - present)
+						if missing:
+							lf.write("[" + " | ".join(key) + "]\n")
+							for gene in missing:
+								lf.write(f"{gene} missing\n")
+					lf.write("\n")
 
 			if removal_reasons:
-				lf.write(f"[🔎 SEQUENCES REMOVED BY APPLIED FILTERS]: {len(all_records_orig) - len(filtered_records)}\n")
+				lf.write(f"[🔎 SEQUENCES REMOVED BY APPLIED FILTERS]: {original_count - len(filtered_records)}\n")
 				all_reasons = defaultdict(list)
 				for rec_id, reasons in removal_reasons.items():
 					for reason in reasons:
@@ -601,7 +565,7 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 
 		metadata_by_gene(gene_dict, excel_data, fields_excel, output_dir, all_records, extract_all_genes)
 
-		if extract_all_genes and len(gene_dict) > 1 and len(all_records) > 1:
+		if extract_all_genes and gene_dict:
 			matrix_conflicts = metadata_gene_vs_sample(
 				gene_dict, excel_data, header_fields, output_dir, config
 			)
@@ -629,6 +593,8 @@ def download_sequences(email, genbank_ids, output_dir, header_fields, alias_map,
 		completion_level = "error"
 		completion_title = "Error"
 	finally:
+		if checkpoint is not None:
+			checkpoint.close()
 		if timer_state is not None:
 			timer_state["running"] = False
 		if root is not None and loading_win is not None:

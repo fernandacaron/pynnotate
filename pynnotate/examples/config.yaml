@@ -1,7 +1,7 @@
 ###### config.yaml for Pynnotate ######
 
-type: animal_mito # REQUIRED: Type of DNA (animal_mito, plant_mito, plant_chloro, other)"
-email: fernandacaron@hotmail.com # REQUIRED: User e-mail to access NCBI database
+type: animal_mito # REQUIRED: Type of DNA (animal_mito, animal_nuclear, plant_mito, plant_chloro, other)"
+email: researcher@example.org # REQUIRED: User e-mail to access NCBI database
 api_key: # Optional NCBI API key (recommended for larger searches)
 output: . # Output folder (will be created if it does not exist)
 folder: test
@@ -19,12 +19,11 @@ additional: # Any additional search terms, e.g. NOT sp.
 mitochondrialgene: false # Refine your search terms to Mitochondrial gene
 mitogenome: false # Refine your search terms to Mitogenome
 chloroplast: false # Refine your search terms to Chloroplast
-annotated: true # Delete unannotated records 
+annotated: true # Exclude UNVERIFIED in Entrez searches 
 header: # Header fields (Genbank fields)
   - organism
 genbankid: true # Include GenBank ID in fasta header
 filter_mode: flexible # Unconstrained, flexible, or strict mode
-prioritize: true # Prioritize individual with more genes (mitochondrial)
 add_synonyms: # List of new synonyms
   CYTB:
   - CYTOCHROME B

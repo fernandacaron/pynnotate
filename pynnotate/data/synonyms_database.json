@@ -1,7 +1,5 @@
 {
-  "database_revision": 1,
-  "dictionary_version": "2026.08.23",
-  "schema_version": 1,
+  "database_revision": 2,
   "dictionaries": {
     "animal_mito": {
       "12S": [
@@ -169,9 +167,6 @@
         "CYT_B",
         "MT-CYB",
         "MT-CYTB"
-      ],
-      "H1": [
-        "contains 12S ribosomal RNA, tRNA-Val, and 16S ribosomal RNA"
       ],
       "ND1": [
         "MT-ND1",
@@ -510,6 +505,52 @@
         "28S RIBOSOMAL RNA",
         "LARGE SUBUNIT RRNA"
       ],
+      "BDNF": [
+        "BDNF",
+        "BRAIN-DERIVED NEUROTROPHIC FACTOR"
+      ],
+      "CMOS": [
+        "CMOS",
+        "C-MOS",
+        "OOCYTE MATURATION FACTOR MOS"
+      ],
+      "CMYC": [
+        "CMYC",
+        "C-MYC",
+        "MYC PROTO-ONCOGENE"
+      ],
+      "CMYC2": [
+        "CMYC2",
+        "MYC 2ND COPY"
+      ],
+      "CRYB": [
+        "CRYB",
+        "CRYBA1",
+        "BETA-CRYSTALLIN",
+        "BETA CRYSTALLIN",
+        "CRYBA"
+      ],
+      "CXCR4": [
+        "CXCR4",
+        "CHEMOKINE RECEPTOR"
+      ],
+      "EIF3": [
+        "EIF3",
+        "EUKARYOTIC TRANSLATION INITIATION FACTOR 3"
+      ],
+      "FIB7": [
+        "FGBI7",
+        "FIBRINOGEN BETA CHAIN INTERGENIC",
+        "FIB7",
+        "BETA-FIBRINOGEN",
+        "BFIB"
+      ],
+      "H3A": [
+        "H3A",
+        "HISTONE H3",
+        "H3",
+        "HISTONE 3"
+      ],
       "ITS1": [
         "ITS1",
         "INTERNAL TRANSCRIBED SPACER 1"
@@ -517,6 +558,30 @@
       "ITS2": [
         "ITS2",
         "INTERNAL TRANSCRIBED SPACER 2"
+      ],
+      "MC1R": [
+        "MC1R",
+        "MELANOCORTIN 1 RECEPTOR"
+      ],
+      "MYH6": [
+        "MYH6",
+        "ALPHA MYOSIN HEAVY CHAIN"
+      ],
+      "NT3": [
+        "NT3",
+        "NEUROTROPHIN 3"
+      ],
+      "OPA1": [
+        "OPA1",
+        "OPA1 MITOCHONDRIAL DYNAMIN LIKE GTPASE"
+      ],
+      "POMC": [
+        "POMC",
+        "PROOPIOMELANOCORTIN"
+      ],
+      "PTPRC": [
+        "PTPRC",
+        "PROTEIN TYROSINE PHOSPHATASE RECEPTOR TYPE C"
       ],
       "RAG1": [
         "RAG1",
@@ -530,606 +595,40 @@
         "RAG-2",
         "recombination activating protein 2"
       ],
-      "BDNF": [
-        "BDNF",
-        "BRAIN-DERIVED NEUROTROPHIC FACTOR"
-      ],
-      "CMOS": [
-        "CMOS",
-        "C-MOS",
-        "OOCYTE MATURATION FACTOR MOS"
-      ],
-      "POMC": [
-        "POMC",
-        "PROOPIOMELANOCORTIN"
-      ],
-      "TYR": [
-        "TYR",
-        "TYROSINASE",
-        "TYROSINASE PRECURSOR"
-      ],
       "RHO": [
         "RHO",
         "RHODOPSIN"
-      ],
-      "SIAH1": [
-        "SIAH1",
-        "SEVEN IN ABSENTIA 1",
-        "SEVEN IN ABSENTIA-LIKE PROTEIN 1"
-      ],
-      "CRYB": [
-        "CRYB",
-        "CRYBA1",
-        "BETA-CRYSTALLIN",
-        "BETA CRYSTALLIN",
-        "CRYBA"
-      ],
-      "TNS3": [
-        "TNS3",
-        "TENSIN 3"
       ],
       "S7": [
         "S7",
         "S7 RIBOSOMAL PROTEIN",
         "40S RIBOSOMAL PROTEIN S7"
       ],
-      "TYRP1": [
-        "TYRP1",
-        "TYROSINASE-RELATED PROTEIN 1"
-      ],
-      "EIF3": [
-        "EIF3",
-        "EUKARYOTIC TRANSLATION INITIATION FACTOR 3"
-      ],
-      "CXCR4": [
-        "CXCR4",
-        "CHEMOKINE RECEPTOR"
-      ],
-      "NT3": [
-        "NT3",
-        "NEUROTROPHIN 3"
-      ],
-      "FIB7": [
-        "FGBI7",
-        "FIBRINOGEN BETA CHAIN INTERGENIC",
-        "FIB7",
-        "BETA-FIBRINOGEN",
-        "BFIB"
-      ],
-      "MYH6": [
-        "MYH6",
-        "ALPHA MYOSIN HEAVY CHAIN"
-      ],
-      "CMYC": [
-        "CMYC",
-        "C-MYC",
-        "MYC PROTO-ONCOGENE"
-      ],
-      "CMYC2": [
-        "CMYC2",
-        "MYC 2ND COPY"
-      ],
-      "H3A": [
-        "H3A",
-        "HISTONE H3",
-        "H3",
-        "HISTONE 3"
-      ],
-      "ZEB2": [
-        "ZEB2",
-        "ZINC FINGER E-BOX BINDING HOMEBOX 2"
-      ],
-      "MC1R": [
-        "MC1R",
-        "MELANOCORTIN 1 RECEPTOR"
+      "SIAH1": [
+        "SIAH1",
+        "SEVEN IN ABSENTIA 1",
+        "SEVEN IN ABSENTIA-LIKE PROTEIN 1"
       ],
       "SNCAIP": [
         "SNCAIP",
         "ALPHA-SYNUCLEIN INTERACTING PROTEIN"
       ],
-      "PTPRC": [
-        "PTPRC",
-        "PROTEIN TYROSINE PHOSPHATASE RECEPTOR TYPE C"
-      ],
-      "OPA1": [
-        "OPA1",
-        "OPA1 MITOCHONDRIAL DYNAMIN LIKE GTPASE"
-      ]
-    },
-    "plant_mito": {
-      "26S": [
-        "26S RIBOSOMAL RNA",
-        "RRN26",
-        "26S",
-        "26S RRN",
-        "26SRRNA",
-        "26 S RIBOSOMAL RNA",
-        "26S RRNA",
-        "RRNA-26S",
-        "26S RIBOSORMAL RNA",
-        "26S-RRNA"
-      ],
-      "ATP1": [
-        "ATP1",
-        "ATPASE SUBUNIT A",
-        "ATPASE SUBUNIT 1",
-        "ATP SYNTHASE F1 SUBUNIT 1",
-        "ATP SYNTHASE F1 SUBUNIT ALPHA"
-      ],
-      "ATP4": [
-        "ATP4",
-        "ATPASE SUBUNIT 4"
-      ],
-      "ATP6": [
-        "ATP6",
-        "ATPASE6",
-        "ATPASE 6",
-        "ATP SYNTHASE 6",
-        "ATP SYNTHASE SUBUNIT 6",
-        "ATP SYNTHASE F0 SUBUNIT 6",
-        "ATPASE SUBUNIT 6",
-        "MT-ATP6",
-        "F0-ATP SYNTHASE SUBUNIT6",
-        "ATP SYTHASE SUBUNIT 6",
-        "AT6",
-        "MTATP6"
-      ],
-      "ATP6-1": [
-        "ATP6-1"
-      ],
-      "ATP6-2": [
-        "ATP6-2"
-      ],
-      "ATP8": [
-        "ATP8",
-        "ATPASE8",
-        "ATPASE 8",
-        "ATP SYNTHASE 8",
-        "ATP SYNTHASE SUBUNIT 8",
-        "ATP SYNTHASE F0 SUBUNIT 8",
-        "ATPASE SUBUNIT 8",
-        "MT-ATP8",
-        "F0-ATP SYNTHASE SUBUNIT8",
-        "ATP SYTHASE SUBUNIT 8",
-        "AT8",
-        "MTATP8"
-      ],
-      "ATP9": [
-        "ATP9",
-        "ATPASE SUBUNIT 9",
-        "ATP SYNTHASE F0 SUBUNIT 9"
-      ],
-      "COI": [
-        "CYTOCHROME C OXIDASE SUBUNIT 1",
-        "COI",
-        "COX1",
-        "CO1",
-        "COXI",
-        "CYTOCHROME C OXIDASE SUBUNIT I",
-        "COX-I",
-        "MT-CO1",
-        "CYTOCHROME OXIDASE C SUBUNIT 1",
-        "CYTOCHROME OXIDASE SUBUNIT 1",
-        "CYTOCHROME OXIDASE SUBUNIT1",
-        "CYTOCHROME C OXIDASE SUBUNIT1",
-        "CO I",
-        "CYTOCHROME OXIDASE I",
-        "CYTOCHROME OXIDASE SUBUNIT I",
-        "COX I"
-      ],
-      "COII": [
-        "CYTOCHROME C OXIDASE SUBUNIT 2",
-        "COII",
-        "COX2",
-        "COXII",
-        "CO2",
-        "CYTOCHROME C OXIDASE SUBUNIT II",
-        "COX-II",
-        "MT-CO2",
-        "CYTOCHROME OXIDASE SUBUNIT 2",
-        "CYTOCHROME OXIDASE SUBUNIT2",
-        "CYTOCHROME C OXIDASE SUBUNIT2",
-        "CO II",
-        "CYTOCHROME OXIDASE II",
-        "CYTOCHROME OXIDASE SUBUNIT II",
-        "COX II"
-      ],
-      "COII-1": [
-        "COX2-1",
-        "CYTOCHROME C OXIDASE SUBUNIT 2-1"
-      ],
-      "COIII": [
-        "CYTOCHROME C OXIDASE SUBUNIT 3",
-        "COIII",
-        "COX3",
-        "CO3",
-        "COXIII",
-        "CYTOCHROME C OXIDASE SUBUNIT III",
-        "COX-III",
-        "MT-CO3",
-        "CYTOCHROME OXIDASE C SUBUNIT 3",
-        "CYTOCHROME OXIDASE SUBUNIT 3",
-        "CYTOCHROME OXIDASE SUBUNIT3",
-        "CYTOCHROME C OXIDASE SUBUNIT3",
-        "CO III",
-        "CYTOCHROME OXIDASE III",
-        "CYTOCHROME OXIDASE SUBUNIT III",
-        "CO3 SUBUNIT 3",
-        "COX III"
-      ],
-      "CYTB": [
-        "CYTB",
-        "COB",
-        "CYT B",
-        "CB",
-        "CYTOCHROME B",
-        "CYB",
-        "MT-CYB",
-        "CYT-B",
-        "MT-CYTB",
-        "CYTOCHOROME B",
-        "CTYB",
-        "APOCYTOCHROME B"
-      ],
-      "L16": [
-        "RPL16",
-        "RIBOSOMAL PROTEIN L16"
-      ],
-      "ND1": [
-        "ND1",
-        "NADH1",
-        "NADH DEHYDROGENASE SUBUNIT 1",
-        "NAD1",
-        "MT-ND1",
-        "NADH-1",
-        "MTND1",
-        "NADH DEHYDROGENASE SUBUNIT1",
-        "NADH SUBUNIT 1",
-        "NADH DEHYDROGENASE 1",
-        "NADH DEHYDROGENASE SUBUNIT I"
-      ],
-      "ND2": [
-        "ND2",
-        "NADH2",
-        "NADH DEHYDROGENASE SUBUNIT 2",
-        "NAD2",
-        "NADH DEHYDROGENASE SUBUNIT II",
-        "NADH SUBUNIT 2",
-        "MT-ND2",
-        "NADH DEHYDROGENASE SUBUNIT2"
-      ],
-      "ND3": [
-        "ND3",
-        "NADH3",
-        "NADH DEHYDROGENASE SUBUNIT 3",
-        "NAD3",
-        "MT-ND3",
-        "NADH DEHYDROGENASE SUBUNIT3",
-        "NADH SUBUNIT 3",
-        "NADH DEHYDROGENASE SUBUNIT III"
-      ],
-      "ND4": [
-        "ND4",
-        "NADH4",
-        "NADH DEHYDROGENASE SUBUNIT 4",
-        "NAD4",
-        "MT-ND4",
-        "NADH DEHYDROGENASE SUBUNIT4",
-        "4",
-        "NADH SUBUNIT 4",
-        "NADH DEHYDROGENASE SUBUNIT IV"
-      ],
-      "ND4L": [
-        "ND4L",
-        "NADH4L",
-        "NADH DEHYDROGENASE SUBUNIT 4L",
-        "NAD4L",
-        "MT-ND4L",
-        "NADH DEHYDROGENASE SUBUNIT 4 L",
-        "NADH DEHYDROGENASE SUBUNIT4L",
-        "NADH SUBUNIT 4L",
-        "NADH DEHYDROGENASE SUBUNIT IV L"
-      ],
-      "ND5": [
-        "ND5",
-        "NADH5",
-        "NADH DEHYDROGENASE SUBUNIT 5",
-        "NAD5",
-        "MT-ND5",
-        "NADH DEHYDROGENASE SUBUNIT5",
-        "NADH SUBUNIT 5",
-        "NADH DEHYDROGENASE SUBUNIT V"
-      ],
-      "ND6": [
-        "ND6",
-        "NADH6",
-        "NADH DEHYDROGENASE SUBUNIT 6",
-        "NAD6",
-        "MT-ND6",
-        "NADH DEHYDROGENASE SUBUNIT6",
-        "NADH SUBUNIT 6",
-        "NADH DEHYDROGENASE SUBUNIT VI"
-      ],
-      "ND7": [
-        "NAD7",
-        "NADH DEHYDROGENASE SUBUNIT 7"
-      ],
-      "ND9": [
-        "ND9",
-        "NADH9",
-        "NADH DEHYDROGENASE SUBUNIT 9",
-        "NAD9",
-        "MT-ND9",
-        "NADH DEHYDROGENASE SUBUNIT9",
-        "NADH SUBUNIT 9"
-      ],
-      "PsaA": [
-        "PSAA"
-      ],
-      "S1": [
-        "RPS1",
-        "RIBOSOMAL PROTEIN S1"
-      ],
-      "S10": [
-        "RIBOSOMAL PROTEIN S10",
-        "RPS10"
-      ],
-      "S13": [
-        "RPS13",
-        "RIBOSOMAL PROTEIN S13"
-      ],
-      "S19": [
-        "RPS19",
-        "RIBOSOMAL PROTEIN S19"
-      ],
-      "SDH3": [
-        "SDH3",
-        "SUCCINATE DEHYDROGENASE SUBUNIT 3"
-      ],
-      "ccmB": [
-        "CCMB",
-        "CCB2",
-        "CCB206",
-        "CYTOCHROME C BIOGENESIS CCMB",
-        "CYTOCHROME C BIOGENESIS B"
-      ],
-      "ccmC": [
-        "CCMC",
-        "CYTOCHROME C BIOGENSIS PROTEIN C",
-        "CYTOCHROME C BIOGENESIS CCMC",
-        "CYTOCHROME C BIOGENESIS C"
-      ],
-      "ccmFC": [
-        "CCMFC",
-        "CYTOCHROME C BIOGENESIS CCMF",
-        "CYTOCHROME C BIOGENESIS FC"
-      ],
-      "ccmFN1": [
-        "CCMFN1",
-        "CB6N1",
-        "CCB382",
-        "CYTOCHROME C BIOGENESIS PROTEIN FN1",
-        "CCMFN-1"
-      ],
-      "ccmFN2": [
-        "CCMFN2",
-        "CCB203",
-        "CCB6N2",
-        "CYTOCHROME C BIOGENESIS PROTEIN FN2"
-      ],
-      "ccmFn": [
-        "CCMFN",
-        "CYTOCHROME C BIOGENESIS FN"
-      ],
-      "matR": [
-        "MATR",
-        "MATURASE PROTEIN",
-        "MAT-R"
-      ],
-      "rbcL": [
-        "RBCL"
-      ],
-      "rpl10": [
-        "RPL10",
-        "RIBOSOMAL PROTEIN L10"
-      ],
-      "rpl2": [
-        "RPL2",
-        "RIBOSOMAL PROTEIN L2"
-      ],
-      "rpl5": [
-        "RPL5",
-        "RIBOSOMAL PROTEIN L5"
-      ],
-      "rpoB": [
-        "RPOB",
-        "RNA POLYMERASE SUBUNIT BETA",
-        "RNA POLYMERASE BETA SUBUNIT"
-      ],
-      "rps12": [
-        "RPS12",
-        "RIBOSOMAL PROTEIN S12"
-      ],
-      "rps14": [
-        "RPS14",
-        "RIBOSOMAL PROTEIN S14"
-      ],
-      "rps3": [
-        "RPS3",
-        "RIBOSOMAL PROTEIN S3"
-      ],
-      "rps4": [
-        "RPS4",
-        "RIBOSOMAL PROTEIN S4"
-      ],
-      "rps7": [
-        "RPS7",
-        "RIBOSOMAL PROTEIN S7"
-      ],
-      "rrn18": [
-        "RRN18",
-        "18S RIBOSOMAL RNA"
-      ],
-      "rrn5": [
-        "RRN5",
-        "5S RIBOSOMAL RNA"
-      ],
-      "tRNA-Arg": [
-        "TRNA-ARG",
-        "TRNA_ARG",
-        "TRNR",
-        "TRNR(TCT)"
-      ],
-      "tRNA-Asn": [
-        "TRNA-ASN",
-        "TRNA_ASN",
-        "TRNN",
-        "TRNN-GUU",
-        "TRNN GTT",
-        "TRNN(GTT)",
-        "TRNN(GUU)"
-      ],
-      "tRNA-Asp": [
-        "TRNA-ASP",
-        "TRNA_ASP",
-        "TRND",
-        "TRND-GUC",
-        "TRND GTC",
-        "TRND(GTC)",
-        "TRND(GUC)"
-      ],
-      "tRNA-Cys": [
-        "TRNA-CYS",
-        "TRNA_CYS",
-        "TRNC",
-        "TRNC-GCA",
-        "TRNC GCA",
-        "TRNC(GCA)"
-      ],
-      "tRNA-Gln": [
-        "TRNA-GLN",
-        "TRNA_GLN",
-        "TRNQ",
-        "TRNQ-UUG",
-        "TRNQ TTG",
-        "TRNQ(TTG)",
-        "TRNQ(UUG)"
-      ],
-      "tRNA-Glu": [
-        "TRNA-GLU",
-        "TRNA_GLU",
-        "TRNE",
-        "TRNE-UUC",
-        "TRNE TTC",
-        "TRNE(TTC)",
-        "TRNE(UUC)"
-      ],
-      "tRNA-Gly": [
-        "TRNA-GLY",
-        "TRNA_GLY",
-        "TRNG",
-        "TRNG-UCC",
-        "TRNG TCC"
-      ],
-      "tRNA-His": [
-        "TRNA-HIS",
-        "TRNA_HIS",
-        "TRNH",
-        "TRNH-GUG",
-        "TRNH GTG",
-        "TRNH(GTG)",
-        "TRNH(GUG)"
-      ],
-      "tRNA-Ile": [
-        "TRNA-ILE",
-        "TRNA_ILE",
-        "TRNI",
-        "TRNI-CAU",
-        "TRNI(CAT)",
-        "TRNI(CAU)"
-      ],
-      "tRNA-Leu": [
-        "TRNA-LEU",
-        "TRNA_LEU",
-        "TRNL",
-        "TRNL-CAA"
-      ],
-      "tRNA-Lys": [
-        "TRNA-LYS",
-        "TRNA_LYS",
-        "TRNK",
-        "TRNK-UUU",
-        "TRNK TTT",
-        "TRNK(TTT)",
-        "TRNK(UUU)"
-      ],
-      "tRNA-Met": [
-        "TRNA-MET",
-        "TRNA_MET",
-        "TRNM",
-        "TRNM-CAU",
-        "TRNM CAT",
-        "TRNM(CAT)"
-      ],
-      "tRNA-Phe": [
-        "TRNA-PHE",
-        "TRNA_PHE",
-        "TRNF-GAA",
-        "TRNF GAA",
-        "TRNF",
-        "TRNF(GAA)"
-      ],
-      "tRNA-Pro": [
-        "TRNA-PRO",
-        "TRNA_PRO",
-        "TRNP-UGG",
-        "TRNP TGG",
-        "PROLINE TRNA",
-        "TRNP",
-        "TRNP(TGG)",
-        "TRNP(UGG)"
-      ],
-      "tRNA-Ser": [
-        "TRNA-SER",
-        "TRNA_SER",
-        "TRNS",
-        "TRNS(GGA)",
-        "TRNS(GCT)",
-        "TRNS(UGA)",
-        "TRNS(GCU)"
-      ],
-      "tRNA-Trp": [
-        "TRNA-TRP",
-        "TRNA_TRP",
-        "TRNW",
-        "TRNW-CCA",
-        "TRNW(CCA)"
-      ],
-      "tRNA-Tyr": [
-        "TRNA-TYR",
-        "TRNA_TYR",
-        "TRNY",
-        "TRNY-GUA",
-        "TRNY GTA",
-        "TRNY(GTA)",
-        "TRNY(GUA)"
-      ],
-      "tRNA-fMet": [
-        "TRNA-FMET",
-        "TRNFM-CAU",
-        "TRNFM(CAT)",
-        "TRNFM(CAU)"
-      ],
-      "tatC": [
-        "TATC",
-        "TWIN ARGININE TRANSLOCATION",
-        "TWIN-ARGININE TRANSLOCASE SUBUNIT TATC"
-      ],
-      "ycf1": [
-        "YCF1"
-      ],
-      "ycf2": [
-        "YCF2"
+      "TNS3": [
+        "TNS3",
+        "TENSIN 3"
+      ],
+      "TYR": [
+        "TYR",
+        "TYROSINASE",
+        "TYROSINASE PRECURSOR"
+      ],
+      "TYRP1": [
+        "TYRP1",
+        "TYROSINASE-RELATED PROTEIN 1"
+      ],
+      "ZEB2": [
+        "ZEB2",
+        "ZINC FINGER E-BOX BINDING HOMEBOX 2"
       ]
     },
     "plant_chloro": {
@@ -1630,6 +1129,504 @@
       "ycf2": [
         "YCF2"
       ]
+    },
+    "plant_mito": {
+      "26S": [
+        "26S RIBOSOMAL RNA",
+        "RRN26",
+        "26S",
+        "26S RRN",
+        "26SRRNA",
+        "26 S RIBOSOMAL RNA",
+        "26S RRNA",
+        "RRNA-26S",
+        "26S RIBOSORMAL RNA",
+        "26S-RRNA"
+      ],
+      "ATP1": [
+        "ATP1",
+        "ATPASE SUBUNIT A",
+        "ATPASE SUBUNIT 1",
+        "ATP SYNTHASE F1 SUBUNIT 1",
+        "ATP SYNTHASE F1 SUBUNIT ALPHA"
+      ],
+      "ATP4": [
+        "ATP4",
+        "ATPASE SUBUNIT 4"
+      ],
+      "ATP6": [
+        "ATP6",
+        "ATPASE6",
+        "ATPASE 6",
+        "ATP SYNTHASE 6",
+        "ATP SYNTHASE SUBUNIT 6",
+        "ATP SYNTHASE F0 SUBUNIT 6",
+        "ATPASE SUBUNIT 6",
+        "MT-ATP6",
+        "F0-ATP SYNTHASE SUBUNIT6",
+        "ATP SYTHASE SUBUNIT 6",
+        "AT6",
+        "MTATP6"
+      ],
+      "ATP6-1": [
+        "ATP6-1"
+      ],
+      "ATP6-2": [
+        "ATP6-2"
+      ],
+      "ATP8": [
+        "ATP8",
+        "ATPASE8",
+        "ATPASE 8",
+        "ATP SYNTHASE 8",
+        "ATP SYNTHASE SUBUNIT 8",
+        "ATP SYNTHASE F0 SUBUNIT 8",
+        "ATPASE SUBUNIT 8",
+        "MT-ATP8",
+        "F0-ATP SYNTHASE SUBUNIT8",
+        "ATP SYTHASE SUBUNIT 8",
+        "AT8",
+        "MTATP8"
+      ],
+      "ATP9": [
+        "ATP9",
+        "ATPASE SUBUNIT 9",
+        "ATP SYNTHASE F0 SUBUNIT 9"
+      ],
+      "COI": [
+        "CYTOCHROME C OXIDASE SUBUNIT 1",
+        "COI",
+        "COX1",
+        "CO1",
+        "COXI",
+        "CYTOCHROME C OXIDASE SUBUNIT I",
+        "COX-I",
+        "MT-CO1",
+        "CYTOCHROME OXIDASE C SUBUNIT 1",
+        "CYTOCHROME OXIDASE SUBUNIT 1",
+        "CYTOCHROME OXIDASE SUBUNIT1",
+        "CYTOCHROME C OXIDASE SUBUNIT1",
+        "CO I",
+        "CYTOCHROME OXIDASE I",
+        "CYTOCHROME OXIDASE SUBUNIT I",
+        "COX I"
+      ],
+      "COII": [
+        "CYTOCHROME C OXIDASE SUBUNIT 2",
+        "COII",
+        "COX2",
+        "COXII",
+        "CO2",
+        "CYTOCHROME C OXIDASE SUBUNIT II",
+        "COX-II",
+        "MT-CO2",
+        "CYTOCHROME OXIDASE SUBUNIT 2",
+        "CYTOCHROME OXIDASE SUBUNIT2",
+        "CYTOCHROME C OXIDASE SUBUNIT2",
+        "CO II",
+        "CYTOCHROME OXIDASE II",
+        "CYTOCHROME OXIDASE SUBUNIT II",
+        "COX II"
+      ],
+      "COII-1": [
+        "COX2-1",
+        "CYTOCHROME C OXIDASE SUBUNIT 2-1"
+      ],
+      "COIII": [
+        "CYTOCHROME C OXIDASE SUBUNIT 3",
+        "COIII",
+        "COX3",
+        "CO3",
+        "COXIII",
+        "CYTOCHROME C OXIDASE SUBUNIT III",
+        "COX-III",
+        "MT-CO3",
+        "CYTOCHROME OXIDASE C SUBUNIT 3",
+        "CYTOCHROME OXIDASE SUBUNIT 3",
+        "CYTOCHROME OXIDASE SUBUNIT3",
+        "CYTOCHROME C OXIDASE SUBUNIT3",
+        "CO III",
+        "CYTOCHROME OXIDASE III",
+        "CYTOCHROME OXIDASE SUBUNIT III",
+        "CO3 SUBUNIT 3",
+        "COX III"
+      ],
+      "CYTB": [
+        "CYTB",
+        "COB",
+        "CYT B",
+        "CB",
+        "CYTOCHROME B",
+        "CYB",
+        "MT-CYB",
+        "CYT-B",
+        "MT-CYTB",
+        "CYTOCHOROME B",
+        "CTYB",
+        "APOCYTOCHROME B"
+      ],
+      "L16": [
+        "RPL16",
+        "RIBOSOMAL PROTEIN L16"
+      ],
+      "ND1": [
+        "ND1",
+        "NADH1",
+        "NADH DEHYDROGENASE SUBUNIT 1",
+        "NAD1",
+        "MT-ND1",
+        "NADH-1",
+        "MTND1",
+        "NADH DEHYDROGENASE SUBUNIT1",
+        "NADH SUBUNIT 1",
+        "NADH DEHYDROGENASE 1",
+        "NADH DEHYDROGENASE SUBUNIT I"
+      ],
+      "ND2": [
+        "ND2",
+        "NADH2",
+        "NADH DEHYDROGENASE SUBUNIT 2",
+        "NAD2",
+        "NADH DEHYDROGENASE SUBUNIT II",
+        "NADH SUBUNIT 2",
+        "MT-ND2",
+        "NADH DEHYDROGENASE SUBUNIT2"
+      ],
+      "ND3": [
+        "ND3",
+        "NADH3",
+        "NADH DEHYDROGENASE SUBUNIT 3",
+        "NAD3",
+        "MT-ND3",
+        "NADH DEHYDROGENASE SUBUNIT3",
+        "NADH SUBUNIT 3",
+        "NADH DEHYDROGENASE SUBUNIT III"
+      ],
+      "ND4": [
+        "ND4",
+        "NADH4",
+        "NADH DEHYDROGENASE SUBUNIT 4",
+        "NAD4",
+        "MT-ND4",
+        "NADH DEHYDROGENASE SUBUNIT4",
+        "4",
+        "NADH SUBUNIT 4",
+        "NADH DEHYDROGENASE SUBUNIT IV"
+      ],
+      "ND4L": [
+        "ND4L",
+        "NADH4L",
+        "NADH DEHYDROGENASE SUBUNIT 4L",
+        "NAD4L",
+        "MT-ND4L",
+        "NADH DEHYDROGENASE SUBUNIT 4 L",
+        "NADH DEHYDROGENASE SUBUNIT4L",
+        "NADH SUBUNIT 4L",
+        "NADH DEHYDROGENASE SUBUNIT IV L"
+      ],
+      "ND5": [
+        "ND5",
+        "NADH5",
+        "NADH DEHYDROGENASE SUBUNIT 5",
+        "NAD5",
+        "MT-ND5",
+        "NADH DEHYDROGENASE SUBUNIT5",
+        "NADH SUBUNIT 5",
+        "NADH DEHYDROGENASE SUBUNIT V"
+      ],
+      "ND6": [
+        "ND6",
+        "NADH6",
+        "NADH DEHYDROGENASE SUBUNIT 6",
+        "NAD6",
+        "MT-ND6",
+        "NADH DEHYDROGENASE SUBUNIT6",
+        "NADH SUBUNIT 6",
+        "NADH DEHYDROGENASE SUBUNIT VI"
+      ],
+      "ND7": [
+        "NAD7",
+        "NADH DEHYDROGENASE SUBUNIT 7"
+      ],
+      "ND9": [
+        "ND9",
+        "NADH9",
+        "NADH DEHYDROGENASE SUBUNIT 9",
+        "NAD9",
+        "MT-ND9",
+        "NADH DEHYDROGENASE SUBUNIT9",
+        "NADH SUBUNIT 9"
+      ],
+      "PsaA": [
+        "PSAA"
+      ],
+      "S1": [
+        "RPS1",
+        "RIBOSOMAL PROTEIN S1"
+      ],
+      "S10": [
+        "RIBOSOMAL PROTEIN S10",
+        "RPS10"
+      ],
+      "S13": [
+        "RPS13",
+        "RIBOSOMAL PROTEIN S13"
+      ],
+      "S19": [
+        "RPS19",
+        "RIBOSOMAL PROTEIN S19"
+      ],
+      "SDH3": [
+        "SDH3",
+        "SUCCINATE DEHYDROGENASE SUBUNIT 3"
+      ],
+      "ccmB": [
+        "CCMB",
+        "CCB2",
+        "CCB206",
+        "CYTOCHROME C BIOGENESIS CCMB",
+        "CYTOCHROME C BIOGENESIS B"
+      ],
+      "ccmC": [
+        "CCMC",
+        "CYTOCHROME C BIOGENSIS PROTEIN C",
+        "CYTOCHROME C BIOGENESIS CCMC",
+        "CYTOCHROME C BIOGENESIS C"
+      ],
+      "ccmFC": [
+        "CCMFC",
+        "CYTOCHROME C BIOGENESIS CCMF",
+        "CYTOCHROME C BIOGENESIS FC"
+      ],
+      "ccmFN1": [
+        "CCMFN1",
+        "CB6N1",
+        "CCB382",
+        "CYTOCHROME C BIOGENESIS PROTEIN FN1",
+        "CCMFN-1"
+      ],
+      "ccmFN2": [
+        "CCMFN2",
+        "CCB203",
+        "CCB6N2",
+        "CYTOCHROME C BIOGENESIS PROTEIN FN2"
+      ],
+      "ccmFn": [
+        "CCMFN",
+        "CYTOCHROME C BIOGENESIS FN"
+      ],
+      "matR": [
+        "MATR",
+        "MATURASE PROTEIN",
+        "MAT-R"
+      ],
+      "rbcL": [
+        "RBCL"
+      ],
+      "rpl10": [
+        "RPL10",
+        "RIBOSOMAL PROTEIN L10"
+      ],
+      "rpl2": [
+        "RPL2",
+        "RIBOSOMAL PROTEIN L2"
+      ],
+      "rpl5": [
+        "RPL5",
+        "RIBOSOMAL PROTEIN L5"
+      ],
+      "rpoB": [
+        "RPOB",
+        "RNA POLYMERASE SUBUNIT BETA",
+        "RNA POLYMERASE BETA SUBUNIT"
+      ],
+      "rps12": [
+        "RPS12",
+        "RIBOSOMAL PROTEIN S12"
+      ],
+      "rps14": [
+        "RPS14",
+        "RIBOSOMAL PROTEIN S14"
+      ],
+      "rps3": [
+        "RPS3",
+        "RIBOSOMAL PROTEIN S3"
+      ],
+      "rps4": [
+        "RPS4",
+        "RIBOSOMAL PROTEIN S4"
+      ],
+      "rps7": [
+        "RPS7",
+        "RIBOSOMAL PROTEIN S7"
+      ],
+      "rrn18": [
+        "RRN18",
+        "18S RIBOSOMAL RNA"
+      ],
+      "rrn5": [
+        "RRN5",
+        "5S RIBOSOMAL RNA"
+      ],
+      "tRNA-Arg": [
+        "TRNA-ARG",
+        "TRNA_ARG",
+        "TRNR",
+        "TRNR(TCT)"
+      ],
+      "tRNA-Asn": [
+        "TRNA-ASN",
+        "TRNA_ASN",
+        "TRNN",
+        "TRNN-GUU",
+        "TRNN GTT",
+        "TRNN(GTT)",
+        "TRNN(GUU)"
+      ],
+      "tRNA-Asp": [
+        "TRNA-ASP",
+        "TRNA_ASP",
+        "TRND",
+        "TRND-GUC",
+        "TRND GTC",
+        "TRND(GTC)",
+        "TRND(GUC)"
+      ],
+      "tRNA-Cys": [
+        "TRNA-CYS",
+        "TRNA_CYS",
+        "TRNC",
+        "TRNC-GCA",
+        "TRNC GCA",
+        "TRNC(GCA)"
+      ],
+      "tRNA-Gln": [
+        "TRNA-GLN",
+        "TRNA_GLN",
+        "TRNQ",
+        "TRNQ-UUG",
+        "TRNQ TTG",
+        "TRNQ(TTG)",
+        "TRNQ(UUG)"
+      ],
+      "tRNA-Glu": [
+        "TRNA-GLU",
+        "TRNA_GLU",
+        "TRNE",
+        "TRNE-UUC",
+        "TRNE TTC",
+        "TRNE(TTC)",
+        "TRNE(UUC)"
+      ],
+      "tRNA-Gly": [
+        "TRNA-GLY",
+        "TRNA_GLY",
+        "TRNG",
+        "TRNG-UCC",
+        "TRNG TCC"
+      ],
+      "tRNA-His": [
+        "TRNA-HIS",
+        "TRNA_HIS",
+        "TRNH",
+        "TRNH-GUG",
+        "TRNH GTG",
+        "TRNH(GTG)",
+        "TRNH(GUG)"
+      ],
+      "tRNA-Ile": [
+        "TRNA-ILE",
+        "TRNA_ILE",
+        "TRNI",
+        "TRNI-CAU",
+        "TRNI(CAT)",
+        "TRNI(CAU)"
+      ],
+      "tRNA-Leu": [
+        "TRNA-LEU",
+        "TRNA_LEU",
+        "TRNL",
+        "TRNL-CAA"
+      ],
+      "tRNA-Lys": [
+        "TRNA-LYS",
+        "TRNA_LYS",
+        "TRNK",
+        "TRNK-UUU",
+        "TRNK TTT",
+        "TRNK(TTT)",
+        "TRNK(UUU)"
+      ],
+      "tRNA-Met": [
+        "TRNA-MET",
+        "TRNA_MET",
+        "TRNM",
+        "TRNM-CAU",
+        "TRNM CAT",
+        "TRNM(CAT)"
+      ],
+      "tRNA-Phe": [
+        "TRNA-PHE",
+        "TRNA_PHE",
+        "TRNF-GAA",
+        "TRNF GAA",
+        "TRNF",
+        "TRNF(GAA)"
+      ],
+      "tRNA-Pro": [
+        "TRNA-PRO",
+        "TRNA_PRO",
+        "TRNP-UGG",
+        "TRNP TGG",
+        "PROLINE TRNA",
+        "TRNP",
+        "TRNP(TGG)",
+        "TRNP(UGG)"
+      ],
+      "tRNA-Ser": [
+        "TRNA-SER",
+        "TRNA_SER",
+        "TRNS",
+        "TRNS(GGA)",
+        "TRNS(GCT)",
+        "TRNS(UGA)",
+        "TRNS(GCU)"
+      ],
+      "tRNA-Trp": [
+        "TRNA-TRP",
+        "TRNA_TRP",
+        "TRNW",
+        "TRNW-CCA",
+        "TRNW(CCA)"
+      ],
+      "tRNA-Tyr": [
+        "TRNA-TYR",
+        "TRNA_TYR",
+        "TRNY",
+        "TRNY-GUA",
+        "TRNY GTA",
+        "TRNY(GTA)",
+        "TRNY(GUA)"
+      ],
+      "tRNA-fMet": [
+        "TRNA-FMET",
+        "TRNFM-CAU",
+        "TRNFM(CAT)",
+        "TRNFM(CAU)"
+      ],
+      "tatC": [
+        "TATC",
+        "TWIN ARGININE TRANSLOCATION",
+        "TWIN-ARGININE TRANSLOCASE SUBUNIT TATC"
+      ],
+      "ycf1": [
+        "YCF1"
+      ],
+      "ycf2": [
+        "YCF2"
+      ]
     }
-  }
+  },
+  "dictionary_version": "2026.12.17",
+  "schema_version": 1
 }

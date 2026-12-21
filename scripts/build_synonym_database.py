@@ -29,8 +29,8 @@ DATABASE_URL = (
 def build_database():
     return {
         "schema_version": 1,
-        "database_revision": 1,
-        "dictionary_version": "2026.08.23",
+        "database_revision": 2,
+        "dictionary_version": "2026.12.17",
         "dictionaries": {
             "animal_mito": alias_map_animal,
             "animal_nuclear": alias_map_nuclear_animal,

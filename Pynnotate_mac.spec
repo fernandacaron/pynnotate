@@ -4,7 +4,7 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 
 hiddenimports = collect_submodules("Bio") + [
-    "certifi", "openpyxl", "PIL.Image", "PIL.ImageTk", "screeninfo",
+    "certifi", "openpyxl", "PIL.Image", "PIL.ImageTk", "PIL._tkinter_finder", "screeninfo",
     "tkinter", "tkinter.filedialog", "tkinter.messagebox", "tkinter.ttk",
     "tqdm.auto", "yaml",
 ]
@@ -38,5 +38,5 @@ coll = COLLECT(
 
 app = BUNDLE(
     coll, name="Pynnotate.app", icon="pynnotate/data/pynnotate.icns",
-    bundle_identifier="org.pynnotate.app", version="1.0.2rc1",
+    bundle_identifier="org.pynnotate.app", version="1.1.0",
 )

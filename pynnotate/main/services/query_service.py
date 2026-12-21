@@ -7,7 +7,7 @@ from pynnotate.main.services.common_service import (
 from pynnotate.main.services.genbank_service import search_genbank
 
 
-def make_query(email, alias_map, genes, organisms, mito, mitogenome, chloroplast, title, additional, min_len, max_len, add_unverified_exclusion, api_key=None):
+def make_query(email, alias_map, genes, organisms, mito, mitogenome, chloroplast, title, additional, min_len, max_len, add_unverified_exclusion, api_key=None, history=False, folder=None):
 
 	import logging
 
@@ -81,18 +81,16 @@ def make_query(email, alias_map, genes, organisms, mito, mitogenome, chloroplast
 		query += " NOT UNVERIFIED"
 
 	try:
-		ids = search_genbank(email, query, retmax=999999, api_key=api_key)
+		if history and folder:
+			from .checkpoint import saved_history
+			previous = saved_history(folder, query)
+			if previous:
+				return previous, query
+		ids = search_genbank(email, query, retmax=0, usehistory="y", download=True, api_key=api_key) if history else search_genbank(email, query, retmax=999999, api_key=api_key)
 	except Exception as e:
-		try:
-			import tkinter
-			from tkinter import messagebox
-			root = tkinter._default_root
-			if root is not None:
-				report_message(f"An error occurred: {e}", "error", "Error", root)
-			else:
-				raise RuntimeError
-		except:
-			report_message(f"An error occurred: {e}", "error", "Error")
-			ids = []
+		if history:
+			raise
+		report_message(f"An error occurred: {e}", "error", "Error")
+		ids = []
 
 	return ids, query

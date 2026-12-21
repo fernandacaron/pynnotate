@@ -2,8 +2,17 @@
 
 from pynnotate.main.services.common_service import normalize, standardize_organism
 
+class IndexedAliases(dict):
+	"""An immutable-by-convention dictionary snapshot for a single run."""
+	def __init__(self, mapping):
+		super().__init__(mapping)
+		self.lookup = build_gene_alias_lookup(mapping)
+
+
 def build_gene_alias_lookup(alias_map):
 	"""Reserve canonical names before adding aliases."""
+	if isinstance(alias_map, IndexedAliases):
+		return alias_map.lookup
 	lookup = {}
 	for gene in alias_map:
 		lookup.setdefault(normalize(gene), gene)
@@ -54,7 +63,7 @@ def filter_ind_by_spp(all_records, alias_map, genes_selected, removal_reasons, u
 				r.annotations["original_id"] = r.id.split(".")[0]
 				extract_genes(
 					r, "dummy", alias_map, genes_selected, seen_temp,
-					dummy_dict, set(), set(), dummy_leu, dummy_ser, dummy_seen_leu_ser, unique, prioritize
+					dummy_dict, defaultdict(set), set(), dummy_leu, dummy_ser, dummy_seen_leu_ser, unique, prioritize
 				)
 			genes_temp.update(dummy_dict.keys())
 			total_bp = sum(
@@ -113,7 +122,7 @@ def filter_largest_fragment(gene_dict, header_to_species=None):
 
 		new_dict[gene] = []
 		for group in by_key.values():
-			largest = max(group, key=lambda x: len(x[1]))
+			largest = min(group, key=lambda x: (-len(x[1]), x[2]))
 			new_dict[gene].append(largest)
 
 	return new_dict
@@ -126,7 +135,7 @@ def get_standardized_organism(record):
 			if feature.type == "source" and "organism" in feature.qualifiers:
 				organism = feature.qualifiers["organism"][0]
 				break
-	return standardize_organism(organism or "Unknown")
+	return standardize_organism(organism or record.annotations.get("original_id") or record.id.split(".")[0])
 
 def classify_positional_tRNA(start, ref_pos_all, name_trna, tolerancia_bp=10):
 	
@@ -141,6 +150,15 @@ def classify_positional_tRNA(start, ref_pos_all, name_trna, tolerancia_bp=10):
 			return f"{name_trna}_before_start_{gene}"
 
 	return f"{name_trna}_unclassified"
+
+def feature_name(feature, lookup):
+	for key in ("gene", "product", "note"):
+		for value in feature.qualifiers.get(key, []):
+			name = lookup.get(normalize(value))
+			if name:
+				return name
+	return None
+
 
 def extract_genes(record, header_id, alias_map, genes_selected, seen_genes, gene_dict, aliases_unknown, aliases_duplicated, grouper_leu, grouper_ser, seen_leu_ser, unique, prioritize, species_to_genes=None, organism=None):
 
@@ -167,7 +185,7 @@ def extract_genes(record, header_id, alias_map, genes_selected, seen_genes, gene
 				if not raw_name:
 					continue
 
-			gene = alias_lookup.get(normalize(raw_name))
+			gene = feature_name(feature, alias_lookup)
 
 			if not gene:
 				continue
@@ -194,7 +212,7 @@ def extract_genes(record, header_id, alias_map, genes_selected, seen_genes, gene
 				continue
 
 			raw_name = normalize(raw_name)
-			name = alias_lookup.get(raw_name)
+			name = feature_name(feature, alias_lookup)
 			if not name:
 				aliases_unknown[raw_name].add(record.id)
 				continue
@@ -203,26 +221,34 @@ def extract_genes(record, header_id, alias_map, genes_selected, seen_genes, gene
 				continue
 
 			if unique:
-				if species_to_genes and organism:
+				if species_to_genes is not None and organism:
 					if name.upper() in species_to_genes.get(organism, set()):
 						continue
 
 			start = int(feature.location.start)
 			end = int(feature.location.end)
 			strand = feature.location.strand
-			seq = record.seq[start:end]
-			if strand == -1:
-				seq = seq.reverse_complement()
+			if hasattr(feature, "extract"):
+				seq = feature.extract(record.seq)
+			else:
+				seq = record.seq[start:end]
+				if strand == -1:
+					seq = seq.reverse_complement()
+			if not seq:
+				continue
+			if unique and species_to_genes is not None and len(seq) < getattr(record, "_pynn_best", {}).get(name, 0):
+				continue
 
 			if name in ["tRNA-Leu", "tRNA-Ser"]:
 				tag = classify_positional_tRNA(start, ref_pos_all, name)
 
 				if (original_id, tag) in seen_genes:
+					aliases_duplicated.add(f"{original_id}: {tag} ({start + 1}..{end})")
 					continue
 				
 				if unique:
-					if species_to_genes and organism:
-						if tag in species_to_genes.get(organism, set()):
+					if species_to_genes is not None and organism:
+						if tag.upper() in species_to_genes.get(organism, set()):
 							continue
 
 						gene_name = tag.split("_")[0]
@@ -255,15 +281,16 @@ def extract_genes(record, header_id, alias_map, genes_selected, seen_genes, gene
 				continue
 
 			if (original_id, name) in seen_genes:
-				aliases_duplicated.add(name)
+				aliases_duplicated.add(f"{original_id}: {name} ({feature.type}, {start + 1}..{end})")
 				continue
 
 			if name not in gene_dict:
 				gene_dict[name] = []
 			gene_dict[name].append((header_id, str(seq), original_id))
 			seen_genes.add((original_id, name))
-		except:
-			pass
+		except (ValueError, TypeError, AttributeError, IndexError) as error:
+			import logging
+			logging.warning("Skipped feature in %s: %s", original_id, error)
 
 def get_gene_extraction_failure_reason(record, alias_map, genes_selected):
 
@@ -348,6 +375,7 @@ def get_record_gene_profile(record, alias_map, genes_selected):
 		max((len(sequence) for _, sequence, _ in entries), default=0)
 		for entries in dummy_dict.values()
 	)
+	record._pynn_lengths = {g: max(len(entry[1]) for entry in entries) for g, entries in dummy_dict.items() if entries}
 	return genes, total_bp
 
 def order_records_for_flexible(records, alias_map, genes_selected):
@@ -373,11 +401,13 @@ def order_records_for_flexible(records, alias_map, genes_selected):
 		individuals = []
 		for individual_key, individual_records in groups_by_species[organism].items():
 			genes = set()
-			total_bp = 0
+			best_lengths = {}
 			for record in individual_records:
 				record_genes, record_bp = profiles[id(record)]
 				genes.update(record_genes)
-				total_bp += record_bp
+				for gene, length in record._pynn_lengths.items():
+					best_lengths[gene] = max(best_lengths.get(gene, 0), length)
+			total_bp = sum(best_lengths.values())
 			individual_records.sort(
 				key=lambda record: (
 					-len(profiles[id(record)][0]),
@@ -385,6 +415,8 @@ def order_records_for_flexible(records, alias_map, genes_selected):
 					record.id,
 				)
 			)
+			for r in individual_records:
+				r._pynn_best = best_lengths
 			individuals.append((individual_key, genes, total_bp, individual_records))
 
 		individuals.sort(
@@ -405,7 +437,7 @@ def assign_flexible_taxon_labels(records, header_fields=None):
 	for record in records:
 		genbank_id = record.id.split(".")[0]
 		organism = get_standardized_organism(record)
-		if organism and organism.casefold() != "unknown":
+		if organism and organism != genbank_id and organism.casefold() != "unknown":
 			label = component(organism)
 			label_source = "organism"
 		else:
@@ -419,7 +451,11 @@ def overlap_animals(record, gene_dict, alias_map):
 	original_id = record.annotations.get("original_id", record.id)
 	organism_name = record.annotations.get("organism", "Unknown")
 	header_id = f"{original_id}"
-	alias_lookup = build_gene_alias_lookup(alias_map)
+	alias_lookup = {}
+	for main_name, aliases in alias_map.items():
+		alias_lookup[normalize(main_name)] = main_name
+		for alias in aliases:
+			alias_lookup[normalize(alias)] = main_name
 
 	gene_coords = []
 	for feature in record.features:
@@ -435,7 +471,7 @@ def overlap_animals(record, gene_dict, alias_map):
 		if not raw_name:
 			continue
 
-		name = alias_lookup.get(normalize(raw_name))
+		name = feature_name(feature, alias_lookup)
 		if not name:
 			continue
 
