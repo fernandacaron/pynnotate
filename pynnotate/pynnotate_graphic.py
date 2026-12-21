@@ -98,7 +98,7 @@ def open_custom_synonym_editor(parent, initial_synonyms, on_save):
         fields,
         height=4,
         wrap="word",
-        font=("TkTextFont", 10),
+        font=("TkTextFont", 12),
         background="#FFFFFF",
         foreground="#263449",
         insertbackground="#263449",
@@ -146,7 +146,7 @@ def open_custom_synonym_editor(parent, initial_synonyms, on_save):
         preview_frame,
         height=7,
         wrap="none",
-        font=("TkFixedFont", 10),
+        font=("TkFixedFont", 12),
         background="#FFFFFF",
         foreground="#263449",
         insertbackground="#263449",
@@ -389,7 +389,7 @@ def start_download():
 
 
 # ========= Construção da GUI =========
-def create_centered_frame():
+def create_viewport():
     frame = ttk.Frame(root)
     frame.grid(row=0, column=0, sticky="nsew")
 
@@ -416,46 +416,41 @@ def create_centered_frame():
         xscrollcommand=horizontal_scrollbar.set,
     )
 
-    content = ttk.Frame(canvas)
-    content_window = canvas.create_window((0, 0), window=content, anchor="nw")
-    refresh_id = {"value": None}
+    content_window = canvas.create_window((0, 0), anchor="nw")
+    # Geometry requests settle asynchronously. Never re-enter Tk from Configure.
+    pending = None
+    last_geometry = None
 
     def update_scroll_region():
-        refresh_id["value"] = None
-        canvas.update_idletasks()
-        required_width = content.winfo_reqwidth()
-        available_width = max(1, canvas.winfo_width())
-        if required_width > available_width:
+        nonlocal pending, last_geometry
+        pending = None
+        if not frames or not canvas.winfo_ismapped():
+            return
+        width, height = canvas.winfo_width(), canvas.winfo_height()
+        content = frames[current_index][1]
+        cw, ch = content.winfo_reqwidth(), content.winfo_reqheight()
+        geometry = (width, height, cw, ch)
+        if geometry == last_geometry:
+            return
+        last_geometry = geometry
+        if ch > height:
+            vertical_scrollbar.grid()
+        else:
+            vertical_scrollbar.grid_remove()
+        if cw > width:
             horizontal_scrollbar.grid()
         else:
             horizontal_scrollbar.grid_remove()
-
-        canvas.update_idletasks()
-        available_width = max(1, canvas.winfo_width())
-        available_height = max(1, canvas.winfo_height())
-        content_width = required_width
-        canvas.itemconfigure(content_window, width=content_width)
-        content.update_idletasks()
-
-        content_height = content.winfo_reqheight()
-        x_offset = max(0, (available_width - content_width) // 2)
-        y_offset = max(0, (available_height - content_height) // 2)
-        canvas.coords(content_window, x_offset, y_offset)
-        canvas.configure(
-            scrollregion=(
-                0,
-                0,
-                max(available_width, x_offset + content_width),
-                max(available_height, y_offset + content_height),
-            )
-        )
+        canvas.coords(content_window, max(0, (width-cw)//2), max(0, (height-ch)//2))
+        canvas.configure(scrollregion=(0, 0, max(width, cw), max(height, ch)))
 
     def schedule_scroll_region_update(_event=None):
-        if refresh_id["value"] is None:
-            refresh_id["value"] = root.after_idle(update_scroll_region)
+        nonlocal pending
+        if pending is None:
+            pending = canvas.after_idle(update_scroll_region)
 
-    content.bind("<Configure>", schedule_scroll_region_update)
     canvas.bind("<Configure>", schedule_scroll_region_update)
+    canvas.bind("<Map>", schedule_scroll_region_update)
     canvas.bind(
         "<MouseWheel>",
         lambda event: canvas.yview_scroll(-1 if event.delta > 0 else 1, "units"),
@@ -463,8 +458,16 @@ def create_centered_frame():
     canvas.bind("<Button-4>", lambda _event: canvas.yview_scroll(-1, "units"))
     canvas.bind("<Button-5>", lambda _event: canvas.yview_scroll(1, "units"))
     frame.page_canvas = canvas
-    schedule_scroll_region_update()
+    frame.refresh_layout = schedule_scroll_region_update
+    frame.page_slot = content_window
+    return frame
 
+
+def create_centered_frame():
+    # A single mapped canvas avoids unmapping the whole viewport on Tk/Aqua.
+    frame = viewport
+    content = ttk.Frame(frame.page_canvas)
+    content.bind("<Configure>", frame.refresh_layout)
     frames.append((frame, content))
     return frame, content
 
@@ -611,7 +614,7 @@ def suggest_synonym_on_github():
 
 def update_checkbox_overlay_state(*args):
     org_type = var_org_type.get()
-    if org_type in ("plant_mito", "plant_chloro"):
+    if org_type != "animal_mito" or not var_extract_all_genes.get():
         chk_delete_overlap.config(state="disabled")
         var_delete_overlap.set(False)
     else:
@@ -643,6 +646,13 @@ def update_extraction_options(*args):
 
 
 def update_filtering_warning(*args):
+    flexible = filter_mode_var.get() == "flexible"
+    chk_extract_all_genes.configure(
+        state="disabled" if flexible else "normal",
+        text="Separate gene extraction [required in Flexible]" if flexible else "Separate gene extraction [optional]")
+    if flexible:
+        var_extract_all_genes.set(True)
+    update_extraction_options()
     if filter_mode_var.get() == "strict":
         warning_label_strict.pack(anchor="center", padx=5, pady=(10, 5))
         warning_label_unconstrained.pack_forget()
@@ -658,6 +668,53 @@ def update_filtering_warning(*args):
         warning_label_flexible.pack(anchor="center", padx=5, pady=(10, 5))
 
 
+def audit_log():
+    from pynnotate.main.audit import main as audit, parse_log
+    from pynnotate.main.synonym_updates import _bundled_database_path
+    filename = filedialog.askopenfilename(parent=root, title="Select Pynnotate log.txt")
+    if not filename:
+        return
+    path = pathlib.Path(filename)
+    try:
+        if not parse_log(path)[1]:
+            messagebox.showinfo("Synonym audit", "No unknown aliases in this log.", parent=root)
+            return
+        destination = path.parent / "synonym_audit"
+        if destination.exists() and not messagebox.askyesno("Synonym audit", "Replace existing audit reports?", parent=root):
+            return
+        audit([str(path), "--database", str(_bundled_database_path()), "--output-dir", str(destination)])
+        ready = destination / "synonyms_ready_to_paste.txt"
+        suggestions = json.loads(ready.read_text(encoding="utf-8"))
+        count = sum(len(values) for values in suggestions.values())
+        message = (f"{count} suggested aliases. Review synonyms_ready_to_paste.txt, then copy its entire contents into Step 1."
+                   if count else "No aliases proposed. Check audit_report.md for details.")
+        messagebox.showinfo("Synonym audit complete", f"{message}\n\nOutput folder\n{destination}", parent=root)
+    except (Exception, SystemExit) as error:
+        messagebox.showerror("Synonym audit", str(error), parent=root)
+
+
+def form_field(parent, label, *, variable=None, multiline=False, action=None):
+    # Center labels over the full row. Only rows with a button split the input area.
+    block = ttk.Frame(parent)
+    block.pack(pady=(5, 8))
+    block.columnconfigure(0, weight=1, minsize=field_width)
+    block.columnconfigure(1, minsize=action_width)
+    ttk.Label(block, text=label, wraplength=520, justify="center").grid(
+        row=0, column=0, columnspan=2, pady=(0, 6))
+    if action:
+        caption, callback = action
+        ttk.Button(block, text=caption, width=13, command=callback).grid(
+            row=1, column=1, sticky="nsew", padx=(8, 0))
+    if multiline:
+        widget = tk.Text(block, height=3, width=1, font="TkTextFont",
+                         borderwidth=0, highlightthickness=1, highlightbackground="#466A98",
+                         highlightcolor="#28588E", padx=7, pady=5)
+    else:
+        widget = ttk.Entry(block, width=55, textvariable=variable)
+    widget.grid(row=1, column=0, columnspan=1 if action else 2, sticky="ew")
+    return widget
+
+
 def choose_folder():
     folder = filedialog.askdirectory(title="Choose a folder to save the results")
     if folder:
@@ -666,12 +723,26 @@ def choose_folder():
 
 def show_frame(index):
     global current_index
-    for f, _ in frames:
-        f.grid_remove()
-    frames[index][0].grid()
-    frames[index][0].page_canvas.xview_moveto(0)
-    frames[index][0].page_canvas.yview_moveto(0)
+    if not 0 <= index < len(frames):
+        return
+    page, content = frames[index]
+    canvas = page.page_canvas
     current_index = index
+    canvas.focus_set()
+    canvas.itemconfigure(page.page_slot, window=content)
+    canvas.xview_moveto(0)
+    canvas.yview_moveto(0)
+    page.refresh_layout()
+
+    # Let the button release finish before requesting the Aqua repaint.
+    if sys.platform == "darwin":
+        def repaint():
+            if current_index == index and canvas.winfo_ismapped():
+                canvas.event_generate("<Expose>", width=canvas.winfo_width(),
+                                      height=canvas.winfo_height(), when="tail")
+                content.event_generate("<Expose>", width=content.winfo_width(),
+                                       height=content.winfo_height(), when="tail")
+        canvas.after(20, repaint)
 
 
 def next_frame():
@@ -737,8 +808,8 @@ try:
         screen_width = root.winfo_screenwidth()
         screen_height = root.winfo_screenheight()
 
-    window_width = max(320, min(1000, int(screen_width * 0.9)))
-    window_height = max(320, min(900, int(screen_height * 0.86)))
+    window_width = max(320, min(850, int(screen_width * 0.9)))
+    window_height = max(320, min(800, int(screen_height * 0.86)))
     root.geometry(
         f"{window_width}x{window_height}+"
         f"{origin_x + (screen_width - window_width) // 2}+"
@@ -775,7 +846,6 @@ try:
                 y = root.winfo_y()
                 if w > 1 and h > 1:
                     root.geometry(f"{w}x{h}+{x}+{y}")
-                root.update_idletasks()
             except Exception as e:
                 logging.warning("Falha ao reaplicar escala/geometria: %s", e)
         _configure_after_id = {"id": None}
@@ -795,6 +865,7 @@ try:
     # Frames
     current_index = 0
     frames = []
+    viewport = create_viewport()
 
     # ---- Frame 0 ----
     frame0, content0 = create_centered_frame()
@@ -846,7 +917,7 @@ try:
     frame1, content1 = create_centered_frame()
 
     label_title = ttk.Label(content1, text="Step 1: Choose genome type", style="Title.TLabel")
-    label_title.pack(pady=(0, 10))
+    label_title.pack(pady=(0, 4))
 
     info_box = ttk.Frame(content1, padding=2)
     info_box.pack(fill="x", padx=10, pady=(4, 4))
@@ -865,21 +936,21 @@ try:
     interactive_synonyms = {}
 
     options_frame = ttk.Frame(content1)
-    options_frame.pack(pady=10)
+    options_frame.pack(pady=4)
 
     r1 = ttk.Radiobutton(options_frame, text="Animal mitochondria", variable=var_org_type, value="animal_mito", style="type.TRadiobutton")
-    r1.pack(anchor="w", pady=6)
+    r1.pack(anchor="w", pady=2)
     r_nuc = ttk.Radiobutton(options_frame, text="Animal nuclear", variable=var_org_type, value="animal_nuclear", style="type.TRadiobutton")
-    r_nuc.pack(anchor="w", pady=6)
+    r_nuc.pack(anchor="w", pady=2)
     r2 = ttk.Radiobutton(options_frame, text="Plant mitochondria", variable=var_org_type, value="plant_mito", style="type.TRadiobutton")
-    r2.pack(anchor="w", pady=6)
+    r2.pack(anchor="w", pady=2)
     r3 = ttk.Radiobutton(options_frame, text="Chloroplast", variable=var_org_type, value="plant_chloro", style="type.TRadiobutton")
-    r3.pack(anchor="w", pady=6)
+    r3.pack(anchor="w", pady=2)
     r4 = ttk.Radiobutton(options_frame, text="Other", variable=var_org_type, value="other", style="type.TRadiobutton")
-    r4.pack(anchor="w", pady=6)
+    r4.pack(anchor="w", pady=2)
 
     frame_syn_header = ttk.Frame(content1)
-    frame_syn_header.pack(fill="x", pady=(15, 0))
+    frame_syn_header.pack(fill="x", pady=(3, 0))
 
     inner_header_frame = ttk.Frame(frame_syn_header)
     inner_header_frame.pack(anchor="center")
@@ -899,7 +970,7 @@ try:
     label_syn.pack(side="left")
 
     interactive_synonym_frame = ttk.Frame(content1)
-    interactive_synonym_frame.pack(fill="x", padx=25, pady=(8, 4))
+    interactive_synonym_frame.pack(fill="x", padx=25, pady=(4, 2))
 
     synonym_editor_status_var = tk.StringVar(value="No interactive synonyms added.")
     def update_interactive_synonym_status(synonyms):
@@ -941,10 +1012,10 @@ try:
     ).pack(anchor="w", padx=25, pady=(4, 0))
 
     entry_syn = tk.Text(
-        content1,
-        height=3,
+        content1, width=55,
+        height=2,
         wrap="word",
-        font=("TkTextFont", 10),
+        font=("TkTextFont", 12),
         background="#FFFFFF",
         foreground="#263449",
         insertbackground="#263449",
@@ -959,9 +1030,9 @@ try:
     synonym_update_frame = ttk.LabelFrame(
         content1,
         text="Official synonym database",
-        padding=10,
+        padding=6,
     )
-    synonym_update_frame.pack(fill="x", padx=25, pady=(10, 5))
+    synonym_update_frame.pack(fill="x", padx=25, pady=(4, 2))
 
     synonym_status_var = tk.StringVar()
     synonym_status_label = ttk.Label(
@@ -973,6 +1044,7 @@ try:
 
     synonym_update_buttons = ttk.Frame(synonym_update_frame)
     synonym_update_buttons.pack(anchor="center")
+    ttk.Button(synonym_update_frame, text="Audit unknown aliases from log", command=audit_log).pack(pady=3)
     btn_check_synonyms = ttk.Button(
         synonym_update_buttons,
         text="Check for updates",
@@ -993,7 +1065,7 @@ try:
     btn_suggest_synonym.pack(side="left", padx=4)
     ttk.Label(
         synonym_update_frame,
-        text="Manual update of the complete 'Animal mitochondrial', 'Plant mitochondrial', and 'Chloroplast' base.",
+        text="Update all four animal and plant dictionaries together.",
         style="Muted.TLabel",
         wraplength=540,
         justify="center",
@@ -1001,11 +1073,11 @@ try:
     refresh_synonym_status()
 
     button_frame = ttk.Frame(content1)
-    btn_previous = ttk.Button(button_frame, text="◀ Previous", command=previous_frame)
+    btn_previous = ttk.Button(button_frame, text="Previous", width=12, command=previous_frame)
     btn_previous.pack(side="left", padx=10)
-    btn_next = ttk.Button(button_frame, text="Next ▶", command=next_frame)
+    btn_next = ttk.Button(button_frame, text="Next", width=12, command=next_frame)
     btn_next.pack(side="left", padx=10)
-    button_frame.pack(pady=20)
+    button_frame.pack(pady=8)
 
     # ---- Frame 2 ----
     frame2, content2 = create_centered_frame()
@@ -1013,52 +1085,40 @@ try:
     label_title = ttk.Label(content2, text="Step 2: Build custom search query", style="Title.TLabel")
     label_title.pack(pady=(0, 5))
 
-    ttk.Label(content2, text="GenBank IDs (one per line or comma separated) [optional]:").pack(anchor="center", pady=(10, 5))
-    entry_ids = tk.Text(content2, height=3, width=60)
-    entry_ids.pack(pady=(0, 10), anchor="w")
+    field_ruler = ttk.Entry(content2, width=55)
+    field_width = field_ruler.winfo_reqwidth()
+    field_ruler.destroy()
+    action_ruler = ttk.Button(content2, width=13)
+    action_width = action_ruler.winfo_reqwidth() + 8
+    action_ruler.destroy()
+    entry_ids = form_field(content2, "GenBank IDs (one per line or comma separated) [optional]", multiline=True)
+    entry_genes = form_field(content2, "Gene(s) [e.g. 16S, COI] [optional]",
+                             action=("Select genes", lambda: show_gene_selector(entry_genes, var_org_type.get(), root)))
+    entry_org = form_field(content2, "Organism(s) [optional]")
+    entry_title = form_field(content2, "Publication term (title, authors, year) [optional]")
+    entry_add = form_field(content2, "Additional query [e.g. NOT sp.] [optional]")
 
-    ttk.Label(content2, text="Gene(s) [e.g. 16S, COI] [optional]:").pack(anchor="center", pady=(10, 5))
-    frame_genes = ttk.Frame(content2)
-    frame_genes.pack(fill="x", pady=(0, 10), padx=0)
-    entry_genes = ttk.Entry(frame_genes, width=50)
-    entry_genes.grid(row=0, column=0, sticky="ew", padx=(0, 5))
-    btn_genes = ttk.Button(frame_genes, text="Select genes", command=lambda: show_gene_selector(entry_genes, var_org_type.get(), root))
-    btn_genes.grid(row=0, column=1)
-    frame_genes.columnconfigure(0, weight=1)
-
-    ttk.Label(content2, text="Organism(s) [optional]:").pack(anchor="center", pady=(10, 5))
-    entry_org = ttk.Entry(content2, width=60)
-    entry_org.pack(pady=(0, 10), anchor="w")
-
-    ttk.Label(content2, text="Publication term (title, authors, year) [optional]:").pack(anchor="center", pady=(10, 5))
-    entry_title = ttk.Entry(content2, width=60)
-    entry_title.pack(pady=(0, 10), anchor="w")
-
-    ttk.Label(content2, text="Any additional query [e.g. NOT sp.] [optional]:").pack(anchor="center", pady=(10, 5))
-    entry_add = ttk.Entry(content2, width=60)
-    entry_add.pack(pady=(0, 10), anchor="w")
-
-    ttk.Label(content2, text="Refine your search terms to [optional]:").pack(anchor="center", pady=(10, 5))
+    ttk.Label(content2, text="Refine GenBank search [optional]:").pack(anchor="center", pady=(10, 5))
 
     frame_checkboxes = ttk.Frame(content2)
     var_mito = tk.BooleanVar(value=False)
     chk_mito = ttk.Checkbutton(frame_checkboxes, text="Mitochondrial gene", variable=var_mito)
-    chk_mito.pack(side="left", padx=5)
+    chk_mito.grid(row=0, column=0, sticky="w", padx=5, pady=2)
     var_mitogenome = tk.BooleanVar(value=False)
     chk_mitogenome = ttk.Checkbutton(frame_checkboxes, text="Mitogenome", variable=var_mitogenome)
-    chk_mitogenome.pack(side="left", padx=5)
+    chk_mitogenome.grid(row=0, column=1, sticky="w", padx=5, pady=2)
     var_chloroplast = tk.BooleanVar(value=False)
     chk_chloroplast = ttk.Checkbutton(frame_checkboxes, text="Chloroplast", variable=var_chloroplast)
-    chk_chloroplast.pack(side="left", padx=5)
+    chk_chloroplast.grid(row=0, column=2, sticky="w", padx=5, pady=2)
     var_delete_unverified = tk.BooleanVar(value=False)
-    chk_delete_unverified = ttk.Checkbutton(frame_checkboxes, text="Delete unannotated", variable=var_delete_unverified)
-    chk_delete_unverified.pack(side="left", padx=5)
+    chk_delete_unverified = ttk.Checkbutton(frame_checkboxes, text="Exclude UNVERIFIED", variable=var_delete_unverified)
+    chk_delete_unverified.grid(row=0, column=3, sticky="w", padx=5, pady=2)
     frame_checkboxes.pack(pady=(0, 10), anchor="center")
 
     button_frame2 = ttk.Frame(content2)
-    btn_previous = ttk.Button(button_frame2, text="◀ Previous", command=previous_frame)
+    btn_previous = ttk.Button(button_frame2, text="Previous", width=12, command=previous_frame)
     btn_previous.pack(side="left", padx=10)
-    btn_next_2 = ttk.Button(button_frame2, text="Next ▶", command=next_frame)
+    btn_next_2 = ttk.Button(button_frame2, text="Next", width=12, command=next_frame)
     btn_next_2.pack(side="left", padx=10)
     button_frame2.pack(pady=20)
 
@@ -1073,27 +1133,29 @@ try:
     
     filter_mode_var = tk.StringVar(value="unconstrained")
 
-    rbtn_unconstrained = ttk.Radiobutton(content3, text="Unconstrained: Retain all retrieved records", variable=filter_mode_var, value="unconstrained")
-    rbtn_unconstrained.pack(anchor="center", pady=(5, 2))
+    mode_group = ttk.Frame(content3)
+    mode_group.pack(anchor="center")
+    rbtn_unconstrained = ttk.Radiobutton(mode_group, text="Unconstrained: Retain all retrieved records", variable=filter_mode_var, value="unconstrained")
+    rbtn_unconstrained.pack(anchor="w", pady=(5, 2))
 
     rbtn_strict = ttk.Radiobutton(
-        content3,
+        mode_group,
         text="Strict: Select one representative individual per species",
         variable=filter_mode_var, value="strict"
     )
-    rbtn_strict.pack(anchor="center", pady=2)
+    rbtn_strict.pack(anchor="w", pady=2)
 
     rbtn_flexible = ttk.Radiobutton(
-        content3,
+        mode_group,
         text="Flexible: Combine complementary genes at the species level",
         variable=filter_mode_var, value="flexible"
     )
-    rbtn_flexible.pack(anchor="center", pady=(2, 10))
+    rbtn_flexible.pack(anchor="w", pady=(2, 10))
 
     warning_label_strict = ttk.Label(
         content3,
         text=("Strict mode: This mode filters and selects only one representative individual per species, "
-              "prioritizing specimens with the highest number of genes. Note that filtering is strictly based "
+              "keeping complementary accessions from that individual. Ranking by target count and length is based "
               "on the gene set defined in your selected genome type and/or custom user-provided synonym dictionary."),
         wraplength=550, justify="center", style="Muted.TLabel"
     )
@@ -1101,12 +1163,12 @@ try:
         content3,
         text=("Unconstrained mode: Retains all retrieved records without filtering out duplicates or multiple sequences per species. "
               "If separate gene extraction is enabled in Step 4, only genes recognised by the selected and/or "
-              "user-provided synonym dictionary will be extracted."),
+              "user-provided synonym dictionary will be extracted. "),
         wraplength=550, justify="center", style="Muted.TLabel"
     )
     warning_label_flexible = ttk.Label(
         content3,
-        text=("Flexible mode: Automatically builds species supermatrices by combining complementary genes from different "
+        text=("Flexible mode requires separate gene extraction in Step 4. Automatically builds species supermatrices by combining complementary genes from different "
               "identified individuals. Gene FASTA headers contain only the species name; selected header fields and the "
               "GenBank-ID option apply exclusively to sequences.fasta, while full accession, isolate, and voucher "
               "provenance details are securely retained in genes_matrix.xlsx."),
@@ -1148,9 +1210,9 @@ try:
 
     button_frame3 = ttk.Frame(content3)
     button_frame3.pack(pady=20)
-    btn_previous3 = ttk.Button(button_frame3, text="◀ Previous", command=previous_frame)
+    btn_previous3 = ttk.Button(button_frame3, text="Previous", width=12, command=previous_frame)
     btn_previous3.pack(side="left", padx=10)
-    btn_next3 = ttk.Button(button_frame3, text="Next ▶", command=next_frame)
+    btn_next3 = ttk.Button(button_frame3, text="Next", width=12, command=next_frame)
     btn_next3.pack(side="left", padx=10)
 
     warning_label_unconstrained.pack(anchor="center", padx=5, pady=(10, 5))
@@ -1176,8 +1238,8 @@ try:
 
     warning_extract_all_genes = ttk.Label(
         content4,
-        text=("Warning: Gene extraction will be limited to the selected synonym dictionary. "
-              "For example, when selecting 'plant_chloro', only chloroplast genes will be extracted."
+        text=("Gene extraction will be limited to the selected synonym dictionary. "
+              "For example, when selecting 'plant_chloro', only chloroplast genes will be extracted. "
               "This is automatically required in 'Flexible' Mode, but optional in 'Strict' and 'Unconstrained' modes."),
         wraplength=550, justify="center", style="Muted.TLabel"
     )
@@ -1192,7 +1254,7 @@ try:
 
     chk_log_missing = ttk.Checkbutton(
         content4,
-        text="Generate log of missing genes per sample (useful for mitogenomes) [optional]",
+        text="Log missing genes per record, individual and taxon [optional]",
         variable=var_log_missing
     )
     chk_log_missing.pack(anchor="center", padx=5, pady=(0, 8))
@@ -1202,7 +1264,7 @@ try:
         text="NCBI API key [optional]:",
         style="Subtitle.TLabel",
     ).pack(anchor="center", pady=(12, 5))
-    entry_api_key = ttk.Entry(content4, width=52)
+    entry_api_key = ttk.Entry(content4, width=52, show="*")
     entry_api_key.pack(anchor="center", padx=5, pady=(0, 8))
     ttk.Label(
         content4,
@@ -1213,12 +1275,13 @@ try:
     ).pack(anchor="center", padx=5, pady=(0, 8))
 
     var_org_type.trace_add("write", update_checkbox_overlay_state)
+    update_filtering_warning()
 
     button_frame4 = ttk.Frame(content4)
     button_frame4.pack(pady=20)
-    btn_previous4 = ttk.Button(button_frame4, text="◀ Previous", command=previous_frame)
+    btn_previous4 = ttk.Button(button_frame4, text="Previous", width=12, command=previous_frame)
     btn_previous4.pack(side="left", padx=10)
-    btn_next4 = ttk.Button(button_frame4, text="Next ▶", command=next_frame)
+    btn_next4 = ttk.Button(button_frame4, text="Next", width=12, command=next_frame)
     btn_next4.pack(side="left", padx=10)
 
     warning_extract_all_genes.pack(anchor="center", padx=5, pady=(10, 5))
@@ -1229,28 +1292,14 @@ try:
     label_title = ttk.Label(content5, text="Step 5: Final options", style="Title.TLabel")
     label_title.pack(pady=(0, 20))
 
-    ttk.Label(content5, text="User e-mail to access NCBI database:").pack(anchor="center", pady=(10, 5))
-    entry_email = ttk.Entry(content5, width=60)
-    entry_email.pack(anchor="w", pady=(0, 10))
-
-    ttk.Label(content5, text="Set output folder:").pack(anchor="center", pady=(10, 5))
-    frame_path = ttk.Frame(content5)
-    frame_path.pack(fill="x", pady=(0, 10), padx=0)
     path_var = tk.StringVar()
-    entry_path = ttk.Entry(frame_path, textvariable=path_var, width=50)
-    entry_path.grid(row=0, column=0, sticky="ew", padx=(0, 5))
-    btn_path = ttk.Button(frame_path, text="Select folder", command=choose_folder)
-    btn_path.grid(row=0, column=1)
-    frame_path.columnconfigure(0, weight=1)
-
     folder_name_var = tk.StringVar()
-    ttk.Label(content5, text="Folder name to create inside selected location [optional]:").pack(anchor="center", pady=(5, 5))
-    frame_subfolder = ttk.Frame(content5)
-    frame_subfolder.pack(fill="x", padx=0, pady=(0, 10))
-    entry_folder_name = ttk.Entry(frame_subfolder, textvariable=folder_name_var, width=50)
-    entry_folder_name.pack(side="left", fill="x", expand=True, padx=(0, 5))
+    entry_email = form_field(content5, "User e-mail to access NCBI database")
+    entry_path = form_field(content5, "Output folder", variable=path_var,
+                            action=("Select folder", choose_folder))
+    entry_folder_name = form_field(content5, "Subfolder name [optional]", variable=folder_name_var)
 
-    btn_previous5 = ttk.Button(content5, text="◀ Previous", command=previous_frame)
+    btn_previous5 = ttk.Button(content5, text="Previous", width=12, command=previous_frame)
     btn_previous5.pack(pady=25)
 
     btn = ttk.Button(

@@ -104,6 +104,8 @@ Synonym database revision: 1
                 Path(temp_dir), [Path("log.txt")], "plant_mito", database,
                 rows, coverage, ["plant_mito"], target_was_explicit=False,
             )
+            ready = Path(temp_dir) / "synonyms_ready_to_paste.txt"
+            self.assertEqual(json.loads(ready.read_text(encoding="utf-8")), {})
             proposal = json.loads(
                 (Path(temp_dir) / "synonym_proposals.json").read_text(encoding="utf-8")
             )

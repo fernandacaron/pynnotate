@@ -4,7 +4,7 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 
 hiddenimports = collect_submodules("Bio") + [
-    "certifi", "openpyxl", "PIL.Image", "PIL.ImageTk", "screeninfo",
+    "certifi", "openpyxl", "PIL.Image", "PIL.ImageTk", "PIL._tkinter_finder", "screeninfo",
     "tkinter", "tkinter.filedialog", "tkinter.messagebox", "tkinter.ttk",
     "tqdm.auto", "yaml",
 ]

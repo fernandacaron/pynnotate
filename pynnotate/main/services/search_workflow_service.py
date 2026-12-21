@@ -176,18 +176,43 @@ def begin_search(config, root=None):
 				"chloroplast": chloroplast,
 				"synonym_database": synonym_snapshot,
 			}
-			launch_download(config, "", None)
+			launch_download(config, genes, None)
 		return
 
 	if not any([genes, organisms, title, additional, mito, mitogenome, chloroplast]):
 		report_message("Invalid search: Please enter genes, organism, title or select at least one mitochondria/mitogenome option to perform the search.", "warning", "Warning", root)
 		return
 
-	ids, query = make_query(
-		email, alias_map, genes, organisms, mito, mitogenome, chloroplast,
-		title, additional, min_len, max_len, add_unverified_deletion, api_key,
-	)
+	def run_query():
+		return make_query(
+			email, alias_map, genes, organisms, mito, mitogenome, chloroplast,
+			title, additional, min_len, max_len, add_unverified_deletion, api_key,
+			history=True, folder=output_dir)
 
+	try:
+		if root is not None and hasattr(root, "wait_variable"):
+			from concurrent.futures import ThreadPoolExecutor
+			import tkinter as tk
+			done = tk.BooleanVar(master=root)
+			with ThreadPoolExecutor(max_workers=1) as pool:
+				future = pool.submit(run_query)
+				def poll():
+					if future.done():
+						done.set(True)
+					else:
+						root.after(100, poll)
+				root.after(10, poll)
+				root.wait_variable(done)
+				ids, query = future.result()
+		else:
+			ids, query = run_query()
+	except Exception as error:
+		report_message(f"Search failed: {error}", "error", "Error", root)
+		return
+
+	history = ids if isinstance(ids, tuple) else None
+	if history:
+		ids = range(history[0])
 	if ids:
 		if root is not None:
 			from pynnotate.graphic.utils import confirm_query_download
@@ -212,6 +237,7 @@ def begin_search(config, root=None):
 				"chloroplast": chloroplast,
 				"synonym_database": synonym_snapshot,
 			}
+			config["history"] = history
 			launch_download(config, genes, query)
 	else:
 		report_message("No results: No ID found for search.", "info", "Info", root)

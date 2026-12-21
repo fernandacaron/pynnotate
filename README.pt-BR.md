@@ -1,5 +1,9 @@
 # 🧬 Pynnotate
 
+**1.1.0** · [Notas da versão](CHANGELOG.md) · `pynnotate-gui`
+
+[Guia de testes](LEIA-ME-TESTES.md) · [Critérios e limitações](RELEASE_NOTES_1.1.0.md)
+
 [🇬🇧 English version](README.md)
 
 **Pynnotate** é uma ferramenta gráfica (GUI) em Python para busca, download e anotação automática de sequências genéticas no GenBank. Desenvolvido tanto para pesquisadores avançados quanto para professores e alunos iniciantes em bioinformática, filogenia e genética molecular, pynnotate oferece uma interface amigável que não exige conhecimento prévio em programação.
@@ -45,7 +49,7 @@ Pesquisador e professor, PPG Zoologia (UFPR)
 - Modos de filtragem adaptados:  
   🌐 Modo irrestrito: inclui todas as sequências encontradas  
   🌱 Modo flexível (`unique_species = True`): permite múltiplas sequências por espécie se genes forem diferentes  
-  🔒 Modo estrito (`prioritize_more_genes = True`): inclui apenas a melhor sequência por espécie, facilitando análises simples  
+🔒 Strict — Retém um indivíduo por espécie e preserva acessos complementares. Prioriza o número de genes-alvo, depois a soma do maior fragmento por gene e, em caso de empate, os identificadores de acesso.
 - 🧬 Suporte para mitogenomas, cloroplastos e genomas nucleares
 - 👓 Identificação automática de múltiplas cópias de tRNA-Leu e tRNA-Ser, com agrupamento por posição genômica
 - 🖼️ Interface gráfica intuitiva para configuração, execução e acompanhamento dos processos sem necessidade de linha de comando
@@ -210,7 +214,7 @@ Descrição: Define como as sequências serão filtradas por espécie. Este par�
 
 🌱 Flexible: Agrupa internamente os acessos em indivíduos (`specimen_voucher`, depois `isolate` e, por fim, GenBank ID), prioriza indivíduos pela cobertura de genes reconhecidos e acrescenta outros indivíduos somente quando fornecem genes ainda ausentes para a espécie. A extração separada de genes é obrigatória. Como esse modo constrói supermatrizes no nível da espécie, todo cabeçalho dos FASTAs separados por gene contém apenas o nome padronizado do organismo e o `genes_matrix.xlsx` sempre contém uma linha por organismo. Os campos escolhidos para o FASTA completo e a opção de incluir GenBank ID afetam somente o `sequences.fasta`. Uma segunda aba, `gene_provenance`, registra o acesso GenBank, isolate e specimen voucher usados em cada combinação de espécie e gene. Se o nome do organismo estiver ausente, o acesso é usado como fallback e registrado no log.
 
-🔒 Strict: Inclui apenas uma sequência por espécie, priorizando aquela com o maior número de genes presentes no dicionário principal ou no dicionário fornecido pelo usuário.
+🔒 Strict — Retém um indivíduo por espécie e preserva acessos complementares. Prioriza o número de genes-alvo, depois a soma do maior fragmento por gene e, em caso de empate, os identificadores de acesso.
 
 **⚠️ ATENÇÃO**: No modo strict, o filtro considera os genes listados no dicionário de sinônimos padrão e/ou no dicionário fornecido pelo usuário.
 
@@ -258,7 +262,7 @@ Descrição: Refinar termos de busca para "cloroplasto".
 
 ##### `--annotated`
 
-Descrição: Excluir registros não-anotados.
+Exclui UNVERIFIED em buscas Entrez. Não verifica a presença de anotações.
 
 ##### `--header`
 
@@ -270,7 +274,7 @@ Descrição: Incluir GenBank ID nos cabeçalhos fasta.
 
 ##### `--prioritize`
 
-Descrição: Priorizar indivíduos com mais genes (válido para mitocondriais)
+Opção legada equivalente a `--filter-mode strict`.
 
 ##### `--add_synonyms`
 

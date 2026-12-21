@@ -8,17 +8,20 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.8"
 dependencies = [
-    "biopython>=1.80",
-    "openpyxl>=3.1",
-    "tqdm>=4.60",
-    "pyyaml>=6.0",
-    "pillow>=9.0",
-    "screeninfo>=0.8",
+    "biopython",
+    "openpyxl",
+    "tqdm",
+    "pyyaml",
+    "pillow",
+    "screeninfo",
     "certifi"
 ]
 
 [project.scripts]
 pynnotate = "pynnotate.pynnotate:main"
+
+[project.gui-scripts]
+pynnotate-gui = "pynnotate.pynnotate:launch_gui"
 
 [tool.setuptools.package-data]
 pynnotate = [

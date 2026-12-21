@@ -66,7 +66,7 @@ pynnotate/main/synonym_updates.py
 scripts/rebuild_synonym_manifest.py
 ```
 
-Se algum estiver ausente, copie-o da pasta `Pynnotate-1.0.2rc1` para o mesmo
+Se algum estiver ausente, copie-o da pasta `Pynnotate-1.1.0` para o mesmo
 caminho no GitHub. Isso é necessário somente na primeira configuração.
 
 ## Parte 1 — abrir o repositório no Codespaces
@@ -300,7 +300,7 @@ ao GitHub. Volte à raiz com:
 cd /workspaces/pynnotate
 ```
 
-Se o script estiver ausente, copie-o do pacote `Pynnotate-1.0.2rc1`.
+Se o script estiver ausente, copie-o do pacote `Pynnotate-1.1.0`.
 
 ## Regras de segurança da base
 

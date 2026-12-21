@@ -1,5 +1,7 @@
 # 🧬 Pynnotate
 
+**1.1.0** · Launch with `pynnotate-gui` after installing the package.
+
 [🇧🇷 Versão em Português](README.pt-BR.md)
 
 **Pynnotate** is a Python graphical tool (GUI) for searching, downloading, and automatically annotating genetic sequences from GenBank. Developed for both advanced researchers and teachers or students new to bioinformatics, phylogeny, and molecular genetics, Pynnotate offers a user-friendly interface that requires no prior programming knowledge.
@@ -41,7 +43,7 @@ Researcher and lecturer, PPG Zoology (UFPR)
 - Filtering modes:  
   🌐 Unconstrained mode: includes all sequences found  
   🌱 Flexible mode (`unique_species = True`): allows multiple sequences per species if genes differ  
-  🔒 Strict mode (`prioritize_more_genes = True`): includes only the best sequence per species, ideal for simple analyses  
+🔒 Strict — Retain one individual per species across accessions. Rank by target count, summed longest fragment per target and accession IDs.
 - 🧬 Supports mitogenomes, chloroplasts, and nuclear genomes
 - 👓 Automatic identification of multiple copies of tRNA-Leu and tRNA-Ser, with grouping by genomic position
 - 🖼️ Intuitive graphical interface for configuration, execution, and monitoring without command-line use
@@ -198,7 +200,7 @@ Description: Defines how sequences will be filtered by species. This parameter i
 
 🌱 Flexible: Groups accessions into individuals internally (`specimen_voucher`, then `isolate`, then GenBank ID), ranks individuals by recognized gene coverage, and adds further individuals only when they contribute genes still missing for the species. Separate gene extraction is required. Because this mode builds species-level supermatrices, every per-gene FASTA header contains only the standardized organism name and `genes_matrix.xlsx` always contains one row per organism. The fields selected for the complete FASTA and the GenBank-ID checkbox affect only `sequences.fasta`. A second `gene_provenance` worksheet records the GenBank accession, isolate, and specimen voucher used for each species/gene entry. If an organism name is unavailable, the accession is used as a logged fallback.
 
-🔒 Strict: Includes only one sequence per species, prioritising the one with the highest number of genes present in the main dictionary or in the dictionary provided by the user.
+🔒 Strict — Retain one individual per species across accessions. Rank by target count, summed longest fragment per target and accession IDs.
 
 **⚠️ NOTE**: In strict mode, the filter considers the genes listed in the default synonym dictionary and/or the dictionary provided by the user.
 
@@ -246,7 +248,7 @@ Description: Refine search terms to "chloroplast".
 
 ##### `--annotated`
 
-Description: Exclude unannotated records.
+Exclude UNVERIFIED in Entrez searches. This does not check feature availability.
 
 ##### `--header`
 
@@ -258,7 +260,7 @@ Description: Include GenBank ID in the fasta headers.
 
 ##### `--prioritize`
 
-Description: Prioritise individuals with more genes (valid for mitochondrial genes).
+Legacy alias for `--filter-mode strict`.
 
 ##### `--add_synonyms`
 

@@ -2,6 +2,15 @@
 
 ## 1.1.0
 
+- Modularize search, filtering, extraction and metadata services. Separate the animal nuclear and mitochondrial dictionaries.
+- Keep complementary accessions from the selected individual in Strict. Rank Flexible candidates by target coverage and summed longest fragments per gene.
+- Follow GenBank feature order, check gene, product and note qualifiers and extract compound locations using Biopython. Keep positional tRNA-Leu and tRNA-Ser groups. Remove H1 from the bundled dictionary.
+- Reuse Entrez history and cache completed batches temporarily for interrupted downloads.
+- Report missing loci by record, individual and taxon. Add synonym review and a plain dictionary for Step 1.
+- Improve navigation, typography and progress reporting. Include the Pillow Tk helper in all PyInstaller configurations.
+
+## 1.0.2rc1
+
 - Added a pre-download query review window showing the complete generated Entrez query, with scrolling and a one-click clipboard copy option for independent verification in GenBank.
 - Added an elapsed-time counter to the graphical download window and recorded the final duration in both the completion message and `log.txt`.
 - Strict mode now ranks individuals by recognized target-gene count, then cumulative extracted target-gene length, and finally a stable GenBank-accession tie-breaker.

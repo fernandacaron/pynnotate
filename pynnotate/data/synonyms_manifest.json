@@ -1,7 +1,7 @@
 {
-  "database_revision": 1,
+  "database_revision": 2,
   "database_url": "https://raw.githubusercontent.com/fernandacaron/pynnotate/main/pynnotate/data/synonyms_database.json",
-  "dictionary_version": "2026.08.23",
+  "dictionary_version": "2026.12.17",
   "schema_version": 1,
-  "sha256": "43924ef9ae976378eebff50d87a2ccbce31b8ef0b320df6c6dc579fdfa2ed2dd"
+  "sha256": "153c92c1c3a87c5a8f8eb415f4be2824a8ab01db9e957af8603dc6235ff2e84a"
 }
