@@ -30,13 +30,13 @@ O Pynnotate é um aplicativo de computador que monta buscas no GenBank, baixa os
 
 ## Autores e citação
 
-**Fernanda S. Caron**¹\*, **Felipe de M. Magalhães**²\*, **Matheus M. A. Salles**³, **Bernardo Nunes**⁴ e **Fabricius M. C. B. Domingos**³
+**Fernanda S. Caron**¹\*, **Felipe de M. Magalhães**²\*, **Matheus M. A. Salles**³, **Bernardo Nunes**³ e **Fabricius M. C. B. Domingos**³
 
-<sub>¹ Programa de Pós-Graduação em Ecologia e Conservação, Universidade Federal do Paraná (UFPR) · ² Universidade Federal da Paraíba (UFPB) · ³ Programa de Pós-Graduação em Zoologia, Universidade Federal do Paraná (UFPR) · ⁴ Departamento de Zoologia, Universidade Federal do Paraná (UFPR) · \* Estes autores contribuíram igualmente.</sub>
+<sub>¹ Programa de Pós-Graduação em Ecologia e Conservação, Universidade Federal do Paraná (UFPR), Curitiba · ² Programa de Pós-Graduação em Ciências Biológicas, Universidade Federal da Paraíba (UFPB), João Pessoa · ³ Departamento de Zoologia, Universidade Federal do Paraná (UFPR), Curitiba · \* Estes autores contribuíram igualmente.</sub>
 
 Se você usar o Pynnotate, por favor cite:
 
-> Caron, F. S.\*, Magalhães, F. M.\*, Salles, M. M. A., Nunes, B., & Domingos, F. M. C. B. (2027). Pynnotate: a flexible tool for retrieving and processing GenBank data in molecular evolution research and education. *Manuscript in review.*
+> Caron, F. S.\*, Magalhães, F. M.\*, Salles, M. M. A., Nunes, B., & Domingos, F. M. C. B. (2027). pynnotate: a flexible tool for retrieving and processing GenBank data in molecular evolution research and education. *Manuscript in review.*
 
 e a versão do programa que você usou (veja o [`CITATION.cff`](CITATION.cff) ou clique em **Cite this repository** no GitHub). O Pynnotate é distribuído sob a [Licença MIT](LICENSE).
 
