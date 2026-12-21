@@ -8,12 +8,12 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.8"
 dependencies = [
-    "biopython",
-    "openpyxl",
-    "tqdm",
-    "pyyaml",
-    "pillow",
-    "screeninfo",
+    "biopython>=1.80",
+    "openpyxl>=3.1",
+    "tqdm>=4.60",
+    "pyyaml>=6.0",
+    "pillow>=9.0",
+    "screeninfo>=0.8",
     "certifi"
 ]
 
