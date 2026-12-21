@@ -38,5 +38,5 @@ coll = COLLECT(
 
 app = BUNDLE(
     coll, name="Pynnotate.app", icon="pynnotate/data/pynnotate.icns",
-    bundle_identifier="org.pynnotate.app", version="1.0.2rc1",
+    bundle_identifier="org.pynnotate.app", version="1.1.0",
 )
