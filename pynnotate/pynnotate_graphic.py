@@ -759,8 +759,14 @@ def show_about():
     messagebox.showinfo(
         "About Pynnotate",
         f"Pynnotate v{__version__}\n"
-        "© 2025 Fernanda Caron, Felipe Magalhães, Matheus Salles & Fabricius Domingos\n\n"
-        "For more information, please check: https://github.com/fernandacaron/pynnotate\n"
+        "© 2025–2026 Fernanda Caron, Felipe Magalhães, Matheus Salles, "
+        "Bernardo Nunes & Fabricius Domingos\n\n"
+        "If you use Pynnotate, please cite:\n"
+        "Caron, F. S., Magalhães, F. M., Salles, M. M. A., Nunes, B., & "
+        "Domingos, F. M. C. B. (2027). pynnotate: a flexible tool for retrieving "
+        "and processing GenBank data in molecular evolution research and "
+        "education. Manuscript in review.\n\n"
+        "Documentation, updates and support: https://github.com/fernandacaron/pynnotate\n"
     )
 
 
