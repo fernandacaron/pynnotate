@@ -14,6 +14,8 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 -->
 
+**Version 1.1.0** · [What's new](CHANGELOG.md) · [Design decisions and limitations](RELEASE_NOTES_1.1.0.md) <sub>(in Portuguese)</sub>
+
 [🇧🇷 Versão em Português](README.pt-BR.md)
 
 </div>
