@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.2rc1
+## 1.1.0
 
 - Added a pre-download query review window showing the complete generated Entrez query, with scrolling and a one-click clipboard copy option for independent verification in GenBank.
 - Added an elapsed-time counter to the graphical download window and recorded the final duration in both the completion message and `log.txt`.
