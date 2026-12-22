@@ -10,9 +10,7 @@
 [![Licença: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Testes](https://github.com/fernandacaron/pynnotate/actions/workflows/tests.yml/badge.svg)](https://github.com/fernandacaron/pynnotate/actions/workflows/tests.yml)
 [![Release](https://img.shields.io/github/v/release/fernandacaron/pynnotate)](https://github.com/fernandacaron/pynnotate/releases/latest)
-<!-- Selo do DOI: troque XXXXXXX depois da release no Zenodo
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25507255.svg)](https://doi.org/10.5281/zenodo.25507255)
 
 **Versão 1.1.0** · [Novidades](CHANGELOG.md) · [Critérios e limitações](RELEASE_NOTES_1.1.0.md)
 
