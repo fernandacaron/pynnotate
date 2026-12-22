@@ -4,7 +4,7 @@
 
 # Pynnotate
 
-**Busque, baixe e anote sequências do GenBank sem precisar programar.**
+**Busque, baixe e anote sequências do GenBank.**
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Licença: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
