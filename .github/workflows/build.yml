@@ -13,13 +13,13 @@ jobs:
         include:
           - os: windows-latest
             spec: Pynnotate_win_onefile.spec
-            asset: Pynnotate-1.1.0-windows.zip
+            asset: pynnotate-1.1.0-windows.zip
           - os: macos-latest
             spec: Pynnotate_mac.spec
-            asset: Pynnotate-1.1.0-macos-apple-silicon.zip
+            asset: pynnotate-1.1.0-macos-apple-silicon.zip
           - os: ubuntu-22.04
             spec: Pynnotate_linux.spec
-            asset: Pynnotate-1.1.0-linux.tar.gz
+            asset: pynnotate-1.1.0-linux.tar.gz
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
