@@ -27,7 +27,7 @@
 
 ## 1.0.1
 
-Detailed release notes: [RELEASE_NOTES_1.0.1.md](RELEASE_NOTES_1.0.1.md)
+Detailed release notes: [RELEASE_NOTES_1.0.1.md](docs/release-notes/v1.0.1.md)
 
 - Fixed the Windows gene-synonym editor modal freeze.
 - Fixed missing-gene logging so metadata workbooks are still generated.
