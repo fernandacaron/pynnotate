@@ -12,7 +12,7 @@
 [![Release](https://img.shields.io/github/v/release/fernandacaron/pynnotate)](https://github.com/fernandacaron/pynnotate/releases/latest)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25507255.svg)](https://doi.org/10.5281/zenodo.25507255)
 
-**Versão 1.1.0** · [Novidades](CHANGELOG.md) · [Critérios e limitações](RELEASE_NOTES_1.1.0.md)
+**Versão 1.1.0** · [Novidades](CHANGELOG.md) · [Notas da versão](docs/release-notes/v1.1.0.pt-BR.md)
 
 [🇬🇧 English version](README.md)
 
@@ -91,7 +91,7 @@ python -m pip install .
 
 Depois, abra a interface gráfica com `pynnotate-gui` ou a versão de linha de comando com `pynnotate --help`.
 
-Para gerar o aplicativo você mesmo, veja o [guia de build](BUILD.pt-BR.md).
+Para gerar o aplicativo você mesmo, veja o [guia de build](docs/BUILD.pt-BR.md).
 
 ---
 
@@ -413,7 +413,7 @@ Alguns sinônimos curtos (como `COB` ou `RNS`) também aparecem em registros do 
 Com *Other*, só os seus sinônimos são usados. Adicione no Step 1 um dicionário com todos os genes que você quer extrair.
 </details>
 
-As instruções de manutenção do banco oficial estão em [`SYNONYM_DATABASE.md`](SYNONYM_DATABASE.md) (em inglês) e no [tutorial de atualização de sinônimos](TUTORIAL_ATUALIZAR_SINONIMOS.md).
+As instruções de manutenção do banco oficial estão no [tutorial de atualização de sinônimos](docs/SYNONYM_DATABASE.pt-BR.md) e, em inglês, em [`SYNONYM_DATABASE.md`](docs/SYNONYM_DATABASE.md).
 
 ---
 

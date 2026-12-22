@@ -1,6 +1,6 @@
 # Synonym database maintenance and testing
 
-Beginner instructions in Portuguese: [TUTORIAL_ATUALIZAR_SINONIMOS.md](TUTORIAL_ATUALIZAR_SINONIMOS.md).
+Beginner instructions in Portuguese: [SYNONYM_DATABASE.pt-BR.md](SYNONYM_DATABASE.pt-BR.md).
 
 Pynnotate ships with `pynnotate/data/synonyms_database.json`. The file contains
 the four official dictionaries (`animal_mito`, `animal_nuclear`, `plant_mito`,
