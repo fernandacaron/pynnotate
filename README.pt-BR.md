@@ -413,7 +413,7 @@ Alguns sinônimos curtos (como `COB` ou `RNS`) também aparecem em registros do 
 Com *Other*, só os seus sinônimos são usados. Adicione no Step 1 um dicionário com todos os genes que você quer extrair.
 </details>
 
-As instruções de manutenção do banco oficial estão em (docs/SYNONYM_DATABASE.pt_BR.md).
+As instruções de manutenção do banco oficial estão no [tutorial de atualização de sinônimos](docs/SYNONYM_DATABASE.pt-BR.md) e, em inglês, em [`SYNONYM_DATABASE.md`](docs/SYNONYM_DATABASE.md).
 
 ---
 
