@@ -4,7 +4,7 @@
 
 # Pynnotate
 
-**Search, download and annotate GenBank sequences — no programming required.**
+**Search, download and annotate GenBank sequences.**
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
