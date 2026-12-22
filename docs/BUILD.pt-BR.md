@@ -1,4 +1,4 @@
-# Compilando o Pynnotate 1.1.0
+# Compilando o pynnotate 1.1.0
 
 O PyInstaller precisa ser executado no sistema operacional de destino. Por
 isso, compile a versão Windows no Windows, a versão macOS no macOS e a versão
@@ -56,7 +56,7 @@ sudo apt install python3-tk
 ```
 
 Não é necessário instalar `pandas`, `requests` ou `lxml`: eles não são usados
-por esta versão do Pynnotate.
+por esta versão do pynnotate.
 
 ## 2. Compilar no macOS
 

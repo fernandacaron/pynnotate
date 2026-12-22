@@ -1,4 +1,4 @@
-# Building Pynnotate 1.1.0
+# Building pynnotate 1.1.0
 
 Portuguese instructions: [BUILD.pt-BR.md](BUILD.pt-BR.md).
 

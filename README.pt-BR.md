@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="pynnotate/data/pynnotate.png" alt="Logo do Pynnotate" width="120">
+<img src="pynnotate/data/pynnotate.png" alt="Logo do pynnotate" width="120">
 
-# Pynnotate
+# pynnotate
 
 **Busque, baixe e anote sequências do GenBank.**
 
@@ -20,10 +20,10 @@
 
 ---
 
-O Pynnotate é um aplicativo de computador que monta buscas no GenBank, baixa os registros encontrados e extrai cada gene anotado em arquivos FASTA e planilhas prontos para análise. Foi pensado para pesquisadores que montam conjuntos de dados moleculares para filogenia e evolução molecular, e para professores e estudantes que estão dando os primeiros passos em bioinformática. Tudo funciona por uma interface gráfica guiada; há também uma versão de linha de comando para pipelines.
+O pynnotate é um aplicativo de computador que monta buscas no GenBank, baixa os registros encontrados e extrai cada gene anotado em arquivos FASTA e planilhas prontos para análise. Foi pensado para pesquisadores que montam conjuntos de dados moleculares para filogenia e evolução molecular, e para professores e estudantes que estão dando os primeiros passos em bioinformática. Tudo funciona por uma interface gráfica guiada; há também uma versão de linha de comando para pipelines.
 
 <p align="center">
-  <img src="docs/images/page1.png" alt="Tela inicial do Pynnotate" width="560">
+  <img src="docs/images/page1.png" alt="Tela inicial do pynnotate" width="560">
 </p>
 
 ## Autores e citação
@@ -32,11 +32,11 @@ O Pynnotate é um aplicativo de computador que monta buscas no GenBank, baixa os
 
 <sub>¹ Programa de Pós-Graduação em Ecologia e Conservação, Universidade Federal do Paraná (UFPR), Curitiba · ² Programa de Pós-Graduação em Ciências Biológicas, Universidade Federal da Paraíba (UFPB), João Pessoa · ³ Departamento de Zoologia, Universidade Federal do Paraná (UFPR), Curitiba · \* Estes autores contribuíram igualmente.</sub>
 
-Se você usar o Pynnotate, por favor cite:
+Se você usar o pynnotate, por favor cite:
 
 > Caron, F. S.\*, Magalhães, F. M.\*, Salles, M. M. A., Nunes, B., & Domingos, F. M. C. B. (2027). pynnotate: a flexible tool for retrieving and processing GenBank data in molecular evolution research and education. *Manuscript in review.*
 
-e a versão do programa que você usou (veja o [`CITATION.cff`](CITATION.cff) ou clique em **Cite this repository** no GitHub). O Pynnotate é distribuído sob a [Licença MIT](LICENSE).
+e a versão do programa que você usou (veja o [`CITATION.cff`](CITATION.cff) ou clique em **Cite this repository** no GitHub). O pynnotate é distribuído sob a [Licença MIT](LICENSE).
 
 ## Sumário
 
@@ -97,10 +97,10 @@ Para gerar o aplicativo você mesmo, veja o [guia de build](docs/BUILD.pt-BR.md)
 
 ## Usando a interface gráfica
 
-O Pynnotate guia você por cinco etapas. Use **Next** e **Previous** para avançar e voltar; suas escolhas são mantidas quando você volta. Nada é baixado até você confirmar no final. Os botões **Help / About**, na tela inicial, e **Help** e **Read this before continuing**, no Step 1, mostram lembretes rápidos dentro do aplicativo.
+O pynnotate guia você por cinco etapas. Use **Next** e **Previous** para avançar e voltar; suas escolhas são mantidas quando você volta. Nada é baixado até você confirmar no final. Os botões **Help / About**, na tela inicial, e **Help** e **Read this before continuing**, no Step 1, mostram lembretes rápidos dentro do aplicativo.
 
 > [!NOTE]
-> A interface do Pynnotate está em inglês. Nesta documentação, os nomes de botões e campos aparecem em **negrito**, exatamente como estão na tela.
+> A interface do pynnotate está em inglês. Nesta documentação, os nomes de botões e campos aparecem em **negrito**, exatamente como estão na tela.
 
 ### Step 1 · Tipo de genoma
 
@@ -116,22 +116,22 @@ O tipo de genoma define qual dicionário de sinônimos é usado para reconhecer 
 | **Chloroplast** | Genes de plastídio e plastomas |
 | **Other** | Qualquer outro grupo: só os sinônimos fornecidos por você são usados |
 
-**Add gene synonyms [optional].** Se o GenBank usar um nome que o Pynnotate não reconhece, adicione-o aqui. Clique em **Add or edit synonyms** para usar um formulário, ou cole um dicionário direto na caixa, por exemplo `{"CYTB": ["CYTOCHROME B", "CYT B"]}`. Seus sinônimos são somados ao dicionário selecionado; com **Other**, eles o substituem. → *Todos os detalhes em [Adicionando seus próprios sinônimos](#adicionando-seus-próprios-sinônimos).*
+**Add gene synonyms [optional].** Se o GenBank usar um nome que o pynnotate não reconhece, adicione-o aqui. Clique em **Add or edit synonyms** para usar um formulário, ou cole um dicionário direto na caixa, por exemplo `{"CYTB": ["CYTOCHROME B", "CYT B"]}`. Seus sinônimos são somados ao dicionário selecionado; com **Other**, eles o substituem. → *Todos os detalhes em [Adicionando seus próprios sinônimos](#adicionando-seus-próprios-sinônimos).*
 
 **Official synonym database.** Mostra a versão do banco de sinônimos em uso e permite atualizá-lo, auditar nomes não reconhecidos e sugerir novos sinônimos. → *Todos os detalhes em [O banco oficial de sinônimos](#o-banco-oficial-de-sinônimos) e [Encontrando e corrigindo nomes não reconhecidos](#encontrando-e-corrigindo-nomes-não-reconhecidos).*
 
 > [!TIP]
-> Os nomes de genes no GenBank estão longe de ser padronizados. Leia a seção **[Sinônimos de genes](#sinônimos-de-genes)** para entender como o Pynnotate reconhece os genes e como garantir que nenhum dos seus fique de fora.
+> Os nomes de genes no GenBank estão longe de ser padronizados. Leia a seção **[Sinônimos de genes](#sinônimos-de-genes)** para entender como o pynnotate reconhece os genes e como garantir que nenhum dos seus fique de fora.
 
 ### Step 2 · Montando a busca
 
 <img src="docs/images/page3.png" alt="Step 2: busca" width="560">
 
-Há duas formas de dizer ao Pynnotate o que baixar.
+Há duas formas de dizer ao pynnotate o que baixar.
 
-**A. Uma lista de números de acesso.** Cole os números em **GenBank IDs**, um por linha ou separados por vírgulas ou espaços (ex.: `MN123456, MN123457`). Quando esta caixa está preenchida, o Pynnotate baixa exatamente esses registros e **ignora os outros campos de busca** desta etapa. O campo **Gene(s)** continua valendo: se preenchido, só esses genes são extraídos dos registros.
+**A. Uma lista de números de acesso.** Cole os números em **GenBank IDs**, um por linha ou separados por vírgulas ou espaços (ex.: `MN123456, MN123457`). Quando esta caixa está preenchida, o pynnotate baixa exatamente esses registros e **ignora os outros campos de busca** desta etapa. O campo **Gene(s)** continua valendo: se preenchido, só esses genes são extraídos dos registros.
 
-**B. Uma busca.** Deixe **GenBank IDs** vazio e preencha um ou mais dos campos abaixo. O Pynnotate junta tudo numa única busca do Entrez:
+**B. Uma busca.** Deixe **GenBank IDs** vazio e preencha um ou mais dos campos abaixo. O pynnotate junta tudo numa única busca do Entrez:
 
 | Campo | O que faz | Exemplo |
 |---|---|---|
@@ -156,7 +156,7 @@ Campos diferentes são combinados com **E** (AND): `COI` + `Anura` retorna regis
 
 <img src="docs/images/page4.png" alt="Step 3: modos de filtragem" width="560">
 
-**Choose the filtering mode.** O GenBank muitas vezes tem vários registros da mesma espécie. O modo define o que o Pynnotate faz com eles:
+**Choose the filtering mode.** O GenBank muitas vezes tem vários registros da mesma espécie. O modo define o que o pynnotate faz com eles:
 
 | Modo | O que mantém | Ideal para |
 |---|---|---|
@@ -203,7 +203,7 @@ O modo Flexible exige a **Separate gene extraction** (Step 4).
 - Se você listou genes no Step 2, só eles são extraídos; senão, todos os genes do dicionário.
 - Com a extração ativada, registros em que nenhum gene-alvo é reconhecido ficam fora de todos os arquivos, e o motivo aparece no `log.txt`.
 - Features divididas (ex.: `join(1..300,450..900)`) são montadas como anotadas, e genes na fita reversa recebem o complemento reverso, então toda sequência fica na orientação do próprio gene.
-- Obrigatória no modo Flexible; opcional nos outros. Sem ela, o Pynnotate salva só o `sequences.fasta` com os registros completos.
+- Obrigatória no modo Flexible; opcional nos outros. Sem ela, o pynnotate salva só o `sequences.fasta` com os registros completos.
 
 **Fix overlap between extracted genes** *(só para mitocôndria animal)*. Genes mitocondriais vizinhos muitas vezes se sobrepõem em algumas bases (por exemplo ATP8/ATP6 ou ND4L/ND4). Com esta opção, as bases sobrepostas são removidas do gene que vem primeiro no genoma, para que nenhuma base apareça em dois arquivos de genes; cada sobreposição cortada é registrada no `log.txt`. Deixe desativada se você precisa dos genes completos, por exemplo para preservar a fase de leitura.
 
@@ -217,14 +217,14 @@ O modo Flexible exige a **Separate gene extraction** (Step 4).
 
 1. **User e-mail.** O NCBI exige um e-mail de todos que usam o sistema Entrez, para poder entrar em contato em caso de problemas. Ele é enviado só ao NCBI e fica registrado no `log.txt`.
 2. **Output folder.** Onde os resultados são salvos. Clique em **Select folder** para escolher.
-3. **Subfolder name [optional].** O Pynnotate cria esta pasta dentro da pasta de saída. Se você deixar vazio, é criada uma pasta nova com a data e a hora, como `pynnotate_21dec26_14h05m12s`, para que uma execução nunca sobrescreva outra.
+3. **Subfolder name [optional].** O pynnotate cria esta pasta dentro da pasta de saída. Se você deixar vazio, é criada uma pasta nova com a data e a hora, como `pynnotate_21dec26_14h05m12s`, para que uma execução nunca sobrescreva outra.
 4. Clique em **Search and download sequences**.
-5. **Revise a busca.** Nas buscas, uma janela mostra o número de registros encontrados e a busca completa do Entrez, com todos os sinônimos. Você pode copiá-la para conferir no [site do GenBank](https://www.ncbi.nlm.nih.gov/nuccore) e depois confirmar para começar. Para listas de números de acesso, o Pynnotate pede que você confirme a quantidade de IDs.
+5. **Revise a busca.** Nas buscas, uma janela mostra o número de registros encontrados e a busca completa do Entrez, com todos os sinônimos. Você pode copiá-la para conferir no [site do GenBank](https://www.ncbi.nlm.nih.gov/nuccore) e depois confirmar para começar. Para listas de números de acesso, o pynnotate pede que você confirme a quantidade de IDs.
 6. **Aguarde o download.** Uma janela mostra uma barra de progresso e o tempo decorrido. Buscas grandes podem demorar, porque o NCBI limita a velocidade de download.
 7. Ao terminar, uma mensagem mostra o tempo total, e os resultados estão na subpasta.
 
 > [!TIP]
-> **Downloads interrompidos.** Se a conexão cair ou o aplicativo for fechado, repita a mesma busca **com a mesma pasta de saída e o mesmo nome de subpasta** em até quatro horas: o Pynnotate reaproveita os lotes já baixados (guardados num arquivo oculto temporário `.pynnotate-*.sqlite`, apagado quando o download termina). Isso só funciona se você deu um nome à subpasta, porque um nome vazio cria uma pasta nova, com data e hora, a cada vez. Para recomeçar do zero, use outra pasta. Não rode duas buscas na mesma pasta ao mesmo tempo.
+> **Downloads interrompidos.** Se a conexão cair ou o aplicativo for fechado, repita a mesma busca **com a mesma pasta de saída e o mesmo nome de subpasta** em até quatro horas: o pynnotate reaproveita os lotes já baixados (guardados num arquivo oculto temporário `.pynnotate-*.sqlite`, apagado quando o download termina). Isso só funciona se você deu um nome à subpasta, porque um nome vazio cria uma pasta nova, com data e hora, a cada vez. Para recomeçar do zero, use outra pasta. Não rode duas buscas na mesma pasta ao mesmo tempo.
 
 ---
 
@@ -236,7 +236,7 @@ O modo Flexible exige a **Separate gene extraction** (Step 4).
 | `genes/` | Um arquivo FASTA por gene extraído, com o nome canônico do gene (ex.: `genes/COI.fasta`). Só com a extração separada |
 | `metadata.xlsx` | Uma linha por registro, com o número de acesso e os campos de origem do GenBank (organismo, isolate, voucher, localidade, país, data de coleta, hospedeiro, linhagem, fonte de isolamento, coordenadas). Quando vários genes são extraídos, há também uma aba por gene listando os registros que o forneceram |
 | `genes_matrix.xlsx` | Uma matriz com uma linha por indivíduo (uma por espécie no modo Flexible) e uma coluna por gene. Cada célula traz o número de acesso que forneceu aquele gene; células vazias indicam que o gene está ausente. No modo Flexible, a aba `gene_provenance` lista o número de acesso, o isolate e o voucher por trás de cada combinação espécie/gene. Só com a extração separada |
-| `log.txt` | O registro completo da execução: versão do Pynnotate, busca, configurações, número de registros, motivo de cada remoção, genes extraídos, nomes de genes não reconhecidos e repetidos, sobreposições cortadas, genes ausentes, versão do banco de sinônimos e tempo decorrido |
+| `log.txt` | O registro completo da execução: versão do pynnotate, busca, configurações, número de registros, motivo de cada remoção, genes extraídos, nomes de genes não reconhecidos e repetidos, sobreposições cortadas, genes ausentes, versão do banco de sinônimos e tempo decorrido |
 | `synonyms_used.json` | O dicionário de sinônimos exato aplicado, incluindo os seus sinônimos personalizados, com a versão do banco e os checksums |
 | `unrecognized_gene_synonyms.txt` | Nomes de genes encontrados nos registros mas não reconhecidos, num modelo pronto para editar e colar no Step 1. Só é criado quando existem esses nomes |
 
@@ -258,7 +258,7 @@ O log é organizado em seções com rótulos. As que você mais vai usar:
 
 ## Sinônimos de genes
 
-O GenBank não tem um padrão único de nomes: o mesmo gene pode estar anotado como `COI`, `COX1`, `CO1`, `MT-CO1` ou `cytochrome c oxidase subunit I`, dependendo dos autores. O Pynnotate resolve isso com **dicionários de sinônimos**: cada gene tem um nome padrão (o **nome canônico**) e uma lista de nomes alternativos (os **sinônimos**). Todos os nomes da lista são tratados como o mesmo gene.
+O GenBank não tem um padrão único de nomes: o mesmo gene pode estar anotado como `COI`, `COX1`, `CO1`, `MT-CO1` ou `cytochrome c oxidase subunit I`, dependendo dos autores. O pynnotate resolve isso com **dicionários de sinônimos**: cada gene tem um nome padrão (o **nome canônico**) e uma lista de nomes alternativos (os **sinônimos**). Todos os nomes da lista são tratados como o mesmo gene.
 
 Esta seção explica exatamente como os sinônimos são usados, como adicionar os seus e o que fazer quando um gene não é reconhecido.
 
@@ -266,14 +266,14 @@ Esta seção explica exatamente como os sinônimos são usados, como adicionar o
 
 Os sinônimos são usados em dois momentos:
 
-1. **Na busca.** Quando você digita um gene no Step 2, o Pynnotate busca no GenBank o gene *e todos os seus sinônimos*. Por exemplo, `CYTB` vira `(CYTB OR "CYTOCHROME B" OR COB OR MT-CYB …)`. Você vê a busca completa na janela de revisão antes de baixar. Um gene que não está no dicionário é buscado exatamente como você digitou.
-2. **Na extração.** Ao ler cada registro, o Pynnotate usa o dicionário para decidir a qual gene corresponde cada feature anotada, e salva com o nome canônico: todas as sequências de `COX1`, `CO1` e `COI` vão juntas para `genes/COI.fasta` e para a coluna `COI` do `genes_matrix.xlsx`.
+1. **Na busca.** Quando você digita um gene no Step 2, o pynnotate busca no GenBank o gene *e todos os seus sinônimos*. Por exemplo, `CYTB` vira `(CYTB OR "CYTOCHROME B" OR COB OR MT-CYB …)`. Você vê a busca completa na janela de revisão antes de baixar. Um gene que não está no dicionário é buscado exatamente como você digitou.
+2. **Na extração.** Ao ler cada registro, o pynnotate usa o dicionário para decidir a qual gene corresponde cada feature anotada, e salva com o nome canônico: todas as sequências de `COX1`, `CO1` e `COI` vão juntas para `genes/COI.fasta` e para a coluna `COI` do `genes_matrix.xlsx`.
 
 Os modos **Strict** e **Flexible** também contam os genes pelo dicionário, então um gene não reconhecido não conta na escolha do melhor indivíduo.
 
 ### Como um gene é reconhecido
 
-Em cada registro, o Pynnotate lê as features dos tipos `gene`, `CDS`, `rRNA` e `tRNA` e confere os nomes nesta ordem:
+Em cada registro, o pynnotate lê as features dos tipos `gene`, `CDS`, `rRNA` e `tRNA` e confere os nomes nesta ordem:
 
 1. o qualificador `/gene`;
 2. depois `/product`;
@@ -289,8 +289,8 @@ O próprio nome canônico sempre vale como sinônimo, então não é preciso lis
 Algumas situações que vale conhecer:
 
 - **Nomes não reconhecidos.** Uma feature com nome fora do dicionário não é extraída. O nome aparece no `log.txt`, na seção `[UNKNOWN ALIASES]`, e no `unrecognized_gene_synonyms.txt`, para que você possa adicioná-lo (veja abaixo).
-- **O mesmo gene duas vezes num registro.** Só a primeira ocorrência é mantida; as outras aparecem no `log.txt`, em `[REPEATED GENE ANNOTATIONS]`. Pode ser uma anotação duplicada como `gene` e `CDS` ou uma cópia biológica real; o Pynnotate não decide qual, então revise esses casos se forem importantes para o seu estudo.
-- **tRNA-Leu e tRNA-Ser.** Os mitogenomas animais têm duas cópias de cada. O Pynnotate as nomeia pela posição em relação ao próximo gene que não é tRNA, por exemplo `tRNA-Leu_before_start_ND1`, gerando um arquivo para cada cópia. Esses grupos indicam só a posição relativa; a avaliação de homologia cabe ao pesquisador.
+- **O mesmo gene duas vezes num registro.** Só a primeira ocorrência é mantida; as outras aparecem no `log.txt`, em `[REPEATED GENE ANNOTATIONS]`. Pode ser uma anotação duplicada como `gene` e `CDS` ou uma cópia biológica real; o pynnotate não decide qual, então revise esses casos se forem importantes para o seu estudo.
+- **tRNA-Leu e tRNA-Ser.** Os mitogenomas animais têm duas cópias de cada. O pynnotate as nomeia pela posição em relação ao próximo gene que não é tRNA, por exemplo `tRNA-Leu_before_start_ND1`, gerando um arquivo para cada cópia. Esses grupos indicam só a posição relativa; a avaliação de homologia cabe ao pesquisador.
 
 ### Qual dicionário é usado
 
@@ -332,7 +332,7 @@ Regras:
 
 - **Para adicionar sinônimos a um gene que já existe**, use o nome canônico dele como chave, escrito como aparece em **Select genes**. Seus sinônimos são somados aos oficiais; nada é removido.
 - **Para criar um gene novo**, use qualquer chave nova. Ela vira o nome do arquivo FASTA e da coluna na matriz.
-- **Um sinônimo só pode pertencer a um gene.** Se você atribuir um nome que o dicionário oficial já dá a outro gene, o Pynnotate para com a mensagem *Conflicting custom synonym*, indicando os dois genes. Remova ou corrija esse sinônimo e rode de novo.
+- **Um sinônimo só pode pertencer a um gene.** Se você atribuir um nome que o dicionário oficial já dá a outro gene, o pynnotate para com a mensagem *Conflicting custom synonym*, indicando os dois genes. Remova ou corrija esse sinônimo e rode de novo.
 - **Não é preciso listar variações de maiúsculas e minúsculas**: `cytochrome-b` já cobre `Cytochrome-B` e `CYTOCHROME-B`.
 - **Os sinônimos personalizados valem só durante a sessão atual.** Guarde-os num arquivo de texto para colar da próxima vez. Na versão de linha de comando, coloque-os em `add_synonyms` no arquivo YAML.
 - Cada execução salva o dicionário exato usado, incluindo os seus sinônimos, no `synonyms_used.json`.
@@ -361,7 +361,7 @@ Recomendamos uma busca curta de teste antes de uma grande:
 
 4. **Cole** o dicionário editado na caixa de sinônimos do Step 1 e rode a busca de novo.
 
-**Sugestões automáticas.** No lugar dos passos 2 e 3, clique em **Audit unknown aliases from log** no Step 1 e selecione o `log.txt` de uma execução. O Pynnotate compara os nomes desconhecidos com todos os dicionários oficiais e cria, ao lado do log, uma pasta `synonym_audit/` com:
+**Sugestões automáticas.** No lugar dos passos 2 e 3, clique em **Audit unknown aliases from log** no Step 1 e selecione o `log.txt` de uma execução. O pynnotate compara os nomes desconhecidos com todos os dicionários oficiais e cria, ao lado do log, uma pasta `synonym_audit/` com:
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -374,9 +374,9 @@ Revise sempre as sugestões antes de colar: são propostas, não certezas.
 
 ### O banco oficial de sinônimos
 
-Os dicionários oficiais são mantidos pela equipe do Pynnotate e distribuídos junto com o aplicativo. O Step 1 mostra a versão em uso (por exemplo, *Current base: 2026.12.17 (revision 2, included with app)*).
+Os dicionários oficiais são mantidos pela equipe do pynnotate e distribuídos junto com o aplicativo. O Step 1 mostra a versão em uso (por exemplo, *Current base: 2026.12.17 (revision 2, included with app)*).
 
-- **Check for updates** baixa o banco oficial mais recente, que cobre os quatro dicionários de uma vez. O Pynnotate só se conecta à internet quando você clica neste botão, e confere a integridade do arquivo antes de instalá-lo. A atualização fica guardada na sua pasta de usuário (`~/Library/Application Support/Pynnotate` no macOS, `%APPDATA%\Pynnotate` no Windows, `~/.local/share/Pynnotate` no Linux) e só é usada se for mais nova que a incluída no aplicativo.
+- **Check for updates** baixa o banco oficial mais recente, que cobre os quatro dicionários de uma vez. O pynnotate só se conecta à internet quando você clica neste botão, e confere a integridade do arquivo antes de instalá-lo. A atualização fica guardada na sua pasta de usuário (`~/Library/Application Support/Pynnotate` no macOS, `%APPDATA%\Pynnotate` no Windows, `~/.local/share/Pynnotate` no Linux) e só é usada se for mais nova que a incluída no aplicativo.
 - **Restore included** descarta a atualização baixada e volta ao banco que veio com o aplicativo.
 - **Suggest a synonym** abre uma issue pré-preenchida no GitHub. Use para propor um nome, para que ele seja reconhecido para todos os usuários numa próxima atualização.
 
@@ -456,14 +456,14 @@ Todas as opções funcionam exatamente como descrito para a interface gráfica. 
 
 - é preciso informar pelo menos um campo de busca (`accession`, `genes`, `organism`, `publication` ou `additional`), e, quando `accession` é informado, os outros campos de busca são ignorados;
 - `minbp` e `maxbp` valem para o tamanho do registro inteiro do GenBank;
-- antes de baixar, o Pynnotate mostra o número de registros e pede confirmação (`y/n`) no terminal;
+- antes de baixar, o pynnotate mostra o número de registros e pede confirmação (`y/n`) no terminal;
 - `--prioritize` existe só como atalho antigo para `--filter-mode strict`.
 
 ---
 
 ## Reprodutibilidade
 
-Cada pasta de resultados documenta como foi gerada: o `log.txt` registra a busca completa do Entrez, todas as configurações, cada decisão de filtragem e a versão e os checksums do banco de sinônimos, enquanto o `synonyms_used.json` guarda o dicionário exato aplicado. Junto com a versão do Pynnotate, esses arquivos permitem regenerar ou auditar qualquer conjunto de dados. Lembre que o próprio GenBank muda com o tempo, então repetir uma busca mais tarde pode trazer registros novos.
+Cada pasta de resultados documenta como foi gerada: o `log.txt` registra a busca completa do Entrez, todas as configurações, cada decisão de filtragem e a versão e os checksums do banco de sinônimos, enquanto o `synonyms_used.json` guarda o dicionário exato aplicado. Junto com a versão do pynnotate, esses arquivos permitem regenerar ou auditar qualquer conjunto de dados. Lembre que o próprio GenBank muda com o tempo, então repetir uma busca mais tarde pode trazer registros novos.
 
 ---
 
@@ -476,15 +476,15 @@ Não. O aplicativo faz tudo pelas cinco etapas descritas acima. Programação s�
 </details>
 
 <details>
-<summary><b>O Pynnotate precisa de internet?</b></summary>
+<summary><b>O pynnotate precisa de internet?</b></summary>
 
-Sim, para buscar e baixar do GenBank. O banco de sinônimos vem com o aplicativo e funciona offline; o Pynnotate só acessa o GitHub quando você clica em **Check for updates** ou **Suggest a synonym**.
+Sim, para buscar e baixar do GenBank. O banco de sinônimos vem com o aplicativo e funciona offline; o pynnotate só acessa o GitHub quando você clica em **Check for updates** ou **Suggest a synonym**.
 </details>
 
 <details>
-<summary><b>Por que o Pynnotate pede meu e-mail?</b></summary>
+<summary><b>Por que o pynnotate pede meu e-mail?</b></summary>
 
-O NCBI exige que todos que usam o sistema Entrez informem um e-mail, para poder entrar em contato se as requisições causarem algum problema. O Pynnotate envia o e-mail só ao NCBI. Ele também fica registrado no `log.txt`, junto com as configurações da execução; se preferir, apague essa linha antes de compartilhar um log publicamente.
+O NCBI exige que todos que usam o sistema Entrez informem um e-mail, para poder entrar em contato se as requisições causarem algum problema. O pynnotate envia o e-mail só ao NCBI. Ele também fica registrado no `log.txt`, junto com as configurações da execução; se preferir, apague essa linha antes de compartilhar um log publicamente.
 </details>
 
 <details>
@@ -506,19 +506,19 @@ Não há um limite fixo, mas buscas muito grandes (dezenas de milhares de regist
 <details>
 <summary><b>A busca encontrou muitos registros, mas poucas sequências foram salvas</b></summary>
 
-Abra o `log.txt`: a seção `[🔎 SEQUENCES REMOVED BY APPLIED FILTERS]` explica por que cada registro foi removido. As causas mais comuns são a seleção dos modos Strict ou Flexible, os limites de tamanho ou genes anotados com nomes que o Pynnotate não reconheceu (veja [Sinônimos de genes](#sinônimos-de-genes)).
+Abra o `log.txt`: a seção `[🔎 SEQUENCES REMOVED BY APPLIED FILTERS]` explica por que cada registro foi removido. As causas mais comuns são a seleção dos modos Strict ou Flexible, os limites de tamanho ou genes anotados com nomes que o pynnotate não reconheceu (veja [Sinônimos de genes](#sinônimos-de-genes)).
 </details>
 
 <details>
 <summary><b>Posso usar minhas próprias sequências ou arquivos do GenBank locais?</b></summary>
 
-Por enquanto, não. O Pynnotate trabalha com registros baixados do GenBank, o que garante que cada sequência dos resultados possa ser rastreada até um número de acesso público.
+Por enquanto, não. O pynnotate trabalha com registros baixados do GenBank, o que garante que cada sequência dos resultados possa ser rastreada até um número de acesso público.
 </details>
 
 <details>
 <summary><b>As sequências saem alinhadas?</b></summary>
 
-Não. O Pynnotate busca e organiza as sequências; o alinhamento, a edição e a inferência filogenética são feitos depois, com programas próprios para isso. Os arquivos FASTA por gene estão prontos para entrar nos alinhadores.
+Não. O pynnotate busca e organiza as sequências; o alinhamento, a edição e a inferência filogenética são feitos depois, com programas próprios para isso. Os arquivos FASTA por gene estão prontos para entrar nos alinhadores.
 </details>
 
 <details>
@@ -544,7 +544,7 @@ O aplicativo não é assinado pela Apple nem pela Microsoft. Veja a nota em [Ins
 <details>
 <summary><b>O aplicativo fechou de repente ou mostrou um erro</b></summary>
 
-Abra uma [issue](https://github.com/fernandacaron/pynnotate/issues) com a versão do Pynnotate, o sistema operacional, o que você estava fazendo e, se uma execução tinha começado, o `log.txt` dela. Se o aplicativo não chegou a abrir, ele grava um log de inicialização em `~/.pynnotate/logs/app_startup.log` (na sua pasta de usuário), que também ajuda.
+Abra uma [issue](https://github.com/fernandacaron/pynnotate/issues) com a versão do pynnotate, o sistema operacional, o que você estava fazendo e, se uma execução tinha começado, o `log.txt` dela. Se o aplicativo não chegou a abrir, ele grava um log de inicialização em `~/.pynnotate/logs/app_startup.log` (na sua pasta de usuário), que também ajuda.
 </details>
 
 ---
@@ -553,15 +553,15 @@ Abra uma [issue](https://github.com/fernandacaron/pynnotate/issues) com a versã
 
 ### Dúvidas, ideias e relatos de problemas
 
-O Pynnotate usa dois espaços do GitHub para o contato com a comunidade. Escolha o que combina com a sua mensagem:
+O pynnotate usa dois espaços do GitHub para o contato com a comunidade. Escolha o que combina com a sua mensagem:
 
 | | 💬 [Discussions](https://github.com/fernandacaron/pynnotate/discussions) | 🐞 [Issues](https://github.com/fernandacaron/pynnotate/issues) |
 |---|---|---|
 | **O que é** | Um fórum aberto para conversar com os desenvolvedores e outros usuários | Uma lista de tarefas com problemas concretos ou mudanças a fazer no código |
-| **Use para** | Dúvidas sobre como usar o Pynnotate, ajuda com uma busca ou um conjunto de dados, ideias de novas funcionalidades, contar como você usa o programa em pesquisa ou ensino | Algo que não funciona como documentado (erros, travamentos, resultados errados), um pedido de funcionalidade bem definido ou um novo sinônimo de gene |
+| **Use para** | Dúvidas sobre como usar o pynnotate, ajuda com uma busca ou um conjunto de dados, ideias de novas funcionalidades, contar como você usa o programa em pesquisa ou ensino | Algo que não funciona como documentado (erros, travamentos, resultados errados), um pedido de funcionalidade bem definido ou um novo sinônimo de gene |
 | **Exemplos** | *"Como monto uma supermatriz para uma família?"* · *"Qual modo de filtragem serve para o meu estudo?"* | *"O app fecha quando seleciono Chloroplast"* · *"O nome 'XYZ' deveria ser reconhecido como ND4L"* |
 
-Na dúvida, abra uma discussão: ela pode virar uma issue depois, se revelar um problema. Ao abrir uma issue sobre um erro, inclua a versão do Pynnotate, o sistema operacional e, se possível, o `log.txt` da execução. Escrever em português ou em inglês, tanto faz.
+Na dúvida, abra uma discussão: ela pode virar uma issue depois, se revelar um problema. Ao abrir uma issue sobre um erro, inclua a versão do pynnotate, o sistema operacional e, se possível, o `log.txt` da execução. Escrever em português ou em inglês, tanto faz.
 
 ### Contribuições de código
 
