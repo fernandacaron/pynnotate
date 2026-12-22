@@ -12,7 +12,7 @@
 [![Release](https://img.shields.io/github/v/release/fernandacaron/pynnotate)](https://github.com/fernandacaron/pynnotate/releases/latest)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25507255.svg)](https://doi.org/10.5281/zenodo.25507255)
 
-**Version 1.1.0** · [What's new](CHANGELOG.md) · [Design decisions and limitations](RELEASE_NOTES_1.1.0.md) <sub>(in Portuguese)</sub>
+**Version 1.1.0** · [What's new](CHANGELOG.md) · [Release notes](docs/release-notes/v1.1.0.md)
 
 [🇧🇷 Versão em Português](README.pt-BR.md)
 
@@ -91,7 +91,7 @@ python -m pip install .
 
 Then start the graphical interface with `pynnotate-gui`, or the command-line version with `pynnotate --help`.
 
-To build the desktop application yourself, see the [build guide](BUILD.md).
+To build the desktop application yourself, see the [build guide](docs/BUILD.md).
 
 ---
 
@@ -411,7 +411,7 @@ Some short synonyms (such as `COB` or `RNS`) also occur in unrelated GenBank ent
 With *Other*, only your own synonyms are used. Add a dictionary in Step 1 containing every gene you want to extract.
 </details>
 
-Maintainer instructions for the official database are in [`SYNONYM_DATABASE.md`](SYNONYM_DATABASE.md).
+Maintainer instructions for the official database are in [`SYNONYM_DATABASE.md`](docs/SYNONYM_DATABASE.md).
 
 ---
 
