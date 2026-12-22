@@ -1,8 +1,8 @@
 # Tutorial: atualizar a base de sinônimos pelo GitHub
 
 Este tutorial mostra como publicar uma nova versão da base oficial de
-sinônimos do Pynnotate usando apenas o navegador e o GitHub Codespaces. Não é
-necessário recompilar o Pynnotate nem gerar novos executáveis.
+sinônimos do pynnotate usando apenas o navegador e o GitHub Codespaces. Não é
+necessário recompilar o pynnotate nem gerar novos executáveis.
 
 ## O que acontece durante uma atualização
 
@@ -53,7 +53,7 @@ O comando cria três arquivos:
 O auditor nunca modifica a base. Revise as sugestões antes de copiá-las para
 `synonyms_database.json`. Casos de pseudogene e nomes ambíguos ficam separados.
 Diferenças apenas entre maiúsculas e minúsculas não exigem novos sinônimos,
-pois a comparação do Pynnotate não diferencia caixa.
+pois a comparação do pynnotate não diferencia caixa.
 
 ## Antes da primeira atualização
 
@@ -249,9 +249,9 @@ git push origin main
 Depois do `git push`, as alterações ficam disponíveis no repositório oficial.
 O Codespace pode ser fechado; as alterações publicadas não serão perdidas.
 
-## Parte 7 — testar no Pynnotate
+## Parte 7 — testar no pynnotate
 
-1. Abra o Pynnotate.
+1. Abra o pynnotate.
 2. No Step 1, clique em **Check for updates**.
 3. O aplicativo deve mostrar a revisão nova e um resumo das alterações.
 4. Confirme a instalação.
@@ -321,5 +321,5 @@ Abrir Codespaces
 → executar rebuild_synonym_manifest.py
 → conferir git diff
 → commit e push dos dois JSONs
-→ testar Check for updates no Pynnotate
+→ testar Check for updates no pynnotate
 ```

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use Pynnotate, please cite it as below."
-title: "Pynnotate"
+message: "If you use pynnotate, please cite it as below."
+title: "pynnotate"
 abstract: "A tool for searching, downloading, and automatically annotating genetic sequences from GenBank."
 version: 1.1.0
 doi: 10.5281/zenodo.25507255
